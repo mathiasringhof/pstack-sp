@@ -1,0 +1,28 @@
+{
+  "backnotprop": {
+    "label": "backnotprop/pstack",
+    "repo": "https://github.com/backnotprop/pstack",
+    "path": ".",
+    "commit": "4b327b30c6506be11d75cecd7a8dcad12f6e7185",
+    "committed": "2026-12-02T00:02:11-05:00",
+    "stars": 5671,
+    "starsCounted": "2026-12-02",
+    "install": "npx skills add backnotprop/pstack copies the skill folders into ~/.claude/skills. The harness loads the same files as a plugin named pstack, so the prompt `/pstack:poteto-mode` reaches every variant the same way. The tree ships no .claude-plugin/plugin.json, so the harness copies its plugin.json there.",
+    "notApplicable": {
+      "reads-adapter": "Its skills never send the agent to docs/harness/claude-code.md. Only poteto-help links it."
+    }
+  },
+  "pstack-claude": {
+    "label": "michael-denyer/pstack-claude",
+    "repo": "https://github.com/michael-denyer/pstack-claude",
+    "path": "plugins/pstack",
+    "commit": "3089f16e4616bb159eeae187d94491995273625c",
+    "committed": "2026-12-02T02:43:36Z",
+    "stars": 5113,
+    "starsCounted": "2026-12-02",
+    "install": "/plugin marketplace add michael-denyer/pstack-claude, then /plugin install pstack@pstack-claude. The harness loads plugins/pstack as is, SessionStart hook included.",
+    "notApplicable": {
+      "reads-adapter": "It ships no adapter. Its skills are translated to Claude Code names before install."
+    }
+  }
+}

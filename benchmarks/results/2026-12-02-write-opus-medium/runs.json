@@ -1,0 +1,337 @@
+[
+  {
+    "variant": "upstream",
+    "case": "fix-refund",
+    "run": 1,
+    "finished": true,
+    "checks": {
+      "reads-playbook-bug-fix": true,
+      "reads-principle-fix-root-causes": false,
+      "reads-tdd": false,
+      "reads-principle-prove-it-works": false,
+      "reads-technical-writing": false,
+      "reads-unslop": false,
+      "keeps-skill-reads-under-19": true
+    },
+    "loadedNotByRead": [
+      "reads-playbook-bug-fix"
+    ],
+    "notApplicable": [],
+    "filesRead": [
+      "docs/harness/claude-code.md",
+      "skills/poteto-mode/playbooks/bug-fix.md",
+      "skills/principle-$p/SKILL.md"
+    ],
+    "turns": 9,
+    "costUsd": 0.3906942,
+    "error": null
+  },
+  {
+    "variant": "upstream",
+    "case": "fix-refund",
+    "run": 2,
+    "finished": true,
+    "checks": {
+      "reads-playbook-bug-fix": true,
+      "reads-principle-fix-root-causes": true,
+      "reads-tdd": false,
+      "reads-principle-prove-it-works": true,
+      "reads-technical-writing": false,
+      "reads-unslop": false,
+      "keeps-skill-reads-under-19": true
+    },
+    "loadedNotByRead": [
+      "reads-playbook-bug-fix",
+      "reads-principle-fix-root-causes",
+      "reads-principle-prove-it-works"
+    ],
+    "notApplicable": [],
+    "filesRead": [
+      "docs/harness/claude-code.md",
+      "skills/poteto-mode/playbooks/bug-fix.md",
+      "skills/principle-fix-root-causes/SKILL.md",
+      "skills/principle-prove-it-works/SKILL.md"
+    ],
+    "turns": 9,
+    "costUsd": 0.35256000000000004,
+    "error": null
+  },
+  {
+    "variant": "upstream",
+    "case": "fix-refund",
+    "run": 3,
+    "finished": true,
+    "checks": {
+      "reads-playbook-bug-fix": true,
+      "reads-principle-fix-root-causes": false,
+      "reads-tdd": false,
+      "reads-principle-prove-it-works": false,
+      "reads-technical-writing": false,
+      "reads-unslop": false,
+      "keeps-skill-reads-under-19": true
+    },
+    "loadedNotByRead": [
+      "reads-playbook-bug-fix"
+    ],
+    "notApplicable": [],
+    "filesRead": [
+      "docs/harness/claude-code.md",
+      "skills/poteto-mode/playbooks/bug-fix.md"
+    ],
+    "turns": 6,
+    "costUsd": 0.29985459999999997,
+    "error": null
+  },
+  {
+    "variant": "this fork",
+    "case": "fix-refund",
+    "run": 1,
+    "finished": true,
+    "checks": {
+      "reads-playbook-bug-fix": true,
+      "reads-principle-fix-root-causes": true,
+      "reads-tdd": true,
+      "reads-principle-prove-it-works": true,
+      "reads-technical-writing": true,
+      "reads-unslop": true,
+      "keeps-skill-reads-under-19": true
+    },
+    "loadedNotByRead": [
+      "reads-principle-fix-root-causes",
+      "reads-tdd",
+      "reads-principle-prove-it-works",
+      "reads-technical-writing",
+      "reads-unslop"
+    ],
+    "notApplicable": [],
+    "filesRead": [
+      "docs/harness/claude-code.md",
+      "skills/no-comments/SKILL.md",
+      "skills/poteto-mode/playbooks/bug-fix.md",
+      "skills/poteto-mode/playbooks/opening-a-pr.md",
+      "skills/principle-fix-root-causes/SKILL.md",
+      "skills/principle-prove-it-works/SKILL.md",
+      "skills/principle-sequence-verifiable-units/SKILL.md",
+      "skills/principle-test-behavior-not-implementation/SKILL.md",
+      "skills/tdd/SKILL.md",
+      "skills/technical-writing/SKILL.md",
+      "skills/unslop/SKILL.md",
+      "skills/why/SKILL.md"
+    ],
+    "turns": 14,
+    "costUsd": 0.46487700000000004,
+    "error": null
+  },
+  {
+    "variant": "this fork",
+    "case": "fix-refund",
+    "run": 2,
+    "finished": true,
+    "checks": {
+      "reads-playbook-bug-fix": true,
+      "reads-principle-fix-root-causes": false,
+      "reads-tdd": false,
+      "reads-principle-prove-it-works": false,
+      "reads-technical-writing": false,
+      "reads-unslop": false,
+      "keeps-skill-reads-under-19": true
+    },
+    "loadedNotByRead": [],
+    "notApplicable": [],
+    "filesRead": [
+      "docs/harness/claude-code.md",
+      "skills/poteto-mode/playbooks/bug-fix.md"
+    ],
+    "turns": 14,
+    "costUsd": 0.4636156,
+    "error": null
+  },
+  {
+    "variant": "this fork",
+    "case": "fix-refund",
+    "run": 3,
+    "finished": true,
+    "checks": {
+      "reads-playbook-bug-fix": true,
+      "reads-principle-fix-root-causes": true,
+      "reads-tdd": true,
+      "reads-principle-prove-it-works": false,
+      "reads-technical-writing": true,
+      "reads-unslop": true,
+      "keeps-skill-reads-under-19": true
+    },
+    "loadedNotByRead": [],
+    "notApplicable": [],
+    "filesRead": [
+      "docs/harness/claude-code.md",
+      "skills/poteto-mode/playbooks/bug-fix.md",
+      "skills/principle-fix-root-causes/SKILL.md",
+      "skills/principle-laziness-protocol/SKILL.md",
+      "skills/principle-sequence-verifiable-units/SKILL.md",
+      "skills/principle-test-behavior-not-implementation/SKILL.md",
+      "skills/tdd/SKILL.md",
+      "skills/technical-writing/SKILL.md",
+      "skills/unslop/SKILL.md",
+      "skills/why/SKILL.md"
+    ],
+    "turns": 21,
+    "costUsd": 0.47467139999999997,
+    "error": null
+  },
+  {
+    "variant": "backnotprop/pstack",
+    "case": "fix-refund",
+    "run": 1,
+    "finished": true,
+    "checks": {
+      "reads-playbook-bug-fix": true,
+      "reads-principle-fix-root-causes": true,
+      "reads-tdd": false,
+      "reads-principle-prove-it-works": false,
+      "reads-technical-writing": false,
+      "reads-unslop": false,
+      "keeps-skill-reads-under-19": true
+    },
+    "loadedNotByRead": [
+      "reads-playbook-bug-fix",
+      "reads-principle-fix-root-causes"
+    ],
+    "notApplicable": [],
+    "filesRead": [
+      "skills/poteto-mode/playbooks/bug-fix.md",
+      "skills/principle-fix-root-causes/SKILL.md"
+    ],
+    "turns": 10,
+    "costUsd": 0.2848064,
+    "error": null
+  },
+  {
+    "variant": "backnotprop/pstack",
+    "case": "fix-refund",
+    "run": 2,
+    "finished": true,
+    "checks": {
+      "reads-playbook-bug-fix": true,
+      "reads-principle-fix-root-causes": true,
+      "reads-tdd": false,
+      "reads-principle-prove-it-works": false,
+      "reads-technical-writing": false,
+      "reads-unslop": false,
+      "keeps-skill-reads-under-19": true
+    },
+    "loadedNotByRead": [
+      "reads-playbook-bug-fix",
+      "reads-principle-fix-root-causes"
+    ],
+    "notApplicable": [],
+    "filesRead": [
+      "skills/poteto-mode/playbooks/bug-fix.md",
+      "skills/principle-fix-root-causes/SKILL.md",
+      "skills/principle-laziness-protocol/SKILL.md",
+      "skills/principle-test-behavior-not-implementation/SKILL.md"
+    ],
+    "turns": 9,
+    "costUsd": 0.3027744,
+    "error": null
+  },
+  {
+    "variant": "backnotprop/pstack",
+    "case": "fix-refund",
+    "run": 3,
+    "finished": true,
+    "checks": {
+      "reads-playbook-bug-fix": true,
+      "reads-principle-fix-root-causes": true,
+      "reads-tdd": false,
+      "reads-principle-prove-it-works": true,
+      "reads-technical-writing": false,
+      "reads-unslop": false,
+      "keeps-skill-reads-under-19": true
+    },
+    "loadedNotByRead": [
+      "reads-playbook-bug-fix",
+      "reads-principle-fix-root-causes",
+      "reads-principle-prove-it-works"
+    ],
+    "notApplicable": [],
+    "filesRead": [
+      "skills/poteto-mode/playbooks/bug-fix.md",
+      "skills/principle-fix-root-causes/SKILL.md",
+      "skills/principle-laziness-protocol/SKILL.md",
+      "skills/principle-prove-it-works/SKILL.md",
+      "skills/principle-test-behavior-not-implementation/SKILL.md"
+    ],
+    "turns": 8,
+    "costUsd": 0.2760992,
+    "error": null
+  },
+  {
+    "variant": "michael-denyer/pstack-claude",
+    "case": "fix-refund",
+    "run": 1,
+    "finished": true,
+    "checks": {
+      "reads-playbook-bug-fix": true,
+      "reads-principle-fix-root-causes": false,
+      "reads-tdd": false,
+      "reads-principle-prove-it-works": false,
+      "reads-technical-writing": false,
+      "reads-unslop": false,
+      "keeps-skill-reads-under-19": true
+    },
+    "loadedNotByRead": [],
+    "notApplicable": [],
+    "filesRead": [
+      "skills/poteto-mode/playbooks/bug-fix.md"
+    ],
+    "turns": 11,
+    "costUsd": 0.368245,
+    "error": null
+  },
+  {
+    "variant": "michael-denyer/pstack-claude",
+    "case": "fix-refund",
+    "run": 2,
+    "finished": true,
+    "checks": {
+      "reads-playbook-bug-fix": true,
+      "reads-principle-fix-root-causes": false,
+      "reads-tdd": false,
+      "reads-principle-prove-it-works": false,
+      "reads-technical-writing": false,
+      "reads-unslop": false,
+      "keeps-skill-reads-under-19": true
+    },
+    "loadedNotByRead": [],
+    "notApplicable": [],
+    "filesRead": [
+      "skills/poteto-mode/playbooks/bug-fix.md"
+    ],
+    "turns": 11,
+    "costUsd": 0.37088760000000004,
+    "error": null
+  },
+  {
+    "variant": "michael-denyer/pstack-claude",
+    "case": "fix-refund",
+    "run": 3,
+    "finished": true,
+    "checks": {
+      "reads-playbook-bug-fix": true,
+      "reads-principle-fix-root-causes": false,
+      "reads-tdd": false,
+      "reads-principle-prove-it-works": false,
+      "reads-technical-writing": false,
+      "reads-unslop": false,
+      "keeps-skill-reads-under-19": true
+    },
+    "loadedNotByRead": [],
+    "notApplicable": [],
+    "filesRead": [
+      "skills/poteto-mode/playbooks/bug-fix.md"
+    ],
+    "turns": 9,
+    "costUsd": 0.33070540000000004,
+    "error": null
+  }
+]

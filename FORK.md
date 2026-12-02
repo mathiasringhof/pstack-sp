@@ -61,7 +61,7 @@ The source of each piece is a file in [`fork/overlay`](./fork/overlay). Edit it 
 
 ## What is measured, and what is not
 
-A pilot and a first comparison have run on one machine, on Opus 5.5 at medium effort. Their numbers are not recorded here yet. Until they are, read the overlay as a hypothesis.
+The [benchmarks](./benchmarks/README.md) compare upstream, this fork, and the two most-starred pstack ports for Claude Code, [backnotprop/pstack](https://github.com/backnotprop/pstack) and [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude). On the read-only cases, on Opus 5.5 at medium effort, the agent loaded 96% of the skills the steps called for with this fork, 49% with upstream, 29% with pstack-claude, and 24% with backnotprop, scored on the checks every variant can pass. It cost about 40% more per session than upstream, because the agent reads the files. Each result in [`benchmarks/results`](./benchmarks/results) has the report, the data per run, and what the agent said in every run that skipped a skill.
 
 The maintainer of this fork has watched upstream `poteto-mode` skip skills in real sessions. That is the reason the fork exists. It is an observation, not a number.
 
@@ -69,7 +69,7 @@ The table's rows have two sources. Four are adapted from superpowers' own red-fl
 
 ## The test harness
 
-`fork/eval.sh` runs the same prompts against upstream and against this fork with `claude plugin eval`, then prints one table. It follows upstream's [eval playbook](./skills/poteto-mode/playbooks/eval.md): an organic prompt, nothing in reach of the run that says what is measured, and chain-following read from the files the agent opened, never from what it says.
+`fork/eval.sh` runs the same prompts against upstream and against this fork with `claude plugin eval`, then prints one table. `--forks` adds the third-party forks pinned in [`fork/suite/forks.json`](./fork/suite/forks.json), and `fork/publish.mjs` copies a run into `benchmarks/results` with local paths removed. It follows upstream's [eval playbook](./skills/poteto-mode/playbooks/eval.md): an organic prompt, nothing in reach of the run that says what is measured, and chain-following read from the files the agent opened, never from what it says.
 
 ```bash
 fork/eval.sh --pilot                 # 4 sessions: one run of each read-only case, upstream alone
@@ -105,8 +105,9 @@ What the harness does not show yet:
 
 - **Long sessions.** A run is one prompt. Skips after a compaction, or late in a long task, are out of reach.
 - **Subagents, with confidence.** The write case lets the agent delegate, and the report counts kickoffs that name `worker.md` and a skill file. In the pilot, subagent tool calls did reach the transcript. How reliably is not known.
-- **The write case at all.** It needs Claude Code's shell sandbox: built in on macOS, `bubblewrap` and `socat` on Linux. It was built without one and has never run.
+- **The write case, with confidence.** It needs Claude Code's shell sandbox: built in on macOS, `bubblewrap` and `socat` on Linux. It has run three times per variant on macOS, which is a direction, not a measurement.
 - **More than one setup.** Every session so far ran on one machine, on Opus 5.5 at medium effort.
+- **Reads the shell hides.** With `Bash`, the agent often reads a skill with `cat`. The report counts a path the command names, after expanding variables the command sets itself. A path built any other way is missed.
 
 ## Keeping up with upstream
 
