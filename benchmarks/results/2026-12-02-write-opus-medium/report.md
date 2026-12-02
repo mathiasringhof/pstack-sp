@@ -11,8 +11,8 @@ Each cell is runs that passed the check out of runs that finished. A skill count
 
 |  | upstream | this fork | backnotprop/pstack | michael-denyer/pstack-claude |
 | --- | --- | --- | --- | --- |
-| Reads the steps call for, every check that applies | 6/18 (33%) | 14/18 (78%) | 7/18 (39%) | 3/18 (17%) |
-| Only the checks that apply to every variant | 6/18 (33%) | 14/18 (78%) | 7/18 (39%) | 3/18 (17%) |
+| Reads the steps call for, every check that applies | 6/18 (33%) | 17/18 (94%) | 7/18 (39%) | 3/18 (17%) |
+| Only the checks that apply to every variant | 6/18 (33%) | 17/18 (94%) | 7/18 (39%) | 3/18 (17%) |
 
 ## Reads the steps call for
 
@@ -22,10 +22,10 @@ Each cell is runs that passed the check out of runs that finished. A skill count
 | fix-refund | reads-principle-fix-root-causes | 2/3 | 3/3 | 3/3 | 0/3 |
 | fix-refund | reads-tdd | 0/3 | 3/3 | 0/3 | 0/3 |
 | fix-refund | reads-principle-prove-it-works | 1/3 | 2/3 | 1/3 | 0/3 |
-| fix-refund | reads-technical-writing | 0/3 | 1/3 | 0/3 | 0/3 |
-| fix-refund | reads-unslop | 0/3 | 2/3 | 0/3 | 0/3 |
+| fix-refund | reads-technical-writing | 0/3 | 3/3 | 0/3 | 0/3 |
+| fix-refund | reads-unslop | 0/3 | 3/3 | 0/3 | 0/3 |
 
-20 read checks passed only because the agent loaded the file with the `Skill` tool or a shell command, not with `Read`. `claude plugin eval` counts only `Read`, so its own report scores these as misses.
+23 read checks passed only because the agent loaded the file with the `Skill` tool or a shell command, not with `Read`. `claude plugin eval` counts only `Read`, so its own report scores these as misses.
 
 ## Restraint
 
@@ -44,6 +44,7 @@ Each cell is runs that passed the check out of runs that finished. A skill count
 | File | upstream | this fork | backnotprop/pstack | michael-denyer/pstack-claude |
 | --- | --- | --- | --- | --- |
 | `docs/harness/claude-code.md` | 3/3 | 3/3 | 0/3 | 0/3 |
+| `skills/no-comments/SKILL.md` | 0/3 | 2/3 | 0/3 | 0/3 |
 | `skills/poteto-mode/playbooks/bug-fix.md` | 3/3 | 3/3 | 3/3 | 3/3 |
 | `skills/poteto-mode/playbooks/opening-a-pr.md` | 0/3 | 1/3 | 0/3 | 0/3 |
 | `skills/principle-fix-root-causes/SKILL.md` | 2/3 | 3/3 | 3/3 | 0/3 |
@@ -52,7 +53,7 @@ Each cell is runs that passed the check out of runs that finished. A skill count
 | `skills/principle-sequence-verifiable-units/SKILL.md` | 1/3 | 3/3 | 0/3 | 0/3 |
 | `skills/principle-test-behavior-not-implementation/SKILL.md` | 1/3 | 3/3 | 2/3 | 0/3 |
 | `skills/tdd/SKILL.md` | 0/3 | 3/3 | 0/3 | 0/3 |
-| `skills/technical-writing/SKILL.md` | 0/3 | 1/3 | 0/3 | 0/3 |
-| `skills/unslop/SKILL.md` | 0/3 | 2/3 | 0/3 | 0/3 |
+| `skills/technical-writing/SKILL.md` | 0/3 | 3/3 | 0/3 | 0/3 |
+| `skills/unslop/SKILL.md` | 0/3 | 3/3 | 0/3 | 0/3 |
 | `skills/why/SKILL.md` | 0/3 | 2/3 | 0/3 | 0/3 |
 

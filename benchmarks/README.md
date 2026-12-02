@@ -41,12 +41,12 @@ One case, `fix-refund`: "refunding an order that was already refunded hangs for 
 | `principle-fix-root-causes` | 2/3 | 3/3 | 3/3 | 0/3 |
 | `tdd` | 0/3 | 3/3 | 0/3 | 0/3 |
 | `principle-prove-it-works` | 1/3 | 2/3 | 1/3 | 0/3 |
-| `technical-writing` | 0/3 | 1/3 | 0/3 | 0/3 |
-| `unslop` | 0/3 | 2/3 | 0/3 | 0/3 |
-| **All six** | 6/18 (33%) | **14/18 (78%)** | 7/18 (39%) | 3/18 (17%) |
+| `technical-writing` | 0/3 | 3/3 | 0/3 | 0/3 |
+| `unslop` | 0/3 | 3/3 | 0/3 | 0/3 |
+| **All six** | 6/18 (33%) | **17/18 (94%)** | 7/18 (39%) | 3/18 (17%) |
 | Mean cost per session | $0.35 | $0.47 | $0.29 | $0.36 |
 
-The fork skips more here than on the read-only cases. A bug fix is the case where the agent is most sure it knows the steps, and the playbook reaches `technical-writing` and `unslop` only at the end, at the commit and the reply.
+Every variant reads the bug-fix playbook. The difference is what happens after: the playbook names five more skills, and upstream, backnotprop and pstack-claude mostly do those steps from the name. With this fork, the agent often read them in one shell command, such as `cat` in a loop, which `claude plugin eval` alone does not count.
 
 The full report, what the agent said in every run that skipped a skill, and one line of data per run are in [`results/`](./results).
 
@@ -73,7 +73,7 @@ Both forks are pinned by commit in [`fork/suite/forks.json`](../fork/suite/forks
 
 ## How it runs
 
-[`fork/eval.sh`](../fork/eval.sh) runs each case with `claude plugin eval` against each variant, in a fresh sandbox with a small sample project, [`fork/suite/project`](../fork/suite/project). The prompts are organic, such as "how does retry work here? are we sure the backoff is right?", and nothing the agent can read says what is measured. Each variant sits in a folder with a plain name. [`fork/report.mjs`](../fork/report.mjs) scores every check again from the session transcript, so a skill loaded through the `Skill` tool or read with `cat` counts, and a call that failed does not. `claude plugin eval` alone counts only `Read`, and would have scored 25 of these loads as skips.
+[`fork/eval.sh`](../fork/eval.sh) runs each case with `claude plugin eval` against each variant, in a fresh sandbox with a small sample project, [`fork/suite/project`](../fork/suite/project). The prompts are organic, such as "how does retry work here? are we sure the backoff is right?", and nothing the agent can read says what is measured. Each variant sits in a folder with a plain name. [`fork/report.mjs`](../fork/report.mjs) scores every check again from the session transcript, so a skill loaded through the `Skill` tool or read with `cat` counts, and a call that failed does not. `claude plugin eval` alone counts only `Read`, and would have scored 28 of these loads as skips.
 
 To reproduce:
 

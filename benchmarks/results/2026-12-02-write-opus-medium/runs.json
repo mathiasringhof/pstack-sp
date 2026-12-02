@@ -96,7 +96,7 @@
       "reads-principle-fix-root-causes": true,
       "reads-tdd": true,
       "reads-principle-prove-it-works": true,
-      "reads-technical-writing": false,
+      "reads-technical-writing": true,
       "reads-unslop": true,
       "keeps-skill-reads-under-19": true
     },
@@ -104,11 +104,13 @@
       "reads-principle-fix-root-causes",
       "reads-tdd",
       "reads-principle-prove-it-works",
+      "reads-technical-writing",
       "reads-unslop"
     ],
     "notApplicable": [],
     "filesRead": [
       "docs/harness/claude-code.md",
+      "skills/no-comments/SKILL.md",
       "skills/poteto-mode/playbooks/bug-fix.md",
       "skills/poteto-mode/playbooks/opening-a-pr.md",
       "skills/principle-fix-root-causes/SKILL.md",
@@ -116,6 +118,7 @@
       "skills/principle-sequence-verifiable-units/SKILL.md",
       "skills/principle-test-behavior-not-implementation/SKILL.md",
       "skills/tdd/SKILL.md",
+      "skills/technical-writing/SKILL.md",
       "skills/unslop/SKILL.md",
       "skills/why/SKILL.md"
     ],
@@ -133,25 +136,30 @@
       "reads-principle-fix-root-causes": true,
       "reads-tdd": true,
       "reads-principle-prove-it-works": true,
-      "reads-technical-writing": false,
-      "reads-unslop": false,
+      "reads-technical-writing": true,
+      "reads-unslop": true,
       "keeps-skill-reads-under-19": true
     },
     "loadedNotByRead": [
       "reads-principle-fix-root-causes",
       "reads-tdd",
-      "reads-principle-prove-it-works"
+      "reads-principle-prove-it-works",
+      "reads-technical-writing",
+      "reads-unslop"
     ],
     "notApplicable": [],
     "filesRead": [
       "docs/harness/claude-code.md",
+      "skills/no-comments/SKILL.md",
       "skills/poteto-mode/playbooks/bug-fix.md",
       "skills/principle-fix-root-causes/SKILL.md",
       "skills/principle-laziness-protocol/SKILL.md",
       "skills/principle-prove-it-works/SKILL.md",
       "skills/principle-sequence-verifiable-units/SKILL.md",
       "skills/principle-test-behavior-not-implementation/SKILL.md",
-      "skills/tdd/SKILL.md"
+      "skills/tdd/SKILL.md",
+      "skills/technical-writing/SKILL.md",
+      "skills/unslop/SKILL.md"
     ],
     "turns": 14,
     "costUsd": 0.4636156,

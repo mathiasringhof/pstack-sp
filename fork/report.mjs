@@ -13,7 +13,7 @@
 // the model invoke its skills loads them through `Skill`, and an agent with `Bash` often reads with `cat`,
 // so each check is scored again from the transcript, with the case's own pattern.
 
-import { existsSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, readdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -83,26 +83,34 @@ const real = (path) => {
 };
 const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const textOf = (content) => (typeof content === "string" ? content : Array.isArray(content) ? content.map((part) => (typeof part?.text === "string" ? part.text : JSON.stringify(part))).join("\n") : JSON.stringify(content ?? ""));
-const walk = (dir) => readdirSync(dir).flatMap((name) => (name === ".git" || name === "samples" ? [] : statSync(join(dir, name)).isDirectory() ? walk(join(dir, name)) : [join(dir, name)]));
+// Links are not followed, so a dangling or looping link cannot stop the report or lead it out of the tree.
+const walk = (dir) =>
+  readdirSync(dir).flatMap((name) => {
+    if (name === ".git" || name === "samples") return [];
+    const stat = lstatSync(join(dir, name));
+    return stat.isSymbolicLink() ? [] : stat.isDirectory() ? walk(join(dir, name)) : [join(dir, name)];
+  });
 
 // What a variant ships, and how to recognize each file in a shell command's output. A shell read is too varied
 // to parse (variables, loops, `sed -n`), so a file counts as read by the shell when a command that succeeded
 // printed two of its long lines. One line is not enough: a `grep` over the skills prints single lines.
 function catalog(root) {
   const top = real(root);
-  const files = walk(top).filter((path) => path.endsWith(".md")).map((path) => path.slice(top.length + 1));
-  const marks = new Map();
-  const seen = new Map();
-  for (const file of files) {
+  const files = walk(top).map((path) => path.slice(top.length + 1));
+  const candidates = new Map();
+  const count = new Map();
+  for (const file of files.filter((path) => path.endsWith(".md"))) {
     const body = readFileSync(join(top, file), "utf8").replace(/^---\n[\s\S]*?\n---\n/, "");
-    const long = body.split("\n").slice(0, 60).map((line) => line.trim()).filter((line) => line.length >= 40);
-    const picked = [...new Set(long)].sort((a, b) => b.length - a.length).slice(0, 2);
-    if (picked.length < 2) continue;
-    marks.set(file, picked);
-    for (const line of picked) seen.set(line, (seen.get(line) ?? 0) + 1);
+    const long = [...new Set(body.split("\n").slice(0, 60).map((line) => line.trim()).filter((line) => line.length >= 40))];
+    candidates.set(file, long);
+    for (const line of long) count.set(line, (count.get(line) ?? 0) + 1);
   }
-  // A line two files share proves neither.
-  for (const [file, picked] of marks) if (picked.some((line) => seen.get(line) > 1)) marks.delete(file);
+  // The two longest lines no other file has. A shared line, such as boilerplate, proves nothing.
+  const marks = new Map();
+  for (const [file, long] of candidates) {
+    const picked = long.filter((line) => count.get(line) === 1).sort((x, y) => y.length - x.length).slice(0, 2);
+    if (picked.length === 2) marks.set(file, picked);
+  }
   return { top, files: new Set(files), marks };
 }
 
@@ -152,8 +160,22 @@ function readTrace(path, shipped, caseNames) {
     if (event.said) return [event];
     const block = calls.get(event.call);
     const result = results.get(event.call);
-    if (!result || result.failed) return [];
+    if (!result) return [];
     const found = [];
+    // A compound shell command can print files and then fail on a later step, so its output counts either way.
+    // `Read` and `Skill` deliver nothing when they fail.
+    if (block.name === "Bash") {
+      const printed = [];
+      for (const [file, picked] of marks) {
+        const at = picked.map((line) => result.shown.indexOf(line));
+        if (at.every((index) => index >= 0)) printed.push({ file, how: "Bash", at: Math.min(...at) });
+      }
+      found.push(...printed.sort((x, y) => x.at - y.at).map(({ file, how }) => ({ file, how })));
+    }
+    if (result.failed) {
+      loads.push(...found);
+      return found.map((load) => ({ load }));
+    }
     if (block.name === "Read" && typeof block.input?.file_path === "string") {
       const file = real(block.input.file_path);
       if (file.startsWith(prefix) && files.has(file.slice(prefix.length))) found.push({ file: file.slice(prefix.length), how: "Read" });
@@ -161,9 +183,6 @@ function readTrace(path, shipped, caseNames) {
     if (block.name === "Skill" && typeof block.input?.skill === "string") {
       const [scope, name] = block.input.skill.includes(":") ? block.input.skill.split(":") : ["pstack", block.input.skill];
       if (scope === "pstack" && files.has(`skills/${name}/SKILL.md`)) found.push({ file: `skills/${name}/SKILL.md`, how: "Skill" });
-    }
-    if (block.name === "Bash") {
-      for (const [file, picked] of marks) if (picked.every((line) => result.shown.includes(line))) found.push({ file, how: "Bash" });
     }
     loads.push(...found);
     return found.map((load) => ({ load }));
@@ -198,22 +217,24 @@ const cases = [...new Set(variants.flatMap((variant) => variant.result.cases.map
 // file read twice is one load. A run with no transcript keeps the CLI's verdicts, and the header says so.
 let notByRead = 0;
 for (const variant of variants) {
-  const shipped = catalog(variant.result.suite?.plugins?.[0]?.path ?? join(out, "..", variant.dir));
+  // The tree the run loaded, or the copy beside the results when that has moved. With neither, the CLI's verdicts stay.
+  const tree = [variant.result.suite?.plugins?.[0]?.path, join(out, "..", variant.dir)].find((path) => path && existsSync(path));
+  const shipped = tree ? catalog(tree) : null;
   variant.unscored = 0;
   variant.scored = Object.fromEntries(
     cases.map((name) => {
       const checks = checksOf(variant, name);
       const runs = (variant.result.cases.find((item) => item.name === name)?.arms?.with ?? []).map((run, index) => {
-        const trace = readTrace(run.tracePath, shipped, cases);
-        const verdicts = Object.fromEntries((run.graders ?? []).map((grader) => [grader.name, grader.passed]));
+        const trace = shipped ? readTrace(run.tracePath, shipped, cases) : null;
+        const cli = Object.fromEntries((run.graders ?? []).map((grader) => [grader.name, grader.passed]));
+        const verdicts = { ...cli };
         const loadedOtherwise = [];
         if (trace && checks) {
           for (const check of checks) {
             const matching = (how) => new Set(trace.loads.filter((load) => (!how || load.how === how) && check.pattern.test(load.file)).map((load) => load.file)).size;
             const count = matching();
             const passed = count >= check.min && count <= check.max;
-            const byRead = matching("Read");
-            if (passed && !(byRead >= check.min && byRead <= check.max) && check.name.startsWith("reads-")) {
+            if (passed && cli[check.name] === false && check.name.startsWith("reads-")) {
               notByRead += 1;
               loadedOtherwise.push(check.name);
             }
