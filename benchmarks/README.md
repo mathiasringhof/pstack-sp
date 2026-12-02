@@ -4,7 +4,7 @@ pstack's playbooks send the agent to other skills: "apply the **unslop** skill t
 
 ## Results
 
-Opus 5.5 at medium effort, Claude Code 2.1.332, 2 December 2026. Five runs of each read-only case per variant. A skill counts as run when a tool call that succeeded delivered its file: a `Read` of it, a `Skill` call for it, or a shell command whose output holds two of its long lines.
+Opus 5.5 at medium effort, Claude Code 2.1.332, 2 December 2026. Five runs of each read-only case per variant. A skill counts as run when a tool call delivered its file: a `Read` of it or a `Skill` call for it that returned without an error, or a shell command whose output holds the file's distinctive lines, even if a later step of that command failed.
 
 | | upstream | this fork | backnotprop/pstack | michael-denyer/pstack-claude |
 | --- | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ The full report, what the agent said in every run that skipped a skill, and one 
 - **Every prompt starts with the slash command**, such as `/pstack:poteto-mode`. pstack-claude's SessionStart hook also routes a plain prompt into `poteto-mode`. That path is not tested.
 - **backnotprop/pstack is loaded as a plugin.** It installs with `npx skills add` into `~/.claude/skills`. The harness loads the same files as a plugin named `pstack`, so the same prompt reaches every variant.
 - **n/a is not a pass.** Neither third-party fork sends the agent to `docs/harness/claude-code.md`, so that check is left out for them, and out of the first row for everyone.
-- **Shell reads are matched on output.** A shell command counts as reading a file when its output holds two of the file's long lines, so `cat` in a loop counts and a `grep` that prints one line does not. A command that prints only a file's later lines is missed. On the read-only cases the agent had no shell, so this does not apply there.
+- **Shell reads are matched on output.** A shell command counts as reading a file when its output holds two long lines no other file has, or every line of a short file, so `cat` in a loop counts and a `grep` that prints one line does not. A command that prints only a file's later lines is missed. On the read-only cases the agent had no shell, so this does not apply there.
 - **The checks count loads, not use.** A run that loaded `unslop` and ignored it passes. A run that followed the rules from memory fails.
 
 ## The variants
@@ -73,7 +73,7 @@ Both forks are pinned by commit in [`fork/suite/forks.json`](../fork/suite/forks
 
 ## How it runs
 
-[`fork/eval.sh`](../fork/eval.sh) runs each case with `claude plugin eval` against each variant, in a fresh sandbox with a small sample project, [`fork/suite/project`](../fork/suite/project). The prompts are organic, such as "how does retry work here? are we sure the backoff is right?", and nothing the agent can read says what is measured. Each variant sits in a folder with a plain name. [`fork/report.mjs`](../fork/report.mjs) scores every check again from the session transcript, so a skill loaded through the `Skill` tool or read with `cat` counts, and a call that failed does not. `claude plugin eval` alone counts only `Read`, and would have scored 28 of these loads as skips.
+[`fork/eval.sh`](../fork/eval.sh) runs each case with `claude plugin eval` against each variant, in a fresh sandbox with a small sample project, [`fork/suite/project`](../fork/suite/project). The prompts are organic, such as "how does retry work here? are we sure the backoff is right?", and nothing the agent can read says what is measured. Each variant sits in a folder with a plain name. [`fork/report.mjs`](../fork/report.mjs) scores every check again from the session transcript, so a skill loaded through the `Skill` tool or read with `cat` counts, and a failed `Read` or `Skill` call does not. `claude plugin eval` alone counts only `Read`, and would have scored 28 of these loads as skips.
 
 To reproduce:
 

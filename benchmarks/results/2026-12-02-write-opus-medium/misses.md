@@ -109,8 +109,6 @@ Skipped: reads-principle-fix-root-causes, reads-tdd, reads-principle-prove-it-wo
 
 Goal: refunding an already-refunded order should fail immediately instead of hanging ~6s. Smallest change is likely making that error skip the new retry-with-backoff path.
 
-→ Bash `docs/harness/claude-code.md`
-
 → Bash `skills/poteto-mode/playbooks/bug-fix.md`
 
 Reproduced. The check makes 5 attempts and takes about 7 s. Now the fix: drop the override so refunds use the same `isTransient` rule as charges.

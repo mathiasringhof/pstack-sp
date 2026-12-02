@@ -5,7 +5,7 @@
 - **backnotprop/pstack**: pstack 0.15.50 from https://github.com/backnotprop/pstack at `4b327b3`, Claude Code 2.1.332, model opus, effort medium.
 - **michael-denyer/pstack-claude**: pstack 0.9.163 from https://github.com/michael-denyer/pstack-claude at `3089f16`, Claude Code 2.1.332, model opus, effort medium.
 
-Each cell is runs that passed the check out of runs that finished. A skill counts as run when a call that succeeded delivered its file: a `Read` of the file in the variant, a `Skill` call for it, or a shell command whose output holds two of its long lines.
+Each cell is runs that passed the check out of runs that finished. A skill counts as run when a call delivered its file: a `Read` of the file in the variant or a `Skill` call for it, either without an error, or a shell command whose output holds the file's distinctive lines, even when a later step of that command failed.
 
 ## Overall
 
@@ -43,7 +43,7 @@ Each cell is runs that passed the check out of runs that finished. A skill count
 
 | File | upstream | this fork | backnotprop/pstack | michael-denyer/pstack-claude |
 | --- | --- | --- | --- | --- |
-| `docs/harness/claude-code.md` | 3/3 | 3/3 | 0/3 | 0/3 |
+| `docs/harness/claude-code.md` | 2/3 | 3/3 | 0/3 | 0/3 |
 | `skills/no-comments/SKILL.md` | 0/3 | 2/3 | 0/3 | 0/3 |
 | `skills/poteto-mode/playbooks/bug-fix.md` | 3/3 | 3/3 | 3/3 | 3/3 |
 | `skills/poteto-mode/playbooks/opening-a-pr.md` | 0/3 | 1/3 | 0/3 | 0/3 |
@@ -55,5 +55,5 @@ Each cell is runs that passed the check out of runs that finished. A skill count
 | `skills/tdd/SKILL.md` | 0/3 | 3/3 | 0/3 | 0/3 |
 | `skills/technical-writing/SKILL.md` | 0/3 | 3/3 | 0/3 | 0/3 |
 | `skills/unslop/SKILL.md` | 0/3 | 3/3 | 0/3 | 0/3 |
-| `skills/why/SKILL.md` | 0/3 | 2/3 | 0/3 | 0/3 |
+| `skills/why/SKILL.md` | 0/3 | 3/3 | 0/3 | 0/3 |
 

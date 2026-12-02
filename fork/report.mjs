@@ -94,30 +94,38 @@ const walk = (dir) =>
 // What a variant ships, and how to recognize each file in a shell command's output. A shell read is too varied
 // to parse (variables, loops, `sed -n`), so a file counts as read by the shell when a command that succeeded
 // printed two of its long lines. One line is not enough: a `grep` over the skills prints single lines.
-function catalog(root) {
-  const top = real(root);
+// `recorded` is the plugin path the run loaded, which its transcript names. `tree` is where those files are now.
+function catalog(recorded, tree) {
+  const roots = [...new Set([recorded, tree].filter(Boolean).map(real))];
+  if (!tree) return { roots, files: new Set(), marks: new Map() };
+  const top = real(tree);
   const files = walk(top).map((path) => path.slice(top.length + 1));
   const candidates = new Map();
   const count = new Map();
   for (const file of files.filter((path) => path.endsWith(".md"))) {
-    const body = readFileSync(join(top, file), "utf8").replace(/^---\n[\s\S]*?\n---\n/, "");
-    const long = [...new Set(body.split("\n").slice(0, 60).map((line) => line.trim()).filter((line) => line.length >= 40))];
-    candidates.set(file, long);
-    for (const line of long) count.set(line, (count.get(line) ?? 0) + 1);
+    const whole = readFileSync(join(top, file), "utf8");
+    const body = whole.replace(/^---\n[\s\S]*?\n---\n/, "");
+    const lines = [...new Set(body.split("\n").map((line) => line.trim()).filter((line) => line.length >= 20))];
+    const every = [...new Set(whole.split("\n").map((line) => line.trim()).filter((line) => line.length >= 3))];
+    candidates.set(file, { lines, every });
+    for (const line of new Set([...lines, ...every])) count.set(line, (count.get(line) ?? 0) + 1);
   }
-  // The two longest lines no other file has. A shared line, such as boilerplate, proves nothing.
+  // The two longest lines in a file's opening that no other file has. A shared line, such as boilerplate, proves
+  // nothing. A short file with fewer than two is recognized by every line of it, frontmatter included, which no `grep` prints.
   const marks = new Map();
-  for (const [file, long] of candidates) {
-    const picked = long.filter((line) => count.get(line) === 1).sort((x, y) => y.length - x.length).slice(0, 2);
+  for (const [file, { lines, every }] of candidates) {
+    const opening = lines.slice(0, 60).filter((line) => line.length >= 40 && count.get(line) === 1);
+    const picked = opening.sort((x, y) => y.length - x.length).slice(0, 2);
     if (picked.length === 2) marks.set(file, picked);
+    else if (every.length >= 3 && every.some((line) => count.get(line) === 1)) marks.set(file, every);
   }
-  return { top, files: new Set(files), marks };
+  return { roots, files: new Set(files), marks };
 }
 
 function readTrace(path, shipped, caseNames) {
   if (!path || !existsSync(path)) return null;
-  const { top, files, marks } = shipped;
-  const prefix = `${top}/`;
+  const { roots, files, marks } = shipped;
+  const within = (path) => roots.map((root) => `${root}/`).find((prefix) => path.startsWith(prefix));
   const answerKey = new RegExp(`samples/(?:${caseNames.map(escape).join("|")})/`);
   const calls = new Map();
   const results = new Map();
@@ -142,7 +150,7 @@ function readTrace(path, shipped, caseNames) {
       if (block.type !== "tool_use") continue;
       const input = JSON.stringify(block.input ?? {});
       const searched = typeof block.input?.path === "string" ? real(block.input.path) : null;
-      if (input.includes(`${prefix}samples`) || (searched && (top === searched || top.startsWith(`${searched}/`)))) trace.sawCases.push(`${block.name} ${input.slice(0, 200)}`);
+      if (roots.some((root) => input.includes(`${root}/samples`) || (searched && (root === searched || root.startsWith(`${searched}/`))))) trace.sawCases.push(`${block.name} ${input.slice(0, 200)}`);
       if (block.name === "Agent" || block.name === "Task") {
         trace.agents += 1;
         if (input.includes("worker.md")) trace.withWorker += 1;
@@ -178,7 +186,8 @@ function readTrace(path, shipped, caseNames) {
     }
     if (block.name === "Read" && typeof block.input?.file_path === "string") {
       const file = real(block.input.file_path);
-      if (file.startsWith(prefix) && files.has(file.slice(prefix.length))) found.push({ file: file.slice(prefix.length), how: "Read" });
+      const prefix = within(file);
+      if (prefix && files.has(file.slice(prefix.length))) found.push({ file: file.slice(prefix.length), how: "Read" });
     }
     if (block.name === "Skill" && typeof block.input?.skill === "string") {
       const [scope, name] = block.input.skill.includes(":") ? block.input.skill.split(":") : ["pstack", block.input.skill];
@@ -218,18 +227,19 @@ const cases = [...new Set(variants.flatMap((variant) => variant.result.cases.map
 let notByRead = 0;
 for (const variant of variants) {
   // The tree the run loaded, or the copy beside the results when that has moved. With neither, the CLI's verdicts stay.
-  const tree = [variant.result.suite?.plugins?.[0]?.path, join(out, "..", variant.dir)].find((path) => path && existsSync(path));
-  const shipped = tree ? catalog(tree) : null;
+  const recorded = variant.result.suite?.plugins?.[0]?.path ?? join(out, "..", variant.dir);
+  const tree = [recorded, join(out, "..", variant.dir)].find((path) => path && existsSync(path));
+  const shipped = catalog(recorded, tree);
   variant.unscored = 0;
   variant.scored = Object.fromEntries(
     cases.map((name) => {
       const checks = checksOf(variant, name);
       const runs = (variant.result.cases.find((item) => item.name === name)?.arms?.with ?? []).map((run, index) => {
-        const trace = shipped ? readTrace(run.tracePath, shipped, cases) : null;
+        const trace = readTrace(run.tracePath, shipped, cases);
         const cli = Object.fromEntries((run.graders ?? []).map((grader) => [grader.name, grader.passed]));
         const verdicts = { ...cli };
         const loadedOtherwise = [];
-        if (trace && checks) {
+        if (trace && checks && tree) {
           for (const check of checks) {
             const matching = (how) => new Set(trace.loads.filter((load) => (!how || load.how === how) && check.pattern.test(load.file)).map((load) => load.file)).size;
             const count = matching();
@@ -267,7 +277,7 @@ for (const variant of variants) {
 }
 for (const variant of failed) lines.push(`- **${variant.label}**: no result. It failed before it wrote one, so this comparison is incomplete. Its output is above, in the eval.sh log.`);
 if (!snapshot && pinnedForks.length) lines.push("", "This run predates the snapshot of `fork/suite/forks.json`, so its n/a rules come from today's file.");
-lines.push("", "Each cell is runs that passed the check out of runs that finished. A skill counts as run when a call that succeeded delivered its file: a `Read` of the file in the variant, a `Skill` call for it, or a shell command whose output holds two of its long lines.", "");
+lines.push("", "Each cell is runs that passed the check out of runs that finished. A skill counts as run when a call delivered its file: a `Read` of the file in the variant or a `Skill` call for it, either without an error, or a shell command whose output holds the file's distinctive lines, even when a later step of that command failed.", "");
 
 // A check that is n/a for any variant is left out of the second row, so every variant there is scored on the same checks.
 const skippedAnywhere = (check) => variants.some((variant) => notApplicable(variant, check));

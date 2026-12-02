@@ -79,7 +79,6 @@
     ],
     "notApplicable": [],
     "filesRead": [
-      "docs/harness/claude-code.md",
       "skills/poteto-mode/playbooks/bug-fix.md"
     ],
     "turns": 6,
@@ -159,7 +158,8 @@
       "skills/principle-test-behavior-not-implementation/SKILL.md",
       "skills/tdd/SKILL.md",
       "skills/technical-writing/SKILL.md",
-      "skills/unslop/SKILL.md"
+      "skills/unslop/SKILL.md",
+      "skills/why/SKILL.md"
     ],
     "turns": 14,
     "costUsd": 0.4636156,
