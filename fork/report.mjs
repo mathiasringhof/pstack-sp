@@ -13,6 +13,7 @@
 // the model invoke its skills loads them through `Skill`, and an agent with `Bash` often reads with `cat`,
 // so each check is scored again from the transcript, with the case's own pattern.
 
+import { digest as fingerprint, sha } from "./fingerprint.mjs";
 import { existsSync, lstatSync, readdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -206,6 +207,19 @@ function readTrace(path, shipped, caseNames) {
 // A run whose agent waits on background subagents ends its turn and resumes once per report, so the trace holds
 // one result per resumption. `claude plugin eval` keeps the last one's num_turns. Add them all up instead.
 // total_cost_usd is already the session's running total, so cost needs no change.
+// The plugin fingerprints eval.sh recorded, from out/digests.tsv, by variant folder.
+// Each entry is [plugin fingerprint, samples/ fingerprint]. An empty field was not recorded.
+function keptDigests() {
+  const file = join(out, "digests.tsv");
+  return existsSync(file) ? Object.fromEntries(readFileSync(file, "utf8").trim().split("\n").filter(Boolean).map((line) => [line.split("\t")[0], line.split("\t").slice(1)])) : {};
+}
+
+// The transcript fingerprints eval.sh recorded for a variant, from out/<variant>/traces.tsv.
+function keptSums(dir) {
+  const file = join(out, dir, "traces.tsv");
+  return existsSync(file) ? Object.fromEntries(readFileSync(file, "utf8").trim().split("\n").filter(Boolean).map((line) => line.split("\t"))) : {};
+}
+
 function turnsOf(run) {
   if (!run.tracePath || !existsSync(run.tracePath)) return run.turns ?? 0;
   const results = readFileSync(run.tracePath, "utf8")
@@ -230,13 +244,64 @@ let notByRead = 0;
 for (const variant of variants) {
   // The tree the run loaded, or the copy beside the results when that has moved. With neither, the CLI's verdicts stay.
   const recorded = variant.result.suite?.plugins?.[0]?.path ?? join(out, "..", variant.dir);
-  const tree = [recorded, join(out, "..", variant.dir)].find((path) => path && existsSync(path));
+  // The copy beside the results comes first: it is the snapshot this run kept. The recorded path still names
+  // the files in the transcript.
+  // A folder counts only when it holds a plugin: a manifest and a skills folder, not just the samples.
+  const isPlugin = (path) => path && existsSync(join(path, "skills")) && (existsSync(join(path, "plugin.json")) || existsSync(join(path, ".claude-plugin", "plugin.json")));
+  // When eval.sh recorded a fingerprint, the tree must match it. With none matching, the variant is scored
+  // without a tree, which marks it as not comparable.
+  const [recordedDigest, recordedCases] = keptDigests()[variant.dir] ?? [];
+  const fingerprintOf = (path, cases) => {
+    try {
+      return fingerprint(path, cases);
+    } catch {
+      return null;
+    }
+  };
+  // Without a recorded fingerprint, a copy is used only when its manifest names the plugin and version the
+  // sessions loaded.
+  const target = variant.result.suite?.plugins?.[0];
+  const sameManifest = (path) => {
+    const manifest = [join(path, ".claude-plugin", "plugin.json"), join(path, "plugin.json")].find((file) => existsSync(file));
+    const { name, version } = manifest ? JSON.parse(readFileSync(manifest, "utf8")) : {};
+    return name === target?.name && version === target?.version;
+  };
+  // The saved copy comes first: for a merged run it is the copy the merge checked. The recorded path still names
+  // the files in the transcript.
+  const candidates = [join(out, "..", variant.dir), recorded];
+  const matches = (path) => (recordedDigest ? fingerprintOf(path) === recordedDigest : sameManifest(path));
+  let tree = candidates.find((path) => isPlugin(path) && matches(path));
+  // The checks come from the case files beside the results. When their fingerprint was recorded and no longer
+  // matches, the run is scored without a tree, which marks the variant as not comparable.
+  const casesChanged = Boolean(recordedCases) && fingerprintOf(join(out, "..", variant.dir), true) !== recordedCases;
+  if (casesChanged) {
+    console.error(`${variant.label}: the case files no longer match their recorded fingerprint`);
+    tree = undefined;
+  }
   const shipped = catalog(recorded, tree);
   variant.unscored = 0;
   variant.scored = Object.fromEntries(
     cases.map((name) => {
-      const checks = checksOf(variant, name);
+      // Changed case files are not read at all, so a damaged one cannot stop the report. The variant keeps
+      // the CLI's verdicts and is marked as not comparable.
+      const checks = casesChanged ? null : checksOf(variant, name);
       const runs = (variant.result.cases.find((item) => item.name === name)?.arms?.with ?? []).map((run, index) => {
+        // A run keeps copies of its transcripts beside its results, which still work after the temporary
+        // folders are cleaned or the run moves.
+        // The kept copy if there is one, else the CLI's original. When eval.sh recorded a fingerprint, the file
+        // used must match it. One that does not is not used, and the run is scored without a transcript, which
+        // marks its variant as not comparable in the header.
+        const copy = join(out, variant.dir, "traces", `${name}-${index + 1}.jsonl`);
+        const sums = keptSums(variant.dir);
+        const sum = sums[`${name}-${index + 1}`];
+        // A variant that recorded fingerprints must have one for every session that reached the model.
+        const required = Object.keys(sums).length > 0 && graded(run);
+        // The first transcript that exists and, when a fingerprint was recorded, matches it.
+        const chosen = [copy, run.tracePath].find((path) => path && existsSync(path) && (!required || (sum && sha(path) === sum)));
+        if (required && !chosen) {
+          console.error(`${variant.label}, ${name} run ${index + 1}: no transcript matches its recorded fingerprint, so none is used`);
+          run.tracePath = null;
+        } else run.tracePath = chosen;
         const trace = readTrace(run.tracePath, shipped, cases);
         const cli = Object.fromEntries((run.graders ?? []).map((grader) => [grader.name, grader.passed]));
         const verdicts = { ...cli };

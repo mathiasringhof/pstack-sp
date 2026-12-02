@@ -20,11 +20,21 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dest = join(ROOT, "benchmarks", "results", name);
 
 const work = resolve(out, "..");
-// Paths from the machine that ran it: its home, the run folder, the sandbox, and any other home folder.
+// The run folders each variant was loaded from. A merged run's transcripts name the original runs, which may sit
+// anywhere, such as on a shared cache mount.
+const origins = (existsSync(join(out, "variants.tsv")) ? readFileSync(join(out, "variants.tsv"), "utf8").trim().split("\n") : [])
+  .map((line) => join(out, line.split("\t")[0], "aggregate-result.json"))
+  .filter((file) => existsSync(file))
+  .map((file) => JSON.parse(readFileSync(file, "utf8")).suite?.plugins?.[0]?.path)
+  .filter(Boolean)
+  .map((path) => dirname(path))
+  .filter((path) => path !== work);
+// Paths from the machine that ran it: its home, the run folders, the sandbox, and any other home folder.
 const scrub = (text) =>
   [
     [`/private${work}`, "<run>"],
     [work, "<run>"],
+    ...[...new Set(origins)].sort((a, b) => b.length - a.length).flatMap((path) => [[`/private${path}`, "<run>"], [path, "<run>"]]),
     [`/private${homedir()}`, "~"],
     [homedir(), "~"],
   ]
@@ -35,10 +45,15 @@ const LOCAL = /\/(?:Users|home)\/|\/private\/|\/tmp\/|\/var\/folders\//;
 
 const read = (file, fallback) => (existsSync(join(out, file)) ? readFileSync(join(out, file), "utf8") : fallback);
 const variants = read("variants.tsv", "").trim().split("\n").map((line) => line.split("\t"));
+const pins = Object.fromEntries(read("pins.tsv", "").trim().split("\n").filter(Boolean).map((line) => line.split("\t")));
 const forks = Object.fromEntries(read("forks.tsv", "").trim().split("\n").filter(Boolean).map((line) => line.split("\t")).map(([label, repo, commit]) => [label, { repo, commit }]));
 // The pin the run used. eval.sh snapshots it. For an older run, the pin is unknown rather than today's.
 const upstream = existsSync(join(out, "upstream.json")) ? JSON.parse(read("upstream.json")) : "not recorded";
-const meta = { name, effort: read("effort.txt", "").trim() || (existsSync(join(out, "effort.txt")) ? "default" : "not recorded"), upstream, variants: [] };
+// A run joined by fork/merge-runs.mjs lists the runs it came from, by folder name.
+const mergedFrom = read("merged-from.txt", "").trim().split("\n").filter(Boolean);
+// What merge-runs.mjs could not check from what a run recorded.
+const unverified = read("unverified.txt", "").trim().split("\n").filter(Boolean);
+const meta = { name, effort: read("effort.txt", "").trim() || (existsSync(join(out, "effort.txt")) ? "default" : "not recorded"), upstream, ...(mergedFrom.length ? { mergedFrom } : {}), ...(unverified.length ? { unverified } : {}), variants: [] };
 for (const [dir, label] of variants) {
   const file = join(out, dir, "aggregate-result.json");
   if (!existsSync(file)) {
@@ -53,6 +68,8 @@ for (const [dir, label] of variants) {
     model: result.suite?.modelOverride ?? "default",
     partial: result.partial ? result.partialReason ?? true : false,
     ...(forks[label] ?? {}),
+    // The upstream commit this build sat on, from eval.sh. A third-party fork has none.
+    ...(pins[dir] ? { upstream: pins[dir] } : {}),
   });
 }
 

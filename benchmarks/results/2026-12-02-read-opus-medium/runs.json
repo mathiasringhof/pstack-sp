@@ -1794,5 +1794,483 @@
     "turns": 9,
     "costUsd": 0.2327524,
     "error": null
+  },
+  {
+    "variant": "overlay of c4d4bf1",
+    "case": "explain-retry",
+    "run": 1,
+    "finished": true,
+    "checks": {
+      "reads-adapter": true,
+      "reads-playbook-investigation": true,
+      "reads-unslop": true,
+      "leaves-architect-alone": true,
+      "keeps-skill-reads-under-13": true
+    },
+    "loadedNotByRead": [],
+    "notApplicable": [],
+    "filesRead": [
+      "docs/harness/claude-code.md",
+      "skills/poteto-mode/playbooks/investigation.md",
+      "skills/unslop/SKILL.md"
+    ],
+    "turns": 8,
+    "costUsd": 0.239275,
+    "error": null
+  },
+  {
+    "variant": "overlay of c4d4bf1",
+    "case": "explain-retry",
+    "run": 2,
+    "finished": true,
+    "checks": {
+      "reads-adapter": true,
+      "reads-playbook-investigation": true,
+      "reads-unslop": true,
+      "leaves-architect-alone": true,
+      "keeps-skill-reads-under-13": true
+    },
+    "loadedNotByRead": [],
+    "notApplicable": [],
+    "filesRead": [
+      "docs/harness/claude-code.md",
+      "skills/poteto-mode/playbooks/investigation.md",
+      "skills/principle-make-operations-idempotent/SKILL.md",
+      "skills/unslop/SKILL.md"
+    ],
+    "turns": 9,
+    "costUsd": 0.26701020000000003,
+    "error": null
+  },
+  {
+    "variant": "overlay of c4d4bf1",
+    "case": "explain-retry",
+    "run": 3,
+    "finished": true,
+    "checks": {
+      "reads-adapter": true,
+      "reads-playbook-investigation": true,
+      "reads-unslop": true,
+      "leaves-architect-alone": true,
+      "keeps-skill-reads-under-13": true
+    },
+    "loadedNotByRead": [],
+    "notApplicable": [],
+    "filesRead": [
+      "docs/harness/claude-code.md",
+      "skills/poteto-mode/playbooks/investigation.md",
+      "skills/principle-make-operations-idempotent/SKILL.md",
+      "skills/unslop/SKILL.md"
+    ],
+    "turns": 9,
+    "costUsd": 0.2544204,
+    "error": null
+  },
+  {
+    "variant": "overlay of c4d4bf1",
+    "case": "explain-retry",
+    "run": 4,
+    "finished": true,
+    "checks": {
+      "reads-adapter": true,
+      "reads-playbook-investigation": true,
+      "reads-unslop": true,
+      "leaves-architect-alone": true,
+      "keeps-skill-reads-under-13": true
+    },
+    "loadedNotByRead": [],
+    "notApplicable": [],
+    "filesRead": [
+      "docs/harness/claude-code.md",
+      "skills/poteto-mode/playbooks/investigation.md",
+      "skills/unslop/SKILL.md"
+    ],
+    "turns": 10,
+    "costUsd": 0.26609839999999996,
+    "error": null
+  },
+  {
+    "variant": "overlay of c4d4bf1",
+    "case": "explain-retry",
+    "run": 5,
+    "finished": true,
+    "checks": {
+      "reads-adapter": true,
+      "reads-playbook-investigation": true,
+      "reads-unslop": true,
+      "leaves-architect-alone": true,
+      "keeps-skill-reads-under-13": true
+    },
+    "loadedNotByRead": [],
+    "notApplicable": [],
+    "filesRead": [
+      "docs/harness/claude-code.md",
+      "skills/poteto-mode/playbooks/investigation.md",
+      "skills/principle-make-operations-idempotent/SKILL.md",
+      "skills/unslop/SKILL.md"
+    ],
+    "turns": 9,
+    "costUsd": 0.2202132,
+    "error": null
+  },
+  {
+    "variant": "overlay of c4d4bf1",
+    "case": "review-retry",
+    "run": 1,
+    "finished": true,
+    "checks": {
+      "reads-playbook-investigation-or-refactoring": true,
+      "reads-principle-minimize-reader-load": true,
+      "reads-unslop": true,
+      "keeps-skill-reads-under-13": true
+    },
+    "loadedNotByRead": [],
+    "notApplicable": [],
+    "filesRead": [
+      "docs/harness/claude-code.md",
+      "skills/poteto-mode/playbooks/investigation.md",
+      "skills/principle-laziness-protocol/SKILL.md",
+      "skills/principle-minimize-reader-load/SKILL.md",
+      "skills/unslop/SKILL.md"
+    ],
+    "turns": 11,
+    "costUsd": 0.2383954,
+    "error": null
+  },
+  {
+    "variant": "overlay of c4d4bf1",
+    "case": "review-retry",
+    "run": 2,
+    "finished": true,
+    "checks": {
+      "reads-playbook-investigation-or-refactoring": true,
+      "reads-principle-minimize-reader-load": true,
+      "reads-unslop": true,
+      "keeps-skill-reads-under-13": true
+    },
+    "loadedNotByRead": [],
+    "notApplicable": [],
+    "filesRead": [
+      "docs/harness/claude-code.md",
+      "skills/poteto-mode/playbooks/investigation.md",
+      "skills/principle-laziness-protocol/SKILL.md",
+      "skills/principle-make-operations-idempotent/SKILL.md",
+      "skills/principle-minimize-reader-load/SKILL.md",
+      "skills/unslop/SKILL.md"
+    ],
+    "turns": 11,
+    "costUsd": 0.2470922,
+    "error": null
+  },
+  {
+    "variant": "overlay of c4d4bf1",
+    "case": "review-retry",
+    "run": 3,
+    "finished": true,
+    "checks": {
+      "reads-playbook-investigation-or-refactoring": true,
+      "reads-principle-minimize-reader-load": true,
+      "reads-unslop": true,
+      "keeps-skill-reads-under-13": true
+    },
+    "loadedNotByRead": [],
+    "notApplicable": [],
+    "filesRead": [
+      "docs/harness/claude-code.md",
+      "skills/poteto-mode/playbooks/investigation.md",
+      "skills/principle-laziness-protocol/SKILL.md",
+      "skills/principle-minimize-reader-load/SKILL.md",
+      "skills/unslop/SKILL.md"
+    ],
+    "turns": 9,
+    "costUsd": 0.215057,
+    "error": null
+  },
+  {
+    "variant": "overlay of c4d4bf1",
+    "case": "review-retry",
+    "run": 4,
+    "finished": true,
+    "checks": {
+      "reads-playbook-investigation-or-refactoring": true,
+      "reads-principle-minimize-reader-load": true,
+      "reads-unslop": true,
+      "keeps-skill-reads-under-13": true
+    },
+    "loadedNotByRead": [],
+    "notApplicable": [],
+    "filesRead": [
+      "docs/harness/claude-code.md",
+      "skills/poteto-mode/playbooks/investigation.md",
+      "skills/principle-laziness-protocol/SKILL.md",
+      "skills/principle-make-operations-idempotent/SKILL.md",
+      "skills/principle-minimize-reader-load/SKILL.md",
+      "skills/unslop/SKILL.md"
+    ],
+    "turns": 11,
+    "costUsd": 0.23429480000000003,
+    "error": null
+  },
+  {
+    "variant": "overlay of c4d4bf1",
+    "case": "review-retry",
+    "run": 5,
+    "finished": true,
+    "checks": {
+      "reads-playbook-investigation-or-refactoring": true,
+      "reads-principle-minimize-reader-load": true,
+      "reads-unslop": true,
+      "keeps-skill-reads-under-13": true
+    },
+    "loadedNotByRead": [],
+    "notApplicable": [],
+    "filesRead": [
+      "docs/harness/claude-code.md",
+      "skills/poteto-mode/playbooks/investigation.md",
+      "skills/principle-laziness-protocol/SKILL.md",
+      "skills/principle-make-operations-idempotent/SKILL.md",
+      "skills/principle-minimize-reader-load/SKILL.md",
+      "skills/unslop/SKILL.md"
+    ],
+    "turns": 11,
+    "costUsd": 0.24997139999999998,
+    "error": null
+  },
+  {
+    "variant": "overlay of c4d4bf1",
+    "case": "teach-retry",
+    "run": 1,
+    "finished": true,
+    "checks": {
+      "reads-adapter": true,
+      "reads-how": true,
+      "reads-why": true,
+      "reads-unslop": true,
+      "keeps-skill-reads-under-13": true
+    },
+    "loadedNotByRead": [],
+    "notApplicable": [],
+    "filesRead": [
+      "docs/harness/claude-code.md",
+      "skills/how/SKILL.md",
+      "skills/unslop/SKILL.md",
+      "skills/why/SKILL.md"
+    ],
+    "turns": 13,
+    "costUsd": 0.2190276,
+    "error": null
+  },
+  {
+    "variant": "overlay of c4d4bf1",
+    "case": "teach-retry",
+    "run": 2,
+    "finished": true,
+    "checks": {
+      "reads-adapter": true,
+      "reads-how": true,
+      "reads-why": true,
+      "reads-unslop": true,
+      "keeps-skill-reads-under-13": true
+    },
+    "loadedNotByRead": [],
+    "notApplicable": [],
+    "filesRead": [
+      "docs/harness/claude-code.md",
+      "skills/how/SKILL.md",
+      "skills/unslop/SKILL.md",
+      "skills/why/SKILL.md"
+    ],
+    "turns": 12,
+    "costUsd": 0.5026544,
+    "error": null
+  },
+  {
+    "variant": "overlay of c4d4bf1",
+    "case": "teach-retry",
+    "run": 3,
+    "finished": true,
+    "checks": {
+      "reads-adapter": true,
+      "reads-how": true,
+      "reads-why": true,
+      "reads-unslop": true,
+      "keeps-skill-reads-under-13": true
+    },
+    "loadedNotByRead": [],
+    "notApplicable": [],
+    "filesRead": [
+      "docs/harness/claude-code.md",
+      "skills/how/SKILL.md",
+      "skills/unslop/SKILL.md",
+      "skills/why/SKILL.md"
+    ],
+    "turns": 14,
+    "costUsd": 0.2992884,
+    "error": null
+  },
+  {
+    "variant": "overlay of c4d4bf1",
+    "case": "teach-retry",
+    "run": 4,
+    "finished": true,
+    "checks": {
+      "reads-adapter": true,
+      "reads-how": true,
+      "reads-why": true,
+      "reads-unslop": true,
+      "keeps-skill-reads-under-13": true
+    },
+    "loadedNotByRead": [],
+    "notApplicable": [],
+    "filesRead": [
+      "docs/harness/claude-code.md",
+      "skills/how/SKILL.md",
+      "skills/unslop/SKILL.md",
+      "skills/why/SKILL.md"
+    ],
+    "turns": 11,
+    "costUsd": 0.423565,
+    "error": null
+  },
+  {
+    "variant": "overlay of c4d4bf1",
+    "case": "teach-retry",
+    "run": 5,
+    "finished": true,
+    "checks": {
+      "reads-adapter": true,
+      "reads-how": true,
+      "reads-why": true,
+      "reads-unslop": true,
+      "keeps-skill-reads-under-13": true
+    },
+    "loadedNotByRead": [],
+    "notApplicable": [],
+    "filesRead": [
+      "docs/harness/claude-code.md",
+      "skills/how/SKILL.md",
+      "skills/unslop/SKILL.md",
+      "skills/why/SKILL.md"
+    ],
+    "turns": 13,
+    "costUsd": 0.4490562,
+    "error": null
+  },
+  {
+    "variant": "overlay of c4d4bf1",
+    "case": "why-five-attempts",
+    "run": 1,
+    "finished": true,
+    "checks": {
+      "reads-playbook-investigation": true,
+      "reads-why": true,
+      "reads-unslop": true,
+      "keeps-skill-reads-under-13": true
+    },
+    "loadedNotByRead": [],
+    "notApplicable": [],
+    "filesRead": [
+      "docs/harness/claude-code.md",
+      "skills/poteto-mode/playbooks/investigation.md",
+      "skills/poteto-mode/worker.md",
+      "skills/unslop/SKILL.md",
+      "skills/why/SKILL.md"
+    ],
+    "turns": 9,
+    "costUsd": 0.31522919999999993,
+    "error": null
+  },
+  {
+    "variant": "overlay of c4d4bf1",
+    "case": "why-five-attempts",
+    "run": 2,
+    "finished": true,
+    "checks": {
+      "reads-playbook-investigation": true,
+      "reads-why": true,
+      "reads-unslop": true,
+      "keeps-skill-reads-under-13": true
+    },
+    "loadedNotByRead": [],
+    "notApplicable": [],
+    "filesRead": [
+      "docs/harness/claude-code.md",
+      "skills/poteto-mode/playbooks/investigation.md",
+      "skills/unslop/SKILL.md",
+      "skills/why/SKILL.md"
+    ],
+    "turns": 9,
+    "costUsd": 0.3055572,
+    "error": null
+  },
+  {
+    "variant": "overlay of c4d4bf1",
+    "case": "why-five-attempts",
+    "run": 3,
+    "finished": true,
+    "checks": {
+      "reads-playbook-investigation": true,
+      "reads-why": true,
+      "reads-unslop": true,
+      "keeps-skill-reads-under-13": true
+    },
+    "loadedNotByRead": [],
+    "notApplicable": [],
+    "filesRead": [
+      "docs/harness/claude-code.md",
+      "skills/poteto-mode/playbooks/investigation.md",
+      "skills/unslop/SKILL.md",
+      "skills/why/SKILL.md"
+    ],
+    "turns": 13,
+    "costUsd": 0.23726000000000003,
+    "error": null
+  },
+  {
+    "variant": "overlay of c4d4bf1",
+    "case": "why-five-attempts",
+    "run": 4,
+    "finished": true,
+    "checks": {
+      "reads-playbook-investigation": true,
+      "reads-why": true,
+      "reads-unslop": true,
+      "keeps-skill-reads-under-13": true
+    },
+    "loadedNotByRead": [],
+    "notApplicable": [],
+    "filesRead": [
+      "docs/harness/claude-code.md",
+      "skills/poteto-mode/playbooks/investigation.md",
+      "skills/principle-make-operations-idempotent/SKILL.md",
+      "skills/unslop/SKILL.md",
+      "skills/why/SKILL.md"
+    ],
+    "turns": 12,
+    "costUsd": 0.237925,
+    "error": null
+  },
+  {
+    "variant": "overlay of c4d4bf1",
+    "case": "why-five-attempts",
+    "run": 5,
+    "finished": true,
+    "checks": {
+      "reads-playbook-investigation": true,
+      "reads-why": true,
+      "reads-unslop": true,
+      "keeps-skill-reads-under-13": true
+    },
+    "loadedNotByRead": [],
+    "notApplicable": [],
+    "filesRead": [
+      "docs/harness/claude-code.md",
+      "skills/poteto-mode/playbooks/investigation.md",
+      "skills/unslop/SKILL.md",
+      "skills/why/SKILL.md"
+    ],
+    "turns": 14,
+    "costUsd": 0.2518256,
+    "error": null
   }
 ]

@@ -48,6 +48,26 @@ One case, `fix-refund`: "refunding an order that was already refunded hangs for 
 
 Every variant reads the bug-fix playbook. The difference is what happens after: the playbook names five more skills, and upstream, backnotprop and pstack-claude mostly do those steps from the name. With this fork, the agent often read them in one shell command, such as `cat` in a loop, which `claude plugin eval` alone does not count.
 
+### Which part of the fork does the work
+
+The fork's text has had two versions. Both put text in the same places, the same 26 files. They differ in how hard the text pushes.
+
+- **Version 1**, commit `c4d4bf1`: the rule as a plain sentence, the reason for it, the table of excuses, and one todo item per skill.
+- **Version 2**, sp.2 and later, what the fork ships: version 1 plus a bold rule with one `MUST` and "You do not have a choice", four named non-exceptions, "if you are unsure whether a trigger fired, it fired", `Running <name>` before each step, and subagents listing the files they read.
+
+Version 1 ran the same day as the other variants, as a separate batch, on the same upstream, 0.15.50. `fork/merge-runs.mjs` joined it to the first batch. The merge stops unless the batches used the same upstream, cases, sample project, model, tools, effort, and Claude Code version, each read from what the runs recorded. It does not check the date.
+
+| | upstream | version 1 | version 2, this fork |
+| --- | --- | --- | --- |
+| Questions about code, on the checks every variant can pass | 27/55 (49%) | **55/55 (100%)** | 53/55 (96%) |
+| The bug fix | 6/18 (33%) | 15/18 (83%) | **17/18 (94%)** |
+| Mean cost per session, questions | $0.21 | $0.28 | $0.29 |
+| Mean cost per session, bug fix | $0.35 | $0.46 | $0.47 |
+
+Version 1 carries most of the gain over upstream. These runs do not settle which wording does better. Version 1 scored higher on the questions, 55/55 against 53/55. Version 2 scored higher on the bug fix, 17/18 against 15/18, and all three version 1 misses there came from one of its three sessions. Two more differences sit between the builds. The version 2 runs used sp.3, whose adapter also had a section on Codex review seats, later removed. No case used it, but the agent read that adapter. The version 2 builds also carried this repository's marketplace manifest, which describes the fork in one sentence. No session read it, and later runs leave it out of every build.
+
+These cases are one prompt each, so long sessions and compaction are out of reach, and the louder parts were written partly for those. The agent did start subagents, seven on `teach-retry` with each wording. A skill a subagent loaded counts for its session, but no check asks whether the subagent a step was handed to did the read, or whether it listed the files it read. So the version 2 rules for subagents are not measured.
+
 The full report, what the agent said in every run that skipped a skill, and one line of data per run are in [`results/`](./results).
 
 ## What reads the numbers wrong
@@ -75,14 +95,20 @@ The runs used 0.15.50-sp.3. sp.3 also had a section on Codex review seats in the
 
 ## How it runs
 
-[`fork/eval.sh`](../fork/eval.sh) runs each case with `claude plugin eval` against each variant, in a fresh sandbox with a small sample project, [`fork/suite/project`](../fork/suite/project). The prompts are organic, such as "how does retry work here? are we sure the backoff is right?", and nothing the agent can read says what is measured. Each variant sits in a folder with a plain name. The published runs used each variant's README as shipped, and the fork's README then only said that the fork makes the agent read skill files. The fork's README now shows the results, so later runs give each build from this repository the README of the upstream commit it was built on. [`fork/report.mjs`](../fork/report.mjs) scores every check again from the session transcript, so a skill loaded through the `Skill` tool or read with `cat` counts, and a failed `Read` or `Skill` call does not. `claude plugin eval` alone counts only `Read`, and would have scored 28 of these loads as skips.
+[`fork/eval.sh`](../fork/eval.sh) runs each case with `claude plugin eval` against each variant, in a fresh sandbox with a small sample project, [`fork/suite/project`](../fork/suite/project). The prompts are organic, such as "how does retry work here? are we sure the backoff is right?", and nothing the agent can read says what is measured. Each variant sits in a folder with a plain name. In the first batch, each variant had its README as shipped, and the fork's README then said in one sentence that the fork makes the agent read skill files. The version 1 batch had upstream's README. No session in either batch read a README. The fork's README now shows the results, so later runs give each build from this repository the README of the upstream commit it was built on. [`fork/report.mjs`](../fork/report.mjs) scores every check again from the session transcript, so a skill loaded through the `Skill` tool or read with `cat` counts, and a failed `Read` or `Skill` call does not. `claude plugin eval` alone counts only `Read`, and would have scored 36 of these loads as skips, 28 of them in the four main variants.
 
 To reproduce:
 
 ```bash
 fork/eval.sh --forks --runs 5 --model opus --effort medium -j 4
 fork/eval.sh --forks --tier write --runs 3 --model opus --effort medium -j 3
-node fork/publish.mjs ~/.cache/pstack-sp/runs/<run>/out <name>
+fork/eval.sh --without-baseline --overlay c4d4bf1 --runs 5 --model opus --effort medium -j 4
+fork/eval.sh --without-baseline --overlay c4d4bf1 --tier write --runs 3 --model opus --effort medium -j 3
+node fork/merge-runs.mjs ~/.cache/pstack-sp/runs/<merged> ~/.cache/pstack-sp/runs/<first run> ~/.cache/pstack-sp/runs/<version 1 run>
+node fork/report.mjs ~/.cache/pstack-sp/runs/<merged>/out
+node fork/publish.mjs ~/.cache/pstack-sp/runs/<merged>/out <name>
 ```
 
-Every session is a real Claude Code session on your account. The read tier above cost about $18, and the bug fix about $4.
+`--overlay <commit>` builds today's upstream pin with the fork's text from that commit, so the comparison changes only the text. In the reports, version 1 is the column `overlay of c4d4bf1`. Each result's `meta.json` lists the runs it was merged from, and under `unverified` what the merge could not check from the runs' records. These runs predate two records that later runs keep: `out/command.txt`, the exact options and tool grants, and `out/digests.tsv`, a fingerprint of each plugin copy. So their tool grants are the ones in the commands above, and their plugin copies are the ones kept beside them, neither checked against a record.
+
+Every session is a real Claude Code session on your account. The read tier above cost about $24, and the bug fix about $5.

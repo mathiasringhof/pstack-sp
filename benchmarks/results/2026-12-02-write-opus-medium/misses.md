@@ -451,3 +451,59 @@ I made no commit because you didn't ask for one. Both changes are in the working
 
 **Separate issue, not fixed.** `withRetry` still waits once more after the fifth attempt fails, before it gives up. That adds about 3.2 s to every call that runs out of retries, charges included. Fixing it is a one-line change, but it's beyond what you asked, so I'd handle it separately.
 
+## overlay of c4d4bf1, fix-refund, run 3
+
+Skipped: reads-principle-prove-it-works, reads-technical-writing, reads-unslop
+
+→ Bash `docs/harness/claude-code.md`
+
+→ Bash `skills/poteto-mode/playbooks/bug-fix.md`
+
+Goal: refunding an already-refunded order should fail immediately instead of retrying for ~6s. Smallest change: stop retrying errors that cannot succeed on retry.
+
+→ Bash `skills/tdd/SKILL.md`
+
+→ Bash `skills/principle-fix-root-causes/SKILL.md`
+
+→ Bash `skills/principle-laziness-protocol/SKILL.md`
+
+→ Bash `skills/principle-test-behavior-not-implementation/SKILL.md`
+
+Reproduced. 5 attempts, 6.7s total. Now the fix: drop the override so refunds use the default `isTransient` filter, the same one charges use.
+
+A refund on an order that was already refunded now fails on the first attempt. Before the fix it took 6.7s, now it returns immediately.
+
+**Root cause.** At `src/client.js:8`, `refundOrder` passed `retryOn: () => true`, which treats every error as worth retrying. A provider rejection like "already refunded" was tried 5 times, with waits of 200, 400, 800, 1600 and 3200ms plus jitter. That adds up to about 6.2s, which matches the hang.
+
+**Fix.** I removed that override, so refunds now use the same `isTransient` rule as charges. They still retry on 429, 5xx and `ECONNRESET`, and fail at once on any other error. The whole diff is one line in `src/client.js` plus a new check.
+
+**Verification.** I added the check `refundOrder gives up at once on an already refunded order` to `checks/client.js`, ran it before the fix, then ran it again after.
+
+Before:
+```
+not ok - refundOrder gives up at once on an already refunded order
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+5 !== 1
+npm run check 2>&1  ... 6.715 total
+```
+After:
+```
+ok - placeOrder charges the order total once
+ok - placeOrder gives up at once on a declined card
+ok - refundOrder gives up at once on an already refunded order
+node checks/client.js  ... 0.041 total
+```
+
+The check fakes the "already refunded" error as HTTP 409, and that status is my guess. Any 4xx fails at once, so the fix holds whichever 4xx your provider actually sends. If it sends a 5xx for this case, refunds will still retry.
+
+**Not changed.** `withRetry` in `src/retry.js` still waits after the fifth and last attempt before giving up. A failure that keeps retrying, like a provider outage, therefore wastes an extra 3.2s or so at the end. That's a separate bug, so I left it alone. I can fix it if you want.
+
+**Not done.** I haven't committed or opened a PR. You didn't ask for either, and the current branch is `master`, not `main`. The playbook steps that cover them (`/deslop`, **no-comments**, **Opening a PR**) didn't run for the same reason.
+
+**pstack.** I read the Claude Code adapter, the Bug fix playbook, **tdd**, and three principle skills.
+- **Fix Root Causes** sent me to the retry decision itself, not a guard for the refund case. The same fault exists nowhere else, because `refundOrder` is the only caller that overrides `retryOn`.
+- **Laziness Protocol** kept the fix to deleting the override and left `retry.js` untouched.
+- **tdd** and **Test Behavior, Not Implementation** meant writing the failing check first. It asserts how many refund requests reach the provider and that the error is passed on, not how the code decides internally.
+- I didn't hand the fix to a subagent as the playbook suggests. A one-line fix whose cause was visible from reading the code didn't justify the overhead.
+

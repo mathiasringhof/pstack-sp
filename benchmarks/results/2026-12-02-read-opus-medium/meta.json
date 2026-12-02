@@ -7,20 +7,47 @@
     "commit": "398a4386fc824cb5e5aa538b156fccc93c73857a",
     "committed": "2026-12-01T15:23:40-08:00"
   },
+  "mergedFrom": [
+    "20261202-072235",
+    "20261202-150820"
+  ],
+  "unverified": [
+    "20261202-072235: plugin copy of upstream has no recorded fingerprint",
+    "20261202-072235: case files and sample project of upstream have no recorded fingerprint",
+    "20261202-072235: plugin copy of this fork has no recorded fingerprint",
+    "20261202-072235: case files and sample project of this fork have no recorded fingerprint",
+    "20261202-072235: plugin copy of backnotprop/pstack has no recorded fingerprint",
+    "20261202-072235: case files and sample project of backnotprop/pstack have no recorded fingerprint",
+    "20261202-072235: plugin copy of michael-denyer/pstack-claude has no recorded fingerprint",
+    "20261202-072235: case files and sample project of michael-denyer/pstack-claude have no recorded fingerprint",
+    "20261202-150820: plugin copy of overlay of c4d4bf1 has no recorded fingerprint",
+    "20261202-150820: case files and sample project of overlay of c4d4bf1 have no recorded fingerprint",
+    "20261202-072235: options and tool grants not recorded",
+    "20261202-150820: options and tool grants not recorded",
+    "20261202-072235: subagent model setting not recorded",
+    "20261202-150820: subagent model setting not recorded",
+    "20261202-072235: transcripts of upstream have no recorded fingerprint and were checked by cost, turns, and session id",
+    "20261202-072235: transcripts of this fork have no recorded fingerprint and were checked by cost, turns, and session id",
+    "20261202-072235: transcripts of backnotprop/pstack have no recorded fingerprint and were checked by cost, turns, and session id",
+    "20261202-072235: transcripts of michael-denyer/pstack-claude have no recorded fingerprint and were checked by cost, turns, and session id",
+    "20261202-150820: transcripts of overlay of c4d4bf1 have no recorded fingerprint and were checked by cost, turns, and session id"
+  ],
   "variants": [
     {
       "label": "upstream",
       "pstack": "0.15.50",
       "claudeCode": "2.1.332",
       "model": "opus",
-      "partial": false
+      "partial": false,
+      "upstream": "398a4386fc824cb5e5aa538b156fccc93c73857a:harness/pstack/claude-code"
     },
     {
       "label": "this fork",
       "pstack": "0.15.50-sp.3",
       "claudeCode": "2.1.332",
       "model": "opus",
-      "partial": false
+      "partial": false,
+      "upstream": "398a4386fc824cb5e5aa538b156fccc93c73857a:harness/pstack/claude-code"
     },
     {
       "label": "backnotprop/pstack",
@@ -39,6 +66,14 @@
       "partial": false,
       "repo": "https://github.com/michael-denyer/pstack-claude",
       "commit": "3089f16e4616bb159eeae187d94491995273625c"
+    },
+    {
+      "label": "overlay of c4d4bf1",
+      "pstack": "0.15.50-sp.1",
+      "claudeCode": "2.1.332",
+      "model": "opus",
+      "partial": false,
+      "upstream": "398a4386fc824cb5e5aa538b156fccc93c73857a:harness/pstack/claude-code"
     }
   ]
 }
