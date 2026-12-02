@@ -105,7 +105,7 @@ function catalog(recorded, tree) {
   for (const file of files.filter((path) => path.endsWith(".md"))) {
     const whole = readFileSync(join(top, file), "utf8");
     const body = whole.replace(/^---\n[\s\S]*?\n---\n/, "");
-    const lines = [...new Set(body.split("\n").map((line) => line.trim()).filter((line) => line.length >= 20))];
+    const lines = [...new Set(body.split("\n").slice(0, 60).map((line) => line.trim()).filter((line) => line.length >= 20))];
     const every = [...new Set(whole.split("\n").map((line) => line.trim()).filter((line) => line.length >= 3))];
     candidates.set(file, { lines, every });
     for (const line of new Set([...lines, ...every])) count.set(line, (count.get(line) ?? 0) + 1);
@@ -114,10 +114,10 @@ function catalog(recorded, tree) {
   // nothing. A short file with fewer than two is recognized by every line of it, frontmatter included, which no `grep` prints.
   const marks = new Map();
   for (const [file, { lines, every }] of candidates) {
-    const opening = lines.slice(0, 60).filter((line) => line.length >= 40 && count.get(line) === 1);
+    const opening = lines.filter((line) => line.length >= 40 && count.get(line) === 1);
     const picked = opening.sort((x, y) => y.length - x.length).slice(0, 2);
     if (picked.length === 2) marks.set(file, picked);
-    else if (every.length >= 3 && every.some((line) => count.get(line) === 1)) marks.set(file, every);
+    else if (every.length >= 3 && every.some((line) => count.get(line) === 1)) marks.set(file, { all: every, at: every.filter((line) => count.get(line) === 1) });
   }
   return { roots, files: new Set(files), marks };
 }
@@ -174,9 +174,10 @@ function readTrace(path, shipped, caseNames) {
     // `Read` and `Skill` deliver nothing when they fail.
     if (block.name === "Bash") {
       const printed = [];
-      for (const [file, picked] of marks) {
-        const at = picked.map((line) => result.shown.indexOf(line));
-        if (at.every((index) => index >= 0)) printed.push({ file, how: "Bash", at: Math.min(...at) });
+      // A short file is placed by its own lines, not by shared ones such as `---`.
+      for (const [file, mark] of marks) {
+        const [all, own] = Array.isArray(mark) ? [mark, mark] : [mark.all, mark.at];
+        if (all.every((line) => result.shown.includes(line))) printed.push({ file, how: "Bash", at: Math.min(...own.map((line) => result.shown.indexOf(line))) });
       }
       found.push(...printed.sort((x, y) => x.at - y.at).map(({ file, how }) => ({ file, how })));
     }
@@ -197,7 +198,8 @@ function readTrace(path, shipped, caseNames) {
     return found.map((load) => ({ load }));
   });
   trace.loads = loads;
-  trace.files = new Set(loads.map((load) => load.file));
+  // Without the plugin tree, which files were read cannot be known, so the inventory leaves the run out.
+  trace.files = files.size ? new Set(loads.map((load) => load.file)) : null;
   return trace;
 }
 
@@ -351,13 +353,13 @@ const leaks = [];
 let traces = 0;
 for (const name of cases) {
   const perVariant = variants.map((variant) => finishedRuns(variant, name));
-  const files = [...new Set(perVariant.flatMap((runs) => runs.flatMap(({ trace }) => (trace ? [...trace.files] : []))))].sort();
+  const files = [...new Set(perVariant.flatMap((runs) => runs.flatMap(({ trace }) => (trace?.files ? [...trace.files] : []))))].sort();
   traces += perVariant.flat().filter(({ trace }) => trace).length;
   if (files.length > 0) {
     lines.push(`## Every pstack file read: ${name}`, "");
     table(
       ["File", ...labels],
-      files.map((file) => [`\`${file}\``, ...perVariant.map((runs) => `${runs.filter(({ trace }) => trace?.files.has(file)).length}/${runs.filter(({ trace }) => trace).length}`)]),
+      files.map((file) => [`\`${file}\``, ...perVariant.map((runs) => `${runs.filter(({ trace }) => trace?.files?.has(file)).length}/${runs.filter(({ trace }) => trace?.files).length}`)]),
     );
     const agents = perVariant.map((runs) => runs.reduce((sum, { trace }) => ({ n: sum.n + (trace?.agents ?? 0), w: sum.w + (trace?.withWorker ?? 0), s: sum.s + (trace?.withSkillPath ?? 0) }), { n: 0, w: 0, s: 0 }));
     if (agents.some((count) => count.n > 0)) {
@@ -397,7 +399,7 @@ const runs = variants.flatMap((variant) =>
       checks: verdicts,
       loadedNotByRead: loadedOtherwise,
       notApplicable: Object.keys(verdicts).filter((check) => notApplicable(variant, check)),
-      filesRead: trace ? [...trace.files].sort() : null,
+      filesRead: trace?.files ? [...trace.files].sort() : null,
       turns: turnsOf(run),
       costUsd: run.costUsd ?? null,
       error: run.error ?? null,

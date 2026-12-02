@@ -79,6 +79,7 @@
     ],
     "notApplicable": [],
     "filesRead": [
+      "docs/harness/claude-code.md",
       "skills/poteto-mode/playbooks/bug-fix.md"
     ],
     "turns": 6,

@@ -43,7 +43,7 @@ Each cell is runs that passed the check out of runs that finished. A skill count
 
 | File | upstream | this fork | backnotprop/pstack | michael-denyer/pstack-claude |
 | --- | --- | --- | --- | --- |
-| `docs/harness/claude-code.md` | 2/3 | 3/3 | 0/3 | 0/3 |
+| `docs/harness/claude-code.md` | 3/3 | 3/3 | 0/3 | 0/3 |
 | `skills/no-comments/SKILL.md` | 0/3 | 2/3 | 0/3 | 0/3 |
 | `skills/poteto-mode/playbooks/bug-fix.md` | 3/3 | 3/3 | 3/3 | 3/3 |
 | `skills/poteto-mode/playbooks/opening-a-pr.md` | 0/3 | 1/3 | 0/3 | 0/3 |
