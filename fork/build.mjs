@@ -36,6 +36,8 @@ const OVERLAY = {
   routing: overlay("routing-paragraph.md"),
   worker: overlay("worker-bullet.md"),
   banner: overlay("readme-banner.md"),
+  codexRows: overlay("codex-rows.md"),
+  codexSeats: overlay("codex-seats.md"),
 };
 
 // The build owns exactly what upstream ships. A new top-level entry upstream is a decision for a person.
@@ -135,6 +137,24 @@ edit("skills/poteto-mode/worker.md", firstBullet, `${firstBullet}\n${OVERLAY.wor
 
 // 4. The adapter holds the same rule for every other entry point.
 edit(ADAPTER, "## Tools\n", `${OVERLAY.adapter}\n\n## Tools\n`, 'section "Running a pstack skill"');
+
+// 4b. Claude Code cannot reach Gemini, so upstream runs that panel seat on the session model. The fork runs
+//     it in the Codex CLI instead, so a review panel keeps a reviewer from another vendor.
+const GEMINI_ROW = "| A `gemini-*` or other non-Claude slug | Omit `model` so the agent runs on the session model, and say so. |";
+edit(ADAPTER, GEMINI_ROW, `${OVERLAY.codexRows}\n${GEMINI_ROW}`, "Codex rows in Models");
+edit(ADAPTER, "\n## setup-pstack\n", `\n${OVERLAY.codexSeats}\n\n## setup-pstack\n`, 'section "Codex seats"');
+edit(
+  ADAPTER,
+  "The effort is the last token, so the budget step works as written.",
+  "The effort is the last token, so the budget step works as written. When `codex --version` succeeds, `codex gpt-6.2-astra <effort>` is detected too, at each effort up to `xhigh`.",
+  "Codex in Detect",
+);
+edit(
+  ADAPTER,
+  "and `gemini-4-neon-xhigh` is `inherit-parent`.",
+  "and `gemini-4-neon-xhigh` is `codex gpt-6.2-astra high` in `interrogate reviewers` and `arena cross-judge pool` when `codex --version` succeeds, and `inherit-parent` otherwise and in `arena runners`.",
+  "Codex in Defaults",
+);
 
 // 5. The fork installs from its own marketplace, and says whose work this is.
 edit("README.md", "# pstack\n", `# pstack\n\n${OVERLAY.banner}\n`, "fork notice");
