@@ -1,1 +1,0 @@
-| A `codex <model> <effort>` value, such as `codex gpt-6.2-astra high` | In `interrogate reviewers` or `arena cross-judge pool`, run the seat in the Codex CLI. See [Codex seats](#codex-seats). In any other role, ignore the line, use the role's default model and agent type, and say so. Only a reviewer or a judge can run outside the `Agent` tool. |

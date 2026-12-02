@@ -1,6 +1,6 @@
 # pstack-sp
 
-pstack-sp is [pstack](https://github.com/cursor/plugins/tree/main/pstack) for Claude Code with two changes. When a step names a skill, the agent reads that skill's file before it acts. The method comes from [superpowers](https://github.com/obra/superpowers). The hook does not. And the review panel's seat from another vendor can run on Codex, where upstream runs it on the session model.
+pstack-sp is [pstack](https://github.com/cursor/plugins/tree/main/pstack) for Claude Code with one change. When a step names a skill, the agent reads that skill's file before it acts. The method comes from [superpowers](https://github.com/obra/superpowers). The hook does not.
 
 pstack is Lauren Tan's work. This fork is unofficial.
 
@@ -34,25 +34,12 @@ Superpowers gets skills called with more than its hook. The hook only puts the r
 
 Two things in the overlay are Lauren's own words, generalized. `teach` already says "Those are real skill invocations". `poteto-agent` already says that substituting another agent "skips that read and drifts". She had patched this failure in two places. The fork applies the same patch everywhere a skill is named.
 
-## Codex as the reviewer from another vendor
-
-Upstream's review panels mix vendors on purpose: `interrogate reviewers` and the `arena cross-judge pool` each default to a `gemini-4-neon-xhigh` seat. Claude Code cannot reach Gemini, so upstream's adapter runs that seat on the session model. The panel then has no reviewer from another vendor, and the arena judge, which must not share the parent's vendor, has no candidate.
-
-The fork can run that seat in the Codex CLI. It is opt-in, because the seat sends its brief, and every file it reads, to the Codex provider. `/pstack:setup-pstack` offers it when `codex login status` succeeds, suggesting `codex gpt-6.2-astra high`. Or add the lines yourself to `~/.claude/rules/pstack-models.md`:
-
-```text
-interrogate reviewers: fable high, opus high, codex gpt-6.2-astra high
-arena cross-judge pool: opus high, codex gpt-6.2-astra high
-```
-
-The parent writes the seat's brief to a private temporary folder and runs `codex exec` in the background, read-only for a judge and in its own worktree for an adversary that must run its repros. The adapter's section [Codex seats](./docs/harness/claude-code.md#codex-seats) has the command and what happens when Codex fails. A Codex value in any other role runs on the session model, because a worker such as `bug-fix` must be a `pstack:poteto-agent`.
-
 ## Where the text goes
 
 The fork edits upstream only at the places where upstream already differs between Cursor and Claude Code, plus the front door.
 
 - **`skills/poteto-mode/SKILL.md`** gets the section "Running a skill", above "Non-negotiables". It holds the rule, the non-exceptions, the doubt rule, the reason, the table, and the todo, delegation and reply rules. It sits near the top because Claude Code keeps the first 5,000 tokens of a skill after a compaction.
-- **`docs/harness/claude-code.md`** gets the same rule, non-exceptions and table as "Running a pstack skill", for sessions that start from another skill. It also gets a Codex row in its Models table, the section "Codex seats", and the Codex offer in `setup-pstack`.
+- **`docs/harness/claude-code.md`** gets the same rule, non-exceptions and table as "Running a pstack skill", for sessions that start from another skill.
 - **Every other skill that sends you to a skill** gets one paragraph under its heading, 18 of them today. It states the rule in three sentences and points at the adapter section. One of them, `blast-radius`, sends you to skills upstream without saying how to run them in Claude Code. `poteto-help` gets none, because it names skills to describe them and must not start work.
 - **`skills/poteto-mode/worker.md`** gets two bullets. A `poteto-agent` reads `poteto-mode` in full, so it has the whole section. Every other agent a run starts sees only its kickoff and `worker.md`. The first bullet makes it read a skill its kickoff names. The second makes it list the skill files it read, so the parent can check. `poteto-mode` in turn tells the parent to put the skill's path in the kickoff.
 - **Install commands** in the README, guide page 1, and `poteto-help` name this marketplace. The manifest version is upstream's with `-sp.N` appended, because Claude Code keeps you on a version until the string changes.

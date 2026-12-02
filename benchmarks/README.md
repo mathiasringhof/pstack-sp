@@ -65,11 +65,13 @@ The full report, what the agent said in every run that skipped a skill, and one 
 | Variant | Source | How it loads skills in Claude Code |
 | --- | --- | --- |
 | upstream | [cursor/plugins](https://github.com/cursor/plugins/tree/main/harness/pstack/claude-code) `harness/pstack/claude-code`, pstack 0.15.50, at the commit in [`fork/upstream.json`](../fork/upstream.json) | Skills hidden from the model. One row of the adapter says to `Read` a skill's file. |
-| this fork | this repository, pstack 0.15.50-sp.3 | Upstream, plus a rule at each step that names a skill: read its file first. See [FORK.md](../FORK.md). |
+| this fork | this repository, pstack 0.15.50-sp.3 | Upstream, plus superpowers' method for getting a skill run: a rule with no choice at each step that names a skill, the reason for it, a table of excuses and what is true, and announcing each skill before acting. See [FORK.md](../FORK.md). |
 | backnotprop/pstack | [backnotprop/pstack](https://github.com/backnotprop/pstack), 5,671 stars on 2 December 2026, the most-starred pstack port that installs into Claude Code | Upstream's Cursor tree, rewritten for any harness. Skills hidden from the model. |
 | michael-denyer/pstack-claude | [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude) `plugins/pstack`, 5,113 stars, the most-starred port built as a Claude Code plugin | Skills translated to Claude Code names and visible to the model, plus a SessionStart hook that tells it to invoke them with the `Skill` tool. |
 
 Both forks are pinned by commit in [`fork/suite/forks.json`](../fork/suite/forks.json).
+
+The runs used 0.15.50-sp.3. sp.3 also had a section on Codex review seats in the adapter, which sp.4 removed. That section is about `interrogate` and `arena` setup, which no case uses. The text that sends the agent to skills is the same in sp.3 and sp.4.
 
 ## How it runs
 

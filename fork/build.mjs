@@ -36,8 +36,6 @@ const OVERLAY = {
   routing: overlay("routing-paragraph.md"),
   worker: overlay("worker-bullet.md"),
   banner: overlay("readme-banner.md"),
-  codexRows: overlay("codex-rows.md"),
-  codexSeats: overlay("codex-seats.md"),
 };
 
 // The build owns exactly what upstream ships. A new top-level entry upstream is a decision for a person.
@@ -137,19 +135,6 @@ edit("skills/poteto-mode/worker.md", firstBullet, `${firstBullet}\n${OVERLAY.wor
 
 // 4. The adapter holds the same rule for every other entry point.
 edit(ADAPTER, "## Tools\n", `${OVERLAY.adapter}\n\n## Tools\n`, 'section "Running a pstack skill"');
-
-// 4b. Claude Code cannot reach Gemini, so upstream runs that panel seat on the session model. The fork lets the
-//     operator put a Codex seat there instead, so a review panel keeps a reviewer from another vendor. It is
-//     opt-in, because the seat sends the brief and what it reads to another provider.
-const GEMINI_ROW = "| A `gemini-*` or other non-Claude slug | Omit `model` so the agent runs on the session model, and say so. |";
-edit(ADAPTER, GEMINI_ROW, `${OVERLAY.codexRows}\n${GEMINI_ROW}`, "Codex row in Models");
-edit(ADAPTER, "\n## setup-pstack\n", `\n${OVERLAY.codexSeats}\n\n## setup-pstack\n`, 'section "Codex seats"');
-edit(
-  ADAPTER,
-  "The effort is the last token, so the budget step works as written.",
-  "The effort is the last token, so the budget step works as written. When `codex login status` succeeds, probe `gpt-6.2-astra` with `codex exec -m gpt-6.2-astra -c model_reasoning_effort=high -s read-only --skip-git-repo-check --ephemeral \"reply ok\"`. If it exits 0, `codex gpt-6.2-astra <effort>` at each effort up to `xhigh` is a detected model for `interrogate reviewers` and `arena cross-judge pool`, and for no other role. Offer `codex gpt-6.2-astra high` there in place of the Gemini seat, and say that such a seat sends its brief and the files it reads to the Codex provider. Write a Codex value only when the user picks it. A Codex model the user names is detected once the same probe passes for it.",
-  "Codex in Detect",
-);
 
 // 5. The fork installs from its own marketplace, and says whose work this is.
 edit("README.md", "# pstack\n", `# pstack\n\n${OVERLAY.banner}\n`, "fork notice");
