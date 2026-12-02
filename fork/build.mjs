@@ -138,22 +138,17 @@ edit("skills/poteto-mode/worker.md", firstBullet, `${firstBullet}\n${OVERLAY.wor
 // 4. The adapter holds the same rule for every other entry point.
 edit(ADAPTER, "## Tools\n", `${OVERLAY.adapter}\n\n## Tools\n`, 'section "Running a pstack skill"');
 
-// 4b. Claude Code cannot reach Gemini, so upstream runs that panel seat on the session model. The fork runs
-//     it in the Codex CLI instead, so a review panel keeps a reviewer from another vendor.
+// 4b. Claude Code cannot reach Gemini, so upstream runs that panel seat on the session model. The fork lets the
+//     operator put a Codex seat there instead, so a review panel keeps a reviewer from another vendor. It is
+//     opt-in, because the seat sends the brief and what it reads to another provider.
 const GEMINI_ROW = "| A `gemini-*` or other non-Claude slug | Omit `model` so the agent runs on the session model, and say so. |";
-edit(ADAPTER, GEMINI_ROW, `${OVERLAY.codexRows}\n${GEMINI_ROW}`, "Codex rows in Models");
+edit(ADAPTER, GEMINI_ROW, `${OVERLAY.codexRows}\n${GEMINI_ROW}`, "Codex row in Models");
 edit(ADAPTER, "\n## setup-pstack\n", `\n${OVERLAY.codexSeats}\n\n## setup-pstack\n`, 'section "Codex seats"');
 edit(
   ADAPTER,
   "The effort is the last token, so the budget step works as written.",
-  "The effort is the last token, so the budget step works as written. When `codex --version` succeeds, `codex gpt-6.2-astra <effort>` is detected too, at each effort up to `xhigh`.",
+  "The effort is the last token, so the budget step works as written. When `codex login status` succeeds, also offer `codex <model> <effort>` for `interrogate reviewers` and `arena cross-judge pool`, and only for those, suggesting `codex gpt-6.2-astra high` in place of the Gemini seat. Say that such a seat sends its brief and the files it reads to the Codex provider. Write a Codex value only when the user picks it.",
   "Codex in Detect",
-);
-edit(
-  ADAPTER,
-  "and `gemini-4-neon-xhigh` is `inherit-parent`.",
-  "and `gemini-4-neon-xhigh` is `codex gpt-6.2-astra high` in `interrogate reviewers` and `arena cross-judge pool` when `codex --version` succeeds, and `inherit-parent` otherwise and in `arena runners`.",
-  "Codex in Defaults",
 );
 
 // 5. The fork installs from its own marketplace, and says whose work this is.
