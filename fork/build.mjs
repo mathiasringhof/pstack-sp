@@ -137,7 +137,8 @@ edit("skills/poteto-mode/worker.md", firstBullet, `${firstBullet}\n${OVERLAY.wor
 edit(ADAPTER, "## Tools\n", `${OVERLAY.adapter}\n\n## Tools\n`, 'section "Running a pstack skill"');
 
 // 5. The fork installs from its own marketplace, and says whose work this is.
-edit("README.md", "# pstack\n", `# pstack\n\n${OVERLAY.banner}\n`, "fork notice");
+const banner = OVERLAY.banner.replaceAll("{repo}", config.repo).replaceAll("{marketplace}", config.marketplace);
+edit("README.md", "# pstack\n", `# pstack\n\n${banner}\n`, "fork notice");
 let installs = 0;
 for (const path of files.keys()) {
   if (!path.endsWith(".md")) continue;
@@ -172,9 +173,18 @@ for (const path of MANIFESTS) {
 
 // Every relative link in a file the overlay touched must resolve, and so must the anchor the routing paragraph uses.
 const LINK = /\]\(([^)\s]+)\)/g;
+// The fork's own documents sit beside the plugin tree in this repository. CHANGES.md is this build's output.
+// Returns null for a path that does not exist, and no text for a folder.
+const FORK_DOC = /^(FORK\.md|fork(\/.+)?|benchmarks(\/.+)?)$/;
+function forkDoc(path) {
+  if (path === "fork/CHANGES.md") return "";
+  const file = join(ROOT, path);
+  if (!existsSync(file)) return null;
+  return statSync(file).isFile() ? readFileSync(file, "utf8") : "";
+}
 function anchors(path) {
   return new Set(
-    text(path)
+    (FORK_DOC.test(path) ? forkDoc(path) ?? "" : text(path))
       .split("\n")
       .flatMap((line) => line.match(/^#{1,6}\s+(.*?)\s*$/)?.[1] ?? [])
       .map((heading) => heading.replace(/[`*]/g, "").toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s/g, "-")),
@@ -186,7 +196,12 @@ for (const path of changes.keys()) {
     if (/^[a-z][a-z0-9+.-]*:/i.test(href)) continue;
     const [target, anchor] = href.split("#");
     const resolved = target ? posix.normalize(posix.join(posix.dirname(path), target)).replace(/\/$/, "") : path;
-    if (resolved === "FORK.md") continue;
+    if (FORK_DOC.test(resolved)) {
+      if (resolved === "fork/CHANGES.md" && anchor) fail(`${path} links to ${href}. Link the file: the build writes it after this check`);
+      else if (forkDoc(resolved) === null) fail(`${path} links to ${href}, which is not in this repository`);
+      else if (anchor && resolved.endsWith(".md") && !anchors(resolved).has(anchor)) fail(`${path} links to ${href}, but ${resolved} has no such heading`);
+      continue;
+    }
     const isDir = [...files.keys()].some((key) => key.startsWith(`${resolved}/`));
     if (!files.has(resolved) && !isDir) fail(`${path} links to ${href}, which is not in the tree`);
     else if (anchor && files.has(resolved) && resolved.endsWith(".md") && !anchors(resolved).has(anchor)) fail(`${path} links to ${href}, but ${resolved} has no such heading`);

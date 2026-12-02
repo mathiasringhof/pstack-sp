@@ -65,6 +65,21 @@ add_variant() { # <label>, with the plugin already copied to $work/pstack-<lette
   mkdir -p "$work/pstack-$letter"
 }
 
+upstream_readme() { # <variant folder> <the upstream.json that build was pinned to>
+  local dest="$work/$1/README.md" pin
+  pin="$(node -e 'const p = JSON.parse(process.argv[1]); if (p.commit && p.path) console.log(`${p.commit}:${p.path}/README.md`)' "$2")"
+  rm -f "$dest"
+  if [ -n "$pin" ] && { git -C "$cache/upstream" cat-file -e "$pin" 2>/dev/null || git -C "$cache/upstream" fetch -q --depth 1 origin "${pin%%:*}"; } \
+    && git -C "$cache/upstream" show "$pin" > "$dest.tmp"; then
+    mv "$dest.tmp" "$dest"
+  else
+    rm -f "$dest.tmp"
+    echo "$(label_of "$1"): upstream's README at its pin could not be read. No session was started." >&2
+    exit 1
+  fi
+}
+label_of() { local i; for i in "${!names[@]}"; do [ "${names[$i]}" = "$1" ] && echo "${labels[$i]}"; done; }
+
 add_variant "upstream"
 cp -a "$tree/." "$work/${names[0]}/"
 if [ "$pilot" = false ]; then
@@ -73,6 +88,18 @@ if [ "$pilot" = false ]; then
   for ref in ${also[@]+"${also[@]}"}; do
     add_variant "$ref"
     git -C "$root" archive "$ref" "${shipped[@]}" | tar -x -C "$work/${names[${#names[@]}-1]}"
+  done
+  # The fork's README says what the benchmark scores. A run that read it would know what is measured, so each
+  # build from this repository gets the README of the upstream commit it was built on. If that README cannot
+  # be fetched, the run stops before any session starts.
+  upstream_readme "${names[1]}" "$(cat "$here/upstream.json")"
+  i=2
+  for ref in ${also[@]+"${also[@]}"}; do
+    # A ref with no fork/ folder, such as the import 5cfcd03, is upstream's tree as shipped, README included.
+    if git -C "$root" cat-file -e "$ref:fork" 2>/dev/null; then
+      upstream_readme "${names[$i]}" "$(git -C "$root" show "$ref:fork/upstream.json" 2>/dev/null || echo '{}')"
+    fi
+    i=$((i + 1))
   done
 fi
 # A third-party fork is fetched at the commit pinned in fork/suite/forks.json, so a rerun loads the same files.
