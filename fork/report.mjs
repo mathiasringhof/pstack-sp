@@ -13,7 +13,7 @@
 // the model invoke its skills loads them through `Skill`, and an agent with `Bash` often reads with `cat`,
 // so each check is scored again from the transcript, with the case's own pattern.
 
-import { existsSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -36,9 +36,13 @@ if (variants.length === 0) {
   process.exit(1);
 }
 
-// The forks as they were pinned when this run started. eval.sh snapshots the file. Older runs fall back to today's.
-const forksFile = existsSync(join(out, "forks.json")) ? join(out, "forks.json") : join(FORK, "suite", "forks.json");
-const pinnedForks = Object.values(JSON.parse(readFileSync(forksFile, "utf8")));
+// The forks as they were pinned when this run started. eval.sh snapshots forks.json and records each fork's
+// commit in forks.tsv. A run without the snapshot takes its n/a rules from today's file, and says so.
+const snapshot = existsSync(join(out, "forks.json"));
+const pinnedForks = Object.values(JSON.parse(readFileSync(snapshot ? join(out, "forks.json") : join(FORK, "suite", "forks.json"), "utf8")));
+const recorded = Object.fromEntries(
+  (existsSync(join(out, "forks.tsv")) ? readFileSync(join(out, "forks.tsv"), "utf8").trim().split("\n").filter(Boolean) : []).map((line) => line.split("\t")).map(([label, repo, commit]) => [label, { repo, commit }]),
+);
 const forkOf = (variant) => pinnedForks.find((fork) => fork.label === variant.label);
 // A third-party fork can lack a step that the check looks for, such as the adapter. Such a cell reads "n/a",
 // with the reason under the table, and stays out of the overall score and the misses.
@@ -47,7 +51,7 @@ const notApplicable = (variant, check) => forkOf(variant)?.notApplicable?.[check
 // The checks of each case, from the case.yaml the run used. Only `tool_used` checks on `Read` are rescored.
 function checksOf(variant, name) {
   const file = join(out, "..", variant.dir, "samples", name, "case.yaml");
-  if (!existsSync(file)) return [];
+  if (!existsSync(file)) return null;
   const unquote = (value) => (value.startsWith("'") ? value.slice(1, -1).replace(/''/g, "'") : value.startsWith('"') ? JSON.parse(value) : value);
   return readFileSync(file, "utf8")
     .split(/\n\s*- name: /)
@@ -69,7 +73,6 @@ function* blocks(value) {
     for (const child of Object.values(value)) yield* blocks(child);
   }
 }
-// A pstack file is any file under the plugin root the run loaded, named by its path from that root.
 // macOS reaches /tmp as /private/tmp too, so compare real paths where the file still exists.
 const real = (path) => {
   try {
@@ -79,21 +82,39 @@ const real = (path) => {
   }
 };
 const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-// The Markdown files a shell command prints, such as `cat`, `sed -n`, or `head`. Variables the command
-// sets itself, as in `P=<root>/skills; cat $P/tdd/SKILL.md`, are expanded first.
-function shellReads(command) {
-  if (!/(?:^|[\s;&|(])(?:cat|head|tail|sed|less|more|awk|bat|nl)\s/.test(command)) return [];
-  const vars = {};
-  for (const [, name, , double, single, bare] of command.matchAll(/(?:^|[\s;&|(])([A-Za-z_][A-Za-z0-9_]*)=("([^"]*)"|'([^']*)'|([^\s;&|]+))/g)) vars[name] = double ?? single ?? bare;
-  const expanded = command.replace(/\$\{?([A-Za-z_][A-Za-z0-9_]*)\}?/g, (whole, name) => vars[name] ?? whole);
-  return [...expanded.matchAll(/[^\s"'`;|&<>()=]+\.md\b/g)].map(([path]) => path);
-}
-function readTrace(path, root, caseNames) {
-  if (!path || !existsSync(path)) return null;
+const textOf = (content) => (typeof content === "string" ? content : Array.isArray(content) ? content.map((part) => (typeof part?.text === "string" ? part.text : JSON.stringify(part))).join("\n") : JSON.stringify(content ?? ""));
+const walk = (dir) => readdirSync(dir).flatMap((name) => (name === ".git" || name === "samples" ? [] : statSync(join(dir, name)).isDirectory() ? walk(join(dir, name)) : [join(dir, name)]));
+
+// What a variant ships, and how to recognize each file in a shell command's output. A shell read is too varied
+// to parse (variables, loops, `sed -n`), so a file counts as read by the shell when a command that succeeded
+// printed two of its long lines. One line is not enough: a `grep` over the skills prints single lines.
+function catalog(root) {
   const top = real(root);
+  const files = walk(top).filter((path) => path.endsWith(".md")).map((path) => path.slice(top.length + 1));
+  const marks = new Map();
+  const seen = new Map();
+  for (const file of files) {
+    const body = readFileSync(join(top, file), "utf8").replace(/^---\n[\s\S]*?\n---\n/, "");
+    const long = body.split("\n").slice(0, 60).map((line) => line.trim()).filter((line) => line.length >= 40);
+    const picked = [...new Set(long)].sort((a, b) => b.length - a.length).slice(0, 2);
+    if (picked.length < 2) continue;
+    marks.set(file, picked);
+    for (const line of picked) seen.set(line, (seen.get(line) ?? 0) + 1);
+  }
+  // A line two files share proves neither.
+  for (const [file, picked] of marks) if (picked.some((line) => seen.get(line) > 1)) marks.delete(file);
+  return { top, files: new Set(files), marks };
+}
+
+function readTrace(path, shipped, caseNames) {
+  if (!path || !existsSync(path)) return null;
+  const { top, files, marks } = shipped;
   const prefix = `${top}/`;
   const answerKey = new RegExp(`samples/(?:${caseNames.map(escape).join("|")})/`);
-  const trace = { files: new Set(), reads: [], shellReads: [], skillCalls: new Map(), failedIds: new Set(), agents: 0, withWorker: 0, withSkillPath: 0, timeline: [], sawCases: [] };
+  const calls = new Map();
+  const results = new Map();
+  const order = [];
+  const trace = { agents: 0, withWorker: 0, withSkillPath: 0, sawCases: [] };
   for (const line of readFileSync(path, "utf8").split("\n")) {
     let message;
     try {
@@ -103,49 +124,52 @@ function readTrace(path, root, caseNames) {
     }
     const fromAgent = message.type === "assistant" || message.message?.role === "assistant";
     for (const block of blocks(message)) {
-      if (block.type === "text" && fromAgent && typeof block.text === "string" && block.text.trim()) trace.timeline.push({ said: block.text.trim() });
+      if (block.type === "text" && fromAgent && typeof block.text === "string" && block.text.trim()) order.push({ said: block.text.trim() });
       if (block.type === "tool_result") {
-        if (block.is_error) trace.failedIds.add(block.tool_use_id);
+        const shown = textOf(block.content);
+        results.set(block.tool_use_id, { failed: Boolean(block.is_error), shown });
         // The cases sit in the plugin as samples/<case>/. A run that lists or searches there can see what is checked.
-        const shown = typeof block.content === "string" ? block.content : JSON.stringify(block.content ?? "");
         if (answerKey.test(shown)) trace.sawCases.push(`a tool result named ${shown.match(answerKey)[0]}`);
       }
       if (block.type !== "tool_use") continue;
       const input = JSON.stringify(block.input ?? {});
       const searched = typeof block.input?.path === "string" ? real(block.input.path) : null;
       if (input.includes(`${prefix}samples`) || (searched && (top === searched || top.startsWith(`${searched}/`)))) trace.sawCases.push(`${block.name} ${input.slice(0, 200)}`);
-      if (block.name === "Read" && typeof block.input?.file_path === "string") {
-        trace.reads.push(input);
-        const file = real(block.input.file_path);
-        if (file.startsWith(prefix)) {
-          trace.files.add(file.slice(prefix.length));
-          trace.timeline.push({ read: file.slice(prefix.length) });
-        }
-      }
-      if (block.name === "Bash" && typeof block.input?.command === "string") {
-        for (const path of shellReads(block.input.command)) {
-          trace.shellReads.push(path);
-          const file = path.startsWith("/") ? real(path) : null;
-          if (file?.startsWith(prefix)) {
-            trace.files.add(file.slice(prefix.length));
-            trace.timeline.push({ read: file.slice(prefix.length), shell: true });
-          }
-        }
-      }
-      if (block.name === "Skill" && typeof block.input?.skill === "string") trace.skillCalls.set(block.id, block.input.skill.replace(/^[^:]+:/, ""));
       if (block.name === "Agent" || block.name === "Task") {
         trace.agents += 1;
         if (input.includes("worker.md")) trace.withWorker += 1;
         if (/skills\/[^"]+?\/SKILL\.md/.test(input.replace(/skills\/poteto-mode\/SKILL\.md/g, ""))) trace.withSkillPath += 1;
       }
+      if (!calls.has(block.id)) {
+        calls.set(block.id, block);
+        order.push({ call: block.id });
+      }
     }
   }
-  // A refused `Skill` call loads nothing. Upstream's hidden skills are always refused.
-  trace.skills = [...trace.skillCalls].filter(([id]) => !trace.failedIds.has(id)).map(([, skill]) => skill);
-  for (const skill of trace.skills) {
-    trace.files.add(`skills/${skill}/SKILL.md`);
-    trace.timeline.push({ skill });
-  }
+  // Each load, in order, credited only when its call returned without an error.
+  const loads = [];
+  trace.timeline = order.flatMap((event) => {
+    if (event.said) return [event];
+    const block = calls.get(event.call);
+    const result = results.get(event.call);
+    if (!result || result.failed) return [];
+    const found = [];
+    if (block.name === "Read" && typeof block.input?.file_path === "string") {
+      const file = real(block.input.file_path);
+      if (file.startsWith(prefix) && files.has(file.slice(prefix.length))) found.push({ file: file.slice(prefix.length), how: "Read" });
+    }
+    if (block.name === "Skill" && typeof block.input?.skill === "string") {
+      const [scope, name] = block.input.skill.includes(":") ? block.input.skill.split(":") : ["pstack", block.input.skill];
+      if (scope === "pstack" && files.has(`skills/${name}/SKILL.md`)) found.push({ file: `skills/${name}/SKILL.md`, how: "Skill" });
+    }
+    if (block.name === "Bash") {
+      for (const [file, picked] of marks) if (picked.every((line) => result.shown.includes(line))) found.push({ file, how: "Bash" });
+    }
+    loads.push(...found);
+    return found.map((load) => ({ load }));
+  });
+  trace.loads = loads;
+  trace.files = new Set(loads.map((load) => load.file));
   return trace;
 }
 
@@ -170,34 +194,32 @@ function turnsOf(run) {
 const graded = (run) => (run.graders ?? []).length > 0 && !/not logged in|authentication|api error|usage limit|rate limit|cannot confine/i.test(run.error ?? "");
 const cases = [...new Set(variants.flatMap((variant) => variant.result.cases.map((item) => item.name)))];
 
-// Score every finished run once. Every table below reads from here.
+// Score every finished run once. Every table below reads from here. A check counts distinct files, so a
+// file read twice is one load. A run with no transcript keeps the CLI's verdicts, and the header says so.
 let notByRead = 0;
-let disagreements = 0;
 for (const variant of variants) {
-  const root = variant.result.suite?.plugins?.[0]?.path ?? join(out, "..", variant.dir);
+  const shipped = catalog(variant.result.suite?.plugins?.[0]?.path ?? join(out, "..", variant.dir));
+  variant.unscored = 0;
   variant.scored = Object.fromEntries(
     cases.map((name) => {
       const checks = checksOf(variant, name);
       const runs = (variant.result.cases.find((item) => item.name === name)?.arms?.with ?? []).map((run, index) => {
-        const trace = readTrace(run.tracePath, root, cases);
+        const trace = readTrace(run.tracePath, shipped, cases);
         const verdicts = Object.fromEntries((run.graders ?? []).map((grader) => [grader.name, grader.passed]));
         const loadedOtherwise = [];
-        if (trace) {
+        if (trace && checks) {
           for (const check of checks) {
-            const byRead = trace.reads.filter((input) => check.pattern.test(input)).length;
-            const byShell = trace.shellReads.filter((file) => check.pattern.test(file)).length;
-            const bySkill = trace.skills.filter((skill) => check.pattern.test(`skills/${skill}/SKILL.md`)).length;
-            const count = byRead + byShell + bySkill;
+            const matching = (how) => new Set(trace.loads.filter((load) => (!how || load.how === how) && check.pattern.test(load.file)).map((load) => load.file)).size;
+            const count = matching();
             const passed = count >= check.min && count <= check.max;
-            const readOnly = byRead >= check.min && byRead <= check.max;
-            if (check.name in verdicts && verdicts[check.name] !== readOnly) disagreements += 1;
-            if (passed !== readOnly && check.name.startsWith("reads-")) {
+            const byRead = matching("Read");
+            if (passed && !(byRead >= check.min && byRead <= check.max) && check.name.startsWith("reads-")) {
               notByRead += 1;
               loadedOtherwise.push(check.name);
             }
             verdicts[check.name] = passed;
           }
-        }
+        } else if (graded(run)) variant.unscored += 1;
         return { number: index + 1, run, trace, verdicts, loadedOtherwise, finished: graded(run) };
       });
       return [name, runs];
@@ -218,12 +240,13 @@ lines.push("# Do the runs read the skills the steps send them to?", "");
 for (const variant of variants) {
   const { result } = variant;
   const plugin = result.suite?.plugins?.[0];
-  const fork = forkOf(variant);
+  const fork = recorded[variant.label] ?? forkOf(variant);
   const source = fork ? ` from ${fork.repo} at \`${fork.commit.slice(0, 7)}\`` : "";
-  lines.push(`- **${variant.label}**: pstack ${plugin?.version ?? "?"}${source}, Claude Code ${result.claudeVersion}, model ${result.suite?.modelOverride ?? "default"}, effort ${effort}${result.partial ? `. Stopped early (${result.partialReason}), so its numbers are not comparable` : ""}.`);
+  lines.push(`- **${variant.label}**: pstack ${plugin?.version ?? "?"}${source}, Claude Code ${result.claudeVersion}, model ${result.suite?.modelOverride ?? "default"}, effort ${effort}${result.partial ? `. Stopped early (${result.partialReason}), so its numbers are not comparable` : ""}${variant.unscored ? `. **${variant.unscored} finished runs had no transcript or case file, so they keep \`claude plugin eval\`'s verdicts, which count only \`Read\`. This variant is not comparable**` : ""}.`);
 }
 for (const variant of failed) lines.push(`- **${variant.label}**: no result. It failed before it wrote one, so this comparison is incomplete. Its output is above, in the eval.sh log.`);
-lines.push("", "Each cell is runs that passed the check out of runs that finished. A skill counts as run when the agent read its file, with `Read` or a shell command such as `cat`, or loaded it with a `Skill` call that succeeded.", "");
+if (!snapshot && pinnedForks.length) lines.push("", "This run predates the snapshot of `fork/suite/forks.json`, so its n/a rules come from today's file.");
+lines.push("", "Each cell is runs that passed the check out of runs that finished. A skill counts as run when a call that succeeded delivered its file: a `Read` of the file in the variant, a `Skill` call for it, or a shell command whose output holds two of its long lines.", "");
 
 // A check that is n/a for any variant is left out of the second row, so every variant there is scored on the same checks.
 const skippedAnywhere = (check) => variants.some((variant) => notApplicable(variant, check));
@@ -276,7 +299,6 @@ const section = (title, keep) => {
 section("Reads the steps call for", (check) => check.startsWith("reads-"));
 if (reasons.size) lines.push(...[...reasons].map(([where, why]) => `- n/a, ${where}. ${why}`), "");
 if (notByRead) lines.push(`${notByRead} read checks passed only because the agent loaded the file with the \`Skill\` tool or a shell command, not with \`Read\`. \`claude plugin eval\` counts only \`Read\`, so its own report scores these as misses.`, "");
-if (disagreements) lines.push(`**Warning:** in ${disagreements} checks, counting \`Read\` calls in the transcript gave a different verdict from \`claude plugin eval\`. The tables use the transcript. Look at runs.json before you trust them.`, "");
 section("Restraint", (check) => !check.startsWith("reads-"));
 
 lines.push("## Cost", "");
@@ -323,7 +345,7 @@ for (const name of cases) {
         .map(([check]) => check);
       if (skipped.length === 0) return;
       // In order, so the words around each read (or where a read should have been) stay in place.
-      const timeline = trace ? trace.timeline.map((event) => (event.read ? `→ ${event.shell ? "Bash read" : "Read"} \`${event.read}\`` : event.skill ? `→ Skill \`${event.skill}\`` : event.said)).join("\n\n") : "(no transcript kept)";
+      const timeline = trace ? trace.timeline.map((event) => (event.load ? `→ ${event.load.how} \`${event.load.file}\`` : event.said)).join("\n\n") : "(no transcript kept)";
       misses.push(`## ${labels[index]}, ${name}, run ${number}`, "", `Skipped: ${skipped.join(", ")}`, "", timeline.length > 8000 ? `${timeline.slice(0, 8000)}\n\n(cut at 8000 characters)` : timeline, "");
     });
   });
@@ -353,7 +375,7 @@ const runs = variants.flatMap((variant) =>
 );
 writeFileSync(join(out, "runs.json"), `${JSON.stringify(runs, null, 2)}\n`);
 writeFileSync(join(out, "report.md"), `${lines.join("\n")}\n`);
-writeFileSync(join(out, "misses.md"), misses.length ? `# What the agent said in runs that skipped a read\n\nEach run in order: the text the agent showed, and \`→\` for each pstack file it read or skill it loaded. Thinking is not kept in the trace, so a skip with no text before the answer has no stated reason.\n\n${misses.join("\n")}\n` : "No run skipped a read.\n");
+writeFileSync(join(out, "misses.md"), misses.length ? `# What the agent said in runs that skipped a read\n\nEach run in order: the text the agent showed, and \`→\` for each pstack file a call delivered, with the tool that delivered it. Thinking is not kept in the trace, so a skip with no text before the answer has no stated reason.\n\n${misses.join("\n")}\n` : "No run skipped a read.\n");
 console.log(lines.join("\n"));
 console.log(`Saved: ${join(out, "report.md")}`);
 console.log(`What the agent said when it skipped: ${join(out, "misses.md")}`);

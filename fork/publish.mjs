@@ -61,13 +61,15 @@ if (!existsSync(join(out, "runs.json"))) {
   console.error(`no runs.json in ${out}. Run node fork/report.mjs ${out} first.`);
   process.exit(2);
 }
-const files = {
-  "report.md": read("report.md"),
-  "misses.md": read("misses.md", "No run skipped a read.\n"),
-  "meta.json": `${JSON.stringify(meta, null, 2)}\n`,
-  "runs.json": read("runs.json"),
+// JSON is scrubbed value by value, so a path inside an escaped string cannot break the file.
+const scrubValues = (value) => (typeof value === "string" ? scrub(value) : Array.isArray(value) ? value.map(scrubValues) : value && typeof value === "object" ? Object.fromEntries(Object.entries(value).map(([key, item]) => [key, scrubValues(item)])) : value);
+const json = (value) => `${JSON.stringify(scrubValues(value), null, 2)}\n`;
+const scrubbed = {
+  "report.md": scrub(read("report.md")),
+  "misses.md": scrub(read("misses.md", "No run skipped a read.\n")),
+  "meta.json": json(meta),
+  "runs.json": json(JSON.parse(read("runs.json"))),
 };
-const scrubbed = Object.fromEntries(Object.entries(files).map(([file, body]) => [file, scrub(body)]));
 const leftover = Object.entries(scrubbed).filter(([, body]) => LOCAL.test(body)).map(([file, body]) => `${file} (${body.match(LOCAL)[0]})`);
 if (leftover.length) {
   console.error(`a local path survived in ${leftover.join(", ")}. Nothing was written.`);

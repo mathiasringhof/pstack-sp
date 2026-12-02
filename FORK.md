@@ -107,7 +107,7 @@ What the harness does not show yet:
 - **Subagents, with confidence.** The write case lets the agent delegate, and the report counts kickoffs that name `worker.md` and a skill file. In the pilot, subagent tool calls did reach the transcript. How reliably is not known.
 - **The write case, with confidence.** It needs Claude Code's shell sandbox: built in on macOS, `bubblewrap` and `socat` on Linux. It has run three times per variant on macOS, which is a direction, not a measurement.
 - **More than one setup.** Every session so far ran on one machine, on Opus 5.5 at medium effort.
-- **Reads the shell hides.** With `Bash`, the agent often reads a skill with `cat`. The report counts a path the command names, after expanding variables the command sets itself. A path built any other way is missed.
+- **Reads the shell hides.** With `Bash`, the agent often reads a skill with `cat`. The report counts a file when a command's output holds two of its long lines. A command that prints only a file's later lines is missed.
 
 ## Keeping up with upstream
 

@@ -81,7 +81,8 @@ for id in ${forks[@]+"${forks[@]}"}; do
   label="$(pinned label)"
   src="$cache/forks/$id"
   mkdir -p "$src"
-  git -C "$src" rev-parse --git-dir >/dev/null 2>&1 || git -C "$src" init -q
+  # The cache must be its own repository. A cache folder inside another checkout would find that checkout instead.
+  [ "$(git -C "$src" rev-parse --show-toplevel 2>/dev/null)" = "$(cd "$src" && pwd -P)" ] || git -C "$src" init -q
   git -C "$src" remote get-url origin >/dev/null 2>&1 || git -C "$src" remote add origin "$(pinned repo)"
   git -C "$src" fetch -q --depth 1 origin "$(pinned commit)"
   git -C "$src" -c advice.detachedHead=false checkout -q --force FETCH_HEAD

@@ -5,7 +5,7 @@
 - **backnotprop/pstack**: pstack 0.15.50 from https://github.com/backnotprop/pstack at `4b327b3`, Claude Code 2.1.332, model opus, effort medium.
 - **michael-denyer/pstack-claude**: pstack 0.9.163 from https://github.com/michael-denyer/pstack-claude at `3089f16`, Claude Code 2.1.332, model opus, effort medium.
 
-Each cell is runs that passed the check out of runs that finished. A skill counts as run when the agent read its file, with `Read` or a shell command such as `cat`, or loaded it with a `Skill` call that succeeded.
+Each cell is runs that passed the check out of runs that finished. A skill counts as run when a call that succeeded delivered its file: a `Read` of the file in the variant, a `Skill` call for it, or a shell command whose output holds two of its long lines.
 
 ## Overall
 

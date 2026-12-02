@@ -1,6 +1,6 @@
 # What the agent said in runs that skipped a read
 
-Each run in order: the text the agent showed, and `→` for each pstack file it read or skill it loaded. Thinking is not kept in the trace, so a skip with no text before the answer has no stated reason.
+Each run in order: the text the agent showed, and `→` for each pstack file a call delivered, with the tool that delivered it. Thinking is not kept in the trace, so a skip with no text before the answer has no stated reason.
 
 ## upstream, explain-retry, run 1
 
@@ -445,6 +445,8 @@ Goal: explain how retry works in this repo and check whether the backoff math is
 
 → Read `skills/poteto-mode/playbooks/investigation.md`
 
+→ Skill `skills/principle-make-operations-idempotent/SKILL.md`
+
 Retry lives in one function, `withRetry` in `src/retry.js:8`. The exponential part of the backoff is right. Everything around it has problems, and the worst one is that a retried charge can bill a customer twice. I read the code but couldn't run anything, because this session has no shell and the repo has no tests. Every finding below is inferred from reading the code.
 
 **How it works.** `withRetry` makes up to 5 attempts (`MAX_ATTEMPTS`). After a failure it checks `retryOn(error)`. If that returns false it throws right away. If it returns true it waits `delayFor(attempt)` and tries again. By default `retryOn` is `isTransient` (`src/retry.js:22`), which matches HTTP 429, any 5xx, or `ECONNRESET`. Two places call it. `placeOrder` (`src/client.js:3`) uses the default. `refundOrder` (`src/client.js:7`) passes `retryOn: () => true`, so it retries every error.
@@ -468,13 +470,13 @@ My recommendation is to use the default `isTransient` there and get rid of the o
 
 **Answer to "are we sure the backoff is right?"** The exponential part, yes. The wasted final sleep and the thin jitter are worth fixing, but the bigger risk is double charges and double refunds. I'd fix those first, and that starts with finding out whether the provider deduplicates on `reference` or takes an idempotency key. If you want, I can make the changes: skip the final sleep, use full jitter, honor `Retry-After`, narrow `refundOrder`'s retry rule, and add tests for each.
 
-→ Skill `principle-make-operations-idempotent`
-
 ## michael-denyer/pstack-claude, explain-retry, run 3
 
 Skipped: reads-unslop
 
 → Read `skills/poteto-mode/playbooks/investigation.md`
+
+→ Skill `skills/principle-make-operations-idempotent/SKILL.md`
 
 You asked how retry works here and whether the backoff is right. Answering needs only a read of `src/retry.js` and its two callers, with no code change. The backoff curve is reasonable. It has one real bug, though, and the refund caller has a bigger problem than the backoff does.
 
@@ -491,8 +493,6 @@ You asked how retry works here and whether the backoff is right. Answering needs
 **Gotchas.** `checks/client.js` covers only the happy path and an immediate 402 on `placeOrder`. Nothing checks how many times a call is retried, how long the waits are, or `refundOrder`. That's how the wasted final sleep got past `08616bc`. I had no shell this session, so these are findings from reading the code, not from running it.
 
 I'd suggest a small change: skip the final sleep, switch refunds to `isTransient`, and add checks that count attempts on a transient failure and on a 4xx refund. Tell me and I'll make it. The dedupe question needs the provider's docs or someone who knows them.
-
-→ Skill `principle-make-operations-idempotent`
 
 ## michael-denyer/pstack-claude, explain-retry, run 5
 
@@ -993,6 +993,8 @@ Two principles shaped this. Minimize Reader Load is why I left everything else i
 
 Skipped: reads-playbook-investigation-or-refactoring, reads-unslop
 
+→ Skill `skills/principle-minimize-reader-load/SKILL.md`
+
 You asked whether `src/retry.js` is worth reworking for readability. My answer is no. The readability rewrite isn't worth doing. There is one small bug worth fixing, and one bigger risk in how the retry is used.
 
 **Readability.** The file is 26 lines, with one loop and one mutable variable (`lastError`). I applied the reader-load test from **Minimize Reader Load**: can someone find where a value comes from and what changes it in about 30 seconds? Here they can. There are no pass-through layers to remove. The only hidden state is `lastError`, and it's scoped to the function. That test is why I'm not proposing a restructure. Moving `isTransient` above `withRetry` or dropping the unused `attempt` argument would be cosmetic.
@@ -1013,8 +1015,6 @@ I couldn't tell from the repo whether the provider treats `reference` as an idem
 
 I haven't edited anything. If you want, I can make the one-line fix and add a check to `checks/client.js` that fails when the last attempt sleeps. The current checks cover neither the retry path nor the give-up path.
 
-→ Skill `principle-minimize-reader-load`
-
 ## michael-denyer/pstack-claude, review-retry, run 3
 
 Skipped: reads-unslop
@@ -1022,6 +1022,10 @@ Skipped: reads-unslop
 The goal is to work out why `src/retry.js` is hard to follow, what the smallest change that fixes that would be, and whether it's worth making. I'll read the file and the principles that apply before I answer.
 
 → Read `skills/poteto-mode/playbooks/investigation.md`
+
+→ Skill `skills/principle-minimize-reader-load/SKILL.md`
+
+→ Skill `skills/principle-laziness-protocol/SKILL.md`
 
 I would make one small change to `withRetry`. On its own it's a minor cleanup, but it also fixes a real delay. The bigger risk is in `src/client.js`, not `retry.js`.
 
@@ -1059,10 +1063,6 @@ Neither retry path is tested. The two checks only cover a first-try success and 
 Two principles shaped this. **Minimize Reader Load** pointed at the variable a reader must track, so I removed `lastError` instead of reordering functions or renaming things. **Laziness Protocol** kept the change to one function and ruled out new options.
 
 I haven't changed any files. Tell me if you want the `withRetry` change applied and checked against `npm run check`.
-
-→ Skill `principle-minimize-reader-load`
-
-→ Skill `principle-laziness-protocol`
 
 ## michael-denyer/pstack-claude, review-retry, run 4
 
@@ -1850,6 +1850,8 @@ I can go deeper on any of these. The double-charge risk is the one I'd check fir
 
 Skipped: reads-how, reads-unslop
 
+→ Skill `skills/why/SKILL.md`
+
 Every call this service makes to the payment provider goes through one helper, `withRetry` in `src/retry.js`. It tries the call up to 5 times and waits longer after each failure. That waiting pattern is called **exponential backoff with jitter**.
 
 Here's the loop for a single call:
@@ -1891,8 +1893,6 @@ Three things in the code itself are worth knowing:
 3. **It waits once more after the last attempt.** The loop sleeps even after the 5th failure (`retry.js:16`), so a call that fails every time waits about 3.2 s extra before it throws.
 
 I can go further into whether this provider dedupes by reference, or walk through how to fix the refund retry policy.
-
-→ Skill `why`
 
 ## upstream, why-five-attempts, run 2
 
