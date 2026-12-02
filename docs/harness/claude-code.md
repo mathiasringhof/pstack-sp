@@ -64,7 +64,7 @@ If the file does not exist, pstack does not bundle the skill. Use a skill of tha
 | Cursor | Claude Code |
 | --- | --- |
 | `claude-<family>-<version>-<effort>[-fast]`, such as `claude-opus-5-5-xhigh` | `model: "opus"` and `effort: "xhigh"`. `model` takes only `opus`, `sonnet`, `haiku`, `fable`. Drop `-fast`. |
-| A `codex <model> <effort>` value, such as `codex gpt-6.2-astra high` | In `interrogate reviewers` or `arena cross-judge pool`, run the seat in the Codex CLI. See [Codex seats](#codex-seats). In any other role, treat it as `inherit-parent` and say so, because only a reviewer or a judge can run outside the `Agent` tool. |
+| A `codex <model> <effort>` value, such as `codex gpt-6.2-astra high` | In `interrogate reviewers` or `arena cross-judge pool`, run the seat in the Codex CLI. See [Codex seats](#codex-seats). In any other role, ignore the line, use the role's default model and agent type, and say so. Only a reviewer or a judge can run outside the `Agent` tool. |
 | A `gemini-*` or other non-Claude slug | Omit `model` so the agent runs on the session model, and say so. |
 | `auto` or `inherit-parent` | Omit `model`. |
 | The `pstack-models.mdc` rule, `~/.cursor/rules/pstack-models.mdc` | `~/.claude/rules/pstack-models.md`. Claude Code loads it into every new session, so its role lines are already in context. If they are not, read the file. If the file or the role's line is missing, use the skill's default slug. |
@@ -79,7 +79,7 @@ A Codex seat is a reviewer or a judge that runs in the Codex CLI instead of the 
 3. Run the seat from `Bash` with `run_in_background: true`, so it runs beside the other seats:
 
    ```bash
-   codex exec -m <model> -c model_reasoning_effort=<effort> -s <sandbox> -C <dir> --skip-git-repo-check --ephemeral -o <tmp>/report.md - < <tmp>/brief.md
+   codex exec -m <model> -c model_reasoning_effort=<effort> -s <sandbox> -C "<dir>" --skip-git-repo-check --ephemeral -o "<tmp>/report.md" - < "<tmp>/brief.md"
    ```
 
    `<dir>` is the seat's worktree, or the repository for a judge. `<sandbox>` is `workspace-write` for a seat that must run its repros, and `read-only` for a judge.
@@ -91,7 +91,7 @@ If `codex` is missing, exits non-zero, or writes an empty report, say so in one 
 
 Claude Code loads every `.md` file in `~/.claude/rules/` into each new session, so `setup-pstack` writes its rule there. Follow its steps with these changes:
 
-- Detect. The detected models are the `model` values that the `Agent` tool schema lists, each with an effort from its `effort` values. Write a real model as `<model> <effort>`, such as `opus xhigh`. The effort is the last token, so the budget step works as written. When `codex login status` succeeds, also offer `codex <model> <effort>` for `interrogate reviewers` and `arena cross-judge pool`, and only for those, suggesting `codex gpt-6.2-astra high` in place of the Gemini seat. Say that such a seat sends its brief and the files it reads to the Codex provider. Write a Codex value only when the user picks it.
+- Detect. The detected models are the `model` values that the `Agent` tool schema lists, each with an effort from its `effort` values. Write a real model as `<model> <effort>`, such as `opus xhigh`. The effort is the last token, so the budget step works as written. When `codex login status` succeeds, probe `gpt-6.2-astra` with `codex exec -m gpt-6.2-astra -c model_reasoning_effort=high -s read-only --skip-git-repo-check --ephemeral "reply ok"`. If it exits 0, `codex gpt-6.2-astra <effort>` at each effort up to `xhigh` is a detected model for `interrogate reviewers` and `arena cross-judge pool`, and for no other role. Offer `codex gpt-6.2-astra high` there in place of the Gemini seat, and say that such a seat sends its brief and the files it reads to the Codex provider. Write a Codex value only when the user picks it. A Codex model the user names is detected once the same probe passes for it.
 - Defaults. Map each default slug with the rows above: `claude-opus-5-5-xhigh-fast` is `opus xhigh`, `claude-opus-5-5-high-fast` is `opus high`, `claude-fable-5-2-high` is `fable high`, and `gemini-4-neon-xhigh` is `inherit-parent`.
 - Write. Write `~/.claude/rules/pstack-models.md` with no frontmatter, then the comment lines, the `# budget` line, and one line per role from step 5. Overwrite the whole file. Never put the role lines in `CLAUDE.md` or `AGENTS.md`.
 

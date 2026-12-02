@@ -147,7 +147,7 @@ edit(ADAPTER, "\n## setup-pstack\n", `\n${OVERLAY.codexSeats}\n\n## setup-pstack
 edit(
   ADAPTER,
   "The effort is the last token, so the budget step works as written.",
-  "The effort is the last token, so the budget step works as written. When `codex login status` succeeds, also offer `codex <model> <effort>` for `interrogate reviewers` and `arena cross-judge pool`, and only for those, suggesting `codex gpt-6.2-astra high` in place of the Gemini seat. Say that such a seat sends its brief and the files it reads to the Codex provider. Write a Codex value only when the user picks it.",
+  "The effort is the last token, so the budget step works as written. When `codex login status` succeeds, probe `gpt-6.2-astra` with `codex exec -m gpt-6.2-astra -c model_reasoning_effort=high -s read-only --skip-git-repo-check --ephemeral \"reply ok\"`. If it exits 0, `codex gpt-6.2-astra <effort>` at each effort up to `xhigh` is a detected model for `interrogate reviewers` and `arena cross-judge pool`, and for no other role. Offer `codex gpt-6.2-astra high` there in place of the Gemini seat, and say that such a seat sends its brief and the files it reads to the Codex provider. Write a Codex value only when the user picks it. A Codex model the user names is detected once the same probe passes for it.",
   "Codex in Detect",
 );
 

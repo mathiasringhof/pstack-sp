@@ -7,7 +7,7 @@ A Codex seat is a reviewer or a judge that runs in the Codex CLI instead of the 
 3. Run the seat from `Bash` with `run_in_background: true`, so it runs beside the other seats:
 
    ```bash
-   codex exec -m <model> -c model_reasoning_effort=<effort> -s <sandbox> -C <dir> --skip-git-repo-check --ephemeral -o <tmp>/report.md - < <tmp>/brief.md
+   codex exec -m <model> -c model_reasoning_effort=<effort> -s <sandbox> -C "<dir>" --skip-git-repo-check --ephemeral -o "<tmp>/report.md" - < "<tmp>/brief.md"
    ```
 
    `<dir>` is the seat's worktree, or the repository for a judge. `<sandbox>` is `workspace-write` for a seat that must run its repros, and `read-only` for a judge.
