@@ -24,7 +24,7 @@ Superpowers gets skills called with more than its hook. The hook only puts the r
 | Superpowers technique | Taken? | Where it lives here |
 | --- | --- | --- |
 | A session-start hook injects the bootstrap skill | No | Your own `/pstack:poteto-mode` is the bootstrap moment. Claude Code keeps that skill's text in context and re-attaches it after a compaction, so the rules sit there. |
-| A rule that leaves no choice | Yes | In bold, first: "you MUST read that skill's `SKILL.md` in full before you act on the step. You do not have a choice." Then four named non-exceptions. It is keyed to the step, so the agent reads a skill when its step comes and not all 59 up front. |
+| A rule that leaves no choice | Yes | In bold, first: "you MUST read that skill's `SKILL.md` in full before you act on the step. You do not have a choice." Then four named non-exceptions. It is keyed to the step, so the agent reads a skill when its step comes and not every skill up front. |
 | The reason for the rule | Yes | Skills only load from a slash command, the list hides them, the `Skill` tool refuses them, so the read is the only way in. |
 | A table of excuses and what is true | Yes | Nine rows, in `poteto-mode` and in the adapter. |
 | Commitment: announce the skill, one todo per item | Yes | The agent writes `Running <name>` and the path before it acts. One todo item per skill the playbook sends it to. The reply names each skill it ran, and any step it did without its skill. The last two extend rules `poteto-mode` already has for playbook steps and for principles. |
@@ -40,7 +40,7 @@ The fork edits upstream only at the places where upstream already differs betwee
 
 - **`skills/poteto-mode/SKILL.md`** gets the section "Running a skill", above "Non-negotiables". It holds the rule, the non-exceptions, the doubt rule, the reason, the table, and the todo, delegation and reply rules. It sits near the top because Claude Code keeps the first 5,000 tokens of a skill after a compaction.
 - **`docs/harness/claude-code.md`** gets the same rule, non-exceptions and table as "Running a pstack skill", for sessions that start from another skill.
-- **Every other skill that sends you to a skill** gets one paragraph under its heading, 18 of them today. It states the rule in three sentences and points at the adapter section. One of them, `blast-radius`, sends you to skills upstream without saying how to run them in Claude Code. `poteto-help` gets none, because it names skills to describe them and must not start work.
+- **Every other skill that sends you to a skill** gets one paragraph under its heading. [`fork/CHANGES.md`](./fork/CHANGES.md) lists them. It states the rule in three sentences and points at the adapter section. One of them, `blast-radius`, sends you to skills upstream without saying how to run them in Claude Code. `poteto-help` gets none, because it names skills to describe them and must not start work.
 - **`skills/poteto-mode/worker.md`** gets two bullets. A `poteto-agent` reads `poteto-mode` in full, so it has the whole section. Every other agent a run starts sees only its kickoff and `worker.md`. The first bullet makes it read a skill its kickoff names. The second makes it list the skill files it read, so the parent can check. `poteto-mode` in turn tells the parent to put the skill's path in the kickoff.
 - **Install commands** in the README, guide page 1, and `poteto-help` name this marketplace. The manifest version is upstream's with `-sp.N` appended, because Claude Code keeps you on a version until the string changes.
 
