@@ -14,6 +14,8 @@
     "poteto-help": "It names skills to describe them, and it already says to read a file before quoting it. A rule to follow each named skill would start work that a help question must not start."
   },
   "vendor": {
-    "deslop": "cursor-team-kit/skills/deslop"
+    "deslop": "cursor-team-kit/skills/deslop",
+    "control-cli": "cursor-team-kit/skills/control-cli",
+    "control-ui": "cursor-team-kit/skills/control-ui"
   }
 }

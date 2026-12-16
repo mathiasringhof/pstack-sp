@@ -203,31 +203,48 @@ for (const path of MANIFESTS) {
 //    "Running a skill" reaches it and the agent stops reporting it as not installed.
 const COPIED = [
   ["skills/poteto-mode/SKILL.md", "- Before commit → `/deslop` from the `cursor-team-kit` plugin.", "- Before commit → **deslop**."],
+  ["skills/poteto-mode/SKILL.md", "- Shipping UI / IDE / CLI → `control-ui` or `control-cli` from `cursor-team-kit`.", "- Shipping UI / IDE / CLI → **control-ui** or **control-cli**."],
   ["skills/poteto-mode/playbooks/opening-a-pr.md", "Run `/deslop` from `cursor-team-kit` over the diff before commit.", "Run **deslop** over the diff before commit."],
   ["skills/poteto-mode/playbooks/autopilot-full.md", "(the `deslop` skill from the `cursor-team-kit` plugin (`/deslop`))", "(the **deslop** skill)"],
+  ["skills/poteto-mode/playbooks/autopilot-full.md", "(such as `control-ui` or `control-cli` from `cursor-team-kit`)", "(such as **control-ui** or **control-cli**)"],
+  ["skills/poteto-mode/playbooks/shipping.md", "(such as `control-ui` or `control-cli` from `cursor-team-kit`)", "(such as **control-ui** or **control-cli**)"],
   [
     "skills/poteto-help/SKILL.md",
     "| Strip comments before review,",
-    "| Strip AI slop out of the branch's code before commit | [`/deslop`](../deslop/SKILL.md) |\n| Strip comments before review,",
+    [
+      "| Drive a CLI or TUI to reproduce a bug or prove a change works | [`/control-cli`](../control-cli/SKILL.md) |",
+      "| Drive a web, IDE, or Electron UI to reproduce a bug or prove a change works | [`/control-ui`](../control-ui/SKILL.md) |",
+      "| Strip AI slop out of the branch's code before commit | [`/deslop`](../deslop/SKILL.md) |",
+      "| Strip comments before review,",
+    ].join("\n"),
   ],
-  ["skills/poteto-help/SKILL.md", "- `/deslop`, `control-cli`, and `control-ui` ship in the `cursor-team-kit` plugin.", "- `control-cli` and `control-ui` ship in the `cursor-team-kit` plugin."],
+  ["skills/poteto-help/SKILL.md", "- `/deslop`, `control-cli`, and `control-ui` ship in the `cursor-team-kit` plugin.\n", ""],
   [
     "README.md",
     "| [`/no-comments`]",
-    "| [`/deslop`](./skills/deslop/SKILL.md) | you're about to commit. strips AI slop from the branch's code: extra comments, unneeded defensive checks, `any` casts, deep nesting. copied from `cursor-team-kit`. |\n| [`/no-comments`]",
+    [
+      "| [`/control-cli`](./skills/control-cli/SKILL.md) | you need to reproduce a bug in a cli or tui, or prove a change works there. drives it from a local harness with scripted input and keeps the transcripts as evidence. copied from `cursor-team-kit`. |",
+      "| [`/control-ui`](./skills/control-ui/SKILL.md) | you need to reproduce a bug in a web, ide, or electron ui, or prove a change works there. drives it from a local browser harness and keeps screenshots and logs as evidence. copied from `cursor-team-kit`. |",
+      "| [`/deslop`](./skills/deslop/SKILL.md) | you're about to commit. strips AI slop from the branch's code: extra comments, unneeded defensive checks, `any` casts, deep nesting. copied from `cursor-team-kit`. |",
+      "| [`/no-comments`]",
+    ].join("\n"),
   ],
   [
     "README.md",
-    "- `/deslop` and the `deslop` skill ship in the `cursor-team-kit` plugin.\n- `control-cli` (for CLIs and TUIs) and `control-ui` (for browser, Electron, web) ship in `cursor-team-kit` too.",
-    "- `control-cli` (for CLIs and TUIs) and `control-ui` (for browser, Electron, web) ship in the `cursor-team-kit` plugin.",
+    "- `/deslop` and the `deslop` skill ship in the `cursor-team-kit` plugin.\n- `control-cli` (for CLIs and TUIs) and `control-ui` (for browser, Electron, web) ship in `cursor-team-kit` too.\n",
+    "",
   ],
+  ["README.md", "\ninstall `cursor-team-kit` alongside pstack if you want the full set.\n", "", "drops the advice to install `cursor-team-kit`"],
   [
     "docs/guide/05-build-and-clean.md",
     "`/deslop` ships in the `cursor-team-kit` plugin, not in pstack. If you don't have it, ask for the same outcome in plain words: remove narrating comments, unsupported guards, dead compatibility paths, and unrelated edits.",
     "[`/deslop`](../../skills/deslop/SKILL.md) comes from Cursor's `cursor-team-kit` plugin. Claude Code cannot install that plugin, so pstack-sp ships a copy.",
   ],
 ];
-for (const [path, from, to] of COPIED) edit(path, from, to, `names ${vendored.filter((skill) => from.includes(skill) || to.includes(skill)).join(", ")} as a bundled skill`);
+for (const [path, from, to, what] of COPIED) {
+  const named = vendored.filter((skill) => from.includes(skill) || to.includes(skill));
+  edit(path, from, to, what ?? `names ${named.join(", ")} as ${named.length > 1 ? "bundled skills" : "a bundled skill"}`);
+}
 
 // Every relative link in a file the overlay touched must resolve, and so must the anchor the routing paragraph uses.
 const LINK = /\]\(([^)\s]+)\)/g;

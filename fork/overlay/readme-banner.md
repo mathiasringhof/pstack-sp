@@ -23,7 +23,7 @@ Only text, mostly at the places where a step names a skill. The method comes fro
 - **A table of excuses.** The thoughts that come before a skipped read, such as "I know what unslop says", each with what is true.
 - **Commitment.** The agent writes `Running <name>` before the step, keeps one todo item per skill, and its reply names any step it did without its skill.
 - **Subagents too.** A subagent reads the skill its task names, and lists the files it read.
-- **deslop, bundled.** pstack sends the agent to `/deslop` before each commit, but it ships in Cursor's `cursor-team-kit`, which Claude Code cannot install. The fork copies it from the same upstream commit.
+- **deslop, control-cli, and control-ui, bundled.** pstack sends the agent to `/deslop` before each commit, and to `control-cli` or `control-ui` to prove a change in a CLI or a UI. All three ship in Cursor's `cursor-team-kit`, which Claude Code cannot install. The fork copies them from the same upstream commit.
 
 ### What stays upstream's
 

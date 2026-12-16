@@ -1,14 +1,14 @@
 # pstack-sp
 
-pstack-sp is [pstack](https://github.com/cursor/plugins/tree/main/pstack) for Claude Code with one change. When a step names a skill, the agent reads that skill's file before it acts. It also ships one skill that pstack sends you to but does not bundle, see [Skills pstack names but does not ship](#skills-pstack-names-but-does-not-ship). The method comes from [superpowers](https://github.com/obra/superpowers). The hook does not.
+pstack-sp is [pstack](https://github.com/cursor/plugins/tree/main/pstack) for Claude Code with one change. When a step names a skill, the agent reads that skill's file before it acts. It also ships three skills that pstack sends you to but does not bundle, see [Skills pstack names but does not ship](#skills-pstack-names-but-does-not-ship). The method comes from [superpowers](https://github.com/obra/superpowers). The hook does not.
 
 pstack is Lauren Tan's work. This fork is unofficial.
 
 ## What the fork promises
 
-1. **It is upstream's tree.** The plugin is the tree that `/plugin install pstack@cursor-plugins` installs, at the commit in [`fork/upstream.json`](./fork/upstream.json). About one file in twenty differs. The fork adds `skills/deslop`, copied from the same commit. [`fork/CHANGES.md`](./fork/CHANGES.md) lists each difference, with the current counts.
+1. **It is upstream's tree.** The plugin is the tree that `/plugin install pstack@cursor-plugins` installs, at the commit in [`fork/upstream.json`](./fork/upstream.json). About one file in twenty differs. The fork adds `skills/deslop`, `skills/control-cli`, and `skills/control-ui`, copied from the same commit. [`fork/CHANGES.md`](./fork/CHANGES.md) lists each difference, with the current counts.
 2. **No hook.** Nothing runs at session start, and nothing routes a task into pstack for you.
-3. **You decide when pstack runs.** Every skill except `setup-pstack` still loads only when you type it, as upstream. The fork changes no upstream frontmatter. The copied `deslop` gets the `disable-model-invocation: true` that every pstack skill has.
+3. **You decide when pstack runs.** Every skill except `setup-pstack` still loads only when you type it, as upstream. The fork changes no upstream frontmatter. The three copied skills get the `disable-model-invocation: true` that every pstack skill has.
 4. **Every difference is checked.** The fork is a build: upstream plus the text in [`fork/overlay`](./fork/overlay). `fork/sync.sh --check` fails when the repository is anything else. CI runs it on every push.
 
 ## The problem
@@ -36,9 +36,14 @@ Two things in the overlay are Lauren's own words, generalized. `teach` already s
 
 ## Skills pstack names but does not ship
 
-Upstream's Claude Code tree sends the agent to `/deslop` before every commit, in `poteto-mode` and in the Opening a PR and Autopilot playbooks. `deslop` ships in Cursor's `cursor-team-kit` plugin, which has no Claude Code manifest, so Claude Code cannot install it. Runs that reach a commit report that they skipped the step.
+Upstream's Claude Code tree sends the agent to three skills that pstack does not bundle.
 
-The fork copies `cursor-team-kit/skills/deslop` from the commit in [`fork/upstream.json`](./fork/upstream.json), so a sync moves it with pstack. `vendor` in [`fork/fork.json`](./fork/fork.json) lists what is copied and from where. The build adds `disable-model-invocation: true` to the copy and rewrites upstream's references to it, from "`/deslop` from the `cursor-team-kit` plugin" to "**deslop**", so the rule in "Running a skill" applies. The build stops if upstream pstack starts shipping a skill of the same name, or if the source disappears.
+- `deslop`, before every commit, in `poteto-mode` and in the Opening a PR and Autopilot playbooks. Runs that reach a commit report that they skipped the step.
+- `control-cli` and `control-ui`, to run a change the way a user would in a CLI or a UI. `poteto-mode` sends the agent to them when it ships UI, IDE, or CLI work. The Shipping and Autopilot playbooks send their verifiers to them.
+
+All three ship in Cursor's `cursor-team-kit` plugin. That plugin has no Claude Code manifest, so Claude Code cannot install it.
+
+The fork copies each skill from `cursor-team-kit/skills` at the commit in [`fork/upstream.json`](./fork/upstream.json), so a sync moves them with pstack. `vendor` in [`fork/fork.json`](./fork/fork.json) lists what is copied and from where. The build adds `disable-model-invocation: true` to each copy and leaves the rest of its text as Cursor wrote it. It rewrites upstream's references, such as "`/deslop` from the `cursor-team-kit` plugin" and "`control-ui` or `control-cli` from `cursor-team-kit`", to the bold names "**deslop**", "**control-ui**", and "**control-cli**", so the rule in "Running a skill" applies. The README and `poteto-help` list the three skills with the others and no longer call them missing. The build stops if upstream pstack starts shipping a skill of the same name, or if a source disappears.
 
 ## Where the text goes
 
@@ -122,4 +127,4 @@ The plugin keeps the name `pstack`, so every command upstream documents works as
 
 ## Credits and license
 
-pstack is © 2026 Lauren Tan, MIT. See [LICENSE](./LICENSE). The table of excuses and the commitment rules are adapted from superpowers by Jesse Vincent, MIT. No superpowers text is copied. The fork's additions are MIT. `skills/deslop` is © 2026 Cursor, MIT, copied from `cursor-team-kit`. Its license is in [skills/deslop/LICENSE](./skills/deslop/LICENSE).
+pstack is © 2026 Lauren Tan, MIT. See [LICENSE](./LICENSE). The table of excuses and the commitment rules are adapted from superpowers by Jesse Vincent, MIT. No superpowers text is copied. The fork's additions are MIT. `skills/deslop`, `skills/control-cli`, and `skills/control-ui` are © 2026 Cursor, MIT, copied from `cursor-team-kit`. Each copy carries Cursor's license file, for example [skills/deslop/LICENSE](./skills/deslop/LICENSE).
