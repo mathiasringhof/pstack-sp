@@ -25,6 +25,7 @@ Only text, mostly at the places where a step names a skill. The method comes fro
 - **A table of excuses.** The thoughts that come before a skipped read, such as "I know what unslop says", each with what is true.
 - **Commitment.** The agent writes `Running <name>` before the step, keeps one todo item per skill, and its reply names any step it did without its skill.
 - **Subagents too.** A subagent reads the skill its task names, and lists the files it read.
+- **deslop, bundled.** pstack sends the agent to `/deslop` before each commit, but it ships in Cursor's `cursor-team-kit`, which Claude Code cannot install. The fork copies it from the same upstream commit.
 
 ### What stays upstream's
 
@@ -192,6 +193,7 @@ to keep [`/poteto-mode`](./skills/poteto-mode/SKILL.md) on across turns, pick it
 | [`/teach`](./skills/teach/SKILL.md) | you want to actually understand a change or subsystem, not just have it summarized. runs how + why and weaves one plain explanation, built up diagram by diagram. |
 | [`/tdd`](./skills/tdd/SKILL.md) | you're fixing a bug and there's a cheap local test path. write the failing test first, then the fix. |
 | [`/benchmark-checklist`](./skills/benchmark-checklist/SKILL.md) | you ran a benchmark or measured a speedup or regression. vets the number (limiter, tuning, errors, repeat runs, end-to-end relevance) before you report or act on it. |
+| [`/deslop`](./skills/deslop/SKILL.md) | you're about to commit. strips AI slop from the branch's code: extra comments, unneeded defensive checks, `any` casts, deep nesting. copied from `cursor-team-kit`. |
 | [`/no-comments`](./skills/no-comments/SKILL.md) | strip comments before review; spawns Comment Sicko, fixes accepted findings, offers encodings for claimed constraints. |
 | [`/typescript-best-practices`](./skills/typescript-best-practices/SKILL.md) | you're reading or editing typescript. grounds the type-system-discipline principle in syntax. |
 | [`/figure-it-out`](./skills/figure-it-out/SKILL.md) | no bundled playbook fits. designs a rigorous, auditable playbook for the task. |
@@ -307,8 +309,7 @@ twenty-four short skills, one principle each. `poteto-mode` indexes them inline 
 
 a few things `poteto-mode` references but doesn't bundle:
 
-- `/deslop` and the `deslop` skill ship in the `cursor-team-kit` plugin.
-- `control-cli` (for CLIs and TUIs) and `control-ui` (for browser, Electron, web) ship in `cursor-team-kit` too.
+- `control-cli` (for CLIs and TUIs) and `control-ui` (for browser, Electron, web) ship in the `cursor-team-kit` plugin.
 - `/create-skill` is a cursor built-in. cursor also ships a built-in `/autopilot` that watches a pr. inside `poteto-mode`, pr-status requests go to the [babysit playbook](./skills/poteto-mode/playbooks/babysit.md) instead.
 
 install `cursor-team-kit` alongside pstack if you want the full set.

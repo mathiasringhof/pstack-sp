@@ -1,7 +1,7 @@
 {
   "repo": "mathiasringhof/pstack-sp",
   "marketplace": "pstack-sp",
-  "revision": 5,
+  "revision": 6,
   "visibleSkills": [
     "setup-pstack"
   ],
@@ -12,5 +12,8 @@
   },
   "mapsOnly": {
     "poteto-help": "It names skills to describe them, and it already says to read a file before quoting it. A rule to follow each named skill would start work that a help question must not start."
+  },
+  "vendor": {
+    "deslop": "cursor-team-kit/skills/deslop"
   }
 }

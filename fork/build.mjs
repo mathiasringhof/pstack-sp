@@ -82,6 +82,34 @@ function edit(path, anchor, replacement, what) {
 for (const top of new Set([...files.keys()].map((path) => path.split("/")[0]))) {
   if (!OWNED.has(top)) fail(`upstream now ships ${top}, which this build does not know. Decide whether the fork takes it, then add it to OWNED`);
 }
+
+// 0. Skills pstack sends you to that ship in another plugin of the same repository. Claude Code cannot install
+//    that plugin, so the fork copies each skill from the pinned commit, and a sync moves it with pstack.
+//    A copied skill gets the flag every pstack skill has, so it too loads only from a slash command.
+const total = files.size;
+const upstreamRepo = join(upstreamDir, ...pin.path.split("/").map(() => ".."));
+const vendored = Object.keys(config.vendor);
+for (const [skill, source] of Object.entries(config.vendor)) {
+  const from = join(upstreamRepo, source);
+  const path = `skills/${skill}/SKILL.md`;
+  if (files.has(path)) {
+    fail(`upstream pstack now ships ${path}. Stop copying it from ${source}: remove it from vendor in fork.json`);
+    continue;
+  }
+  if (!existsSync(join(from, "SKILL.md"))) {
+    fail(`${source}/SKILL.md is not in the upstream checkout, so ${skill} has nothing to copy`);
+    continue;
+  }
+  for (const file of walk(from)) files.set(`skills/${skill}/${relative(from, file).split("\\").join("/")}`, load(file));
+  // MIT asks that the copyright notice travel with the copy, so the source plugin's LICENSE goes with it.
+  const license = join(upstreamRepo, source.split("/")[0], "LICENSE");
+  if (!existsSync(license)) fail(`${source.split("/")[0]}/LICENSE is not in the upstream checkout, so ${skill} cannot carry its notice`);
+  else files.set(`skills/${skill}/LICENSE`, load(license));
+  const head = text(path).match(/^---\n[\s\S]*?\n---\n/)?.[0];
+  if (!head) fail(`${path} has no frontmatter to add disable-model-invocation to`);
+  else if (/^disable-model-invocation:/m.test(head)) note(path, `copied from \`${source}\``);
+  else edit(path, head, head.replace(/\n---\n$/, "\ndisable-model-invocation: true\n---\n"), `copied from \`${source}\`, set to load only from a slash command`);
+}
 if ([...files.keys()].some((path) => path.startsWith("hooks/")) || /"hooks"\s*:/.test(text(MANIFESTS[1]))) {
   fail("upstream now ships a hook. pstack-sp promises none, so decide before you sync");
 }
@@ -171,6 +199,36 @@ for (const path of MANIFESTS) {
   note(path, `version ${version}, homepage, repository`);
 }
 
+// 7. Where upstream names a copied skill as another plugin's, it names it as a pstack skill, so the rule in
+//    "Running a skill" reaches it and the agent stops reporting it as not installed.
+const COPIED = [
+  ["skills/poteto-mode/SKILL.md", "- Before commit → `/deslop` from the `cursor-team-kit` plugin.", "- Before commit → **deslop**."],
+  ["skills/poteto-mode/playbooks/opening-a-pr.md", "Run `/deslop` from `cursor-team-kit` over the diff before commit.", "Run **deslop** over the diff before commit."],
+  ["skills/poteto-mode/playbooks/autopilot-full.md", "(the `deslop` skill from the `cursor-team-kit` plugin (`/deslop`))", "(the **deslop** skill)"],
+  [
+    "skills/poteto-help/SKILL.md",
+    "| Strip comments before review,",
+    "| Strip AI slop out of the branch's code before commit | [`/deslop`](../deslop/SKILL.md) |\n| Strip comments before review,",
+  ],
+  ["skills/poteto-help/SKILL.md", "- `/deslop`, `control-cli`, and `control-ui` ship in the `cursor-team-kit` plugin.", "- `control-cli` and `control-ui` ship in the `cursor-team-kit` plugin."],
+  [
+    "README.md",
+    "| [`/no-comments`]",
+    "| [`/deslop`](./skills/deslop/SKILL.md) | you're about to commit. strips AI slop from the branch's code: extra comments, unneeded defensive checks, `any` casts, deep nesting. copied from `cursor-team-kit`. |\n| [`/no-comments`]",
+  ],
+  [
+    "README.md",
+    "- `/deslop` and the `deslop` skill ship in the `cursor-team-kit` plugin.\n- `control-cli` (for CLIs and TUIs) and `control-ui` (for browser, Electron, web) ship in `cursor-team-kit` too.",
+    "- `control-cli` (for CLIs and TUIs) and `control-ui` (for browser, Electron, web) ship in the `cursor-team-kit` plugin.",
+  ],
+  [
+    "docs/guide/05-build-and-clean.md",
+    "`/deslop` ships in the `cursor-team-kit` plugin, not in pstack. If you don't have it, ask for the same outcome in plain words: remove narrating comments, unsupported guards, dead compatibility paths, and unrelated edits.",
+    "[`/deslop`](../../skills/deslop/SKILL.md) comes from Cursor's `cursor-team-kit` plugin. Claude Code cannot install that plugin, so pstack-sp ships a copy.",
+  ],
+];
+for (const [path, from, to] of COPIED) edit(path, from, to, `names ${vendored.filter((skill) => from.includes(skill) || to.includes(skill)).join(", ")} as a bundled skill`);
+
 // Every relative link in a file the overlay touched must resolve, and so must the anchor the routing paragraph uses.
 const LINK = /\]\(([^)\s]+)\)/g;
 // The fork's own documents sit beside the plugin tree in this repository. CHANGES.md is this build's output.
@@ -211,7 +269,7 @@ for (const path of changes.keys()) {
 for (const problem of problems) console.log(`FAIL ${problem}`);
 if (problems.length > 0) process.exit(1);
 
-const total = files.size;
+const changed = [...changes.keys()].filter((path) => !vendored.some((skill) => path.startsWith(`skills/${skill}/`))).length;
 const rows = [...changes].sort(([a], [b]) => a.localeCompare(b)).map(([path, what]) => `| \`${path}\` | ${what.join("; ")} |`);
 files.set("fork/CHANGES.md", {
   executable: false,
@@ -223,7 +281,10 @@ files.set("fork/CHANGES.md", {
       "",
       `- Upstream: ${pin.repo} at \`${pin.commit}\` (${pin.committed}), path \`${pin.path}\`, pstack ${upstreamVersion}.`,
       `- This build: pstack ${version}.`,
-      `- ${total} files in upstream's tree. ${total - changes.size} are byte-identical here. ${changes.size} differ.`,
+      `- ${total} files in upstream's tree. ${total - changed} are byte-identical here. ${changed} differ.`,
+      ...Object.entries(config.vendor).map(
+        ([skill, source]) => `- \`skills/${skill}\` is copied from \`${source}\` at the same commit. pstack sends you to it, but it ships in a plugin Claude Code cannot install.`,
+      ),
       `- ${skills.length} skills. ${skills.length - visible.length} still load only from a slash command. The model can invoke on its own: ${visible.join(", ")}, as upstream.`,
       "- No hook, in upstream or here.",
       ...Object.entries(config.mapsOnly).map(([skill, why]) => `- \`${skill}\` names skills but gets no routing paragraph. ${why}`),
@@ -253,7 +314,7 @@ if (check) {
     console.log(`${drifted.length} files differ from upstream ${pin.commit.slice(0, 7)} plus the overlay. Run fork/sync.sh and commit the result.`);
     process.exit(1);
   }
-  console.log(`up to date: upstream ${pin.commit.slice(0, 7)} plus the overlay, ${changes.size} of ${total} files differ from upstream.`);
+  console.log(`up to date: upstream ${pin.commit.slice(0, 7)} plus the overlay, ${changed} of ${total} files differ from upstream, plus the copied skills: ${vendored.join(", ")}.`);
 } else {
   for (const top of OWNED) {
     if (top === ".claude-plugin") rmSync(join(ROOT, MANIFESTS[1]), { force: true });
@@ -264,5 +325,5 @@ if (check) {
     writeFileSync(join(ROOT, path), bytes);
     chmodSync(join(ROOT, path), executable ? 0o755 : 0o644);
   }
-  console.log(`pstack ${version}: ${total} upstream files, ${changes.size} changed, routing paragraph in ${routers.length} skills (${routers.join(", ")}).`);
+  console.log(`pstack ${version}: ${total} upstream files, ${changed} changed, copied ${vendored.join(", ")}, routing paragraph in ${routers.length} skills (${routers.join(", ")}).`);
 }
