@@ -79,14 +79,13 @@ function edit(path, anchor, replacement, what) {
   note(path, what);
 }
 
-// Guards for the two properties the fork promises: no hook, and the operator decides when a skill runs.
 for (const top of new Set([...files.keys()].map((path) => path.split("/")[0]))) {
   if (!OWNED.has(top)) fail(`upstream now ships ${top}, which this build does not know. Decide whether the fork takes it, then add it to OWNED`);
 }
 
-// 0. Skills pstack sends you to that ship in another plugin of the same repository. Claude Code cannot install
-//    that plugin, so the fork copies each skill from the pinned commit, and a sync moves it with pstack.
-//    A copied skill gets the flag every pstack skill has, so it too loads only from a slash command.
+// 0. pstack sends you to skills that ship in another plugin of the same repository, and Claude Code cannot
+//    install that plugin. The fork copies each from the pinned commit, so a sync moves them with pstack.
+//    A copied skill loads only from a slash command, like every pstack skill but the setup skill.
 const total = files.size;
 const upstreamRepo = join(upstreamDir, ...pin.path.split("/").map(() => ".."));
 const vendored = Object.keys(config.vendor);
@@ -111,6 +110,8 @@ for (const [skill, source] of Object.entries(config.vendor)) {
   else if (/^disable-model-invocation:/m.test(head)) note(path, `copied from \`${source}\``);
   else edit(path, head, head.replace(/\n---\n$/, "\ndisable-model-invocation: true\n---\n"), `copied from \`${source}\`, set to load only from a slash command`);
 }
+
+// Guards for the two properties the fork promises: no hook, and the operator decides when a skill runs.
 if ([...files.keys()].some((path) => path.startsWith("hooks/")) || /"hooks"\s*:/.test(text(MANIFESTS[1]))) {
   fail("upstream now ships a hook. pstack-sp promises none, so decide before you sync");
 }
@@ -200,8 +201,8 @@ for (const path of MANIFESTS) {
   note(path, `version ${version}, homepage, repository`);
 }
 
-// 7. Where upstream names a copied skill as another plugin's, it names it as a pstack skill, so the rule in
-//    "Running a skill" reaches it and the agent stops reporting it as not installed.
+// 7. Where upstream says a copied skill ships in another plugin, the fork names it as a pstack skill, so the
+//    rule in "Running a skill" reaches it and the agent stops reporting it as not installed.
 const COPIED = [
   ["skills/poteto-mode/SKILL.md", "- Before commit → `/deslop` from the `cursor-team-kit` plugin.", "- Before commit → **deslop**."],
   ["skills/poteto-mode/SKILL.md", "- Shipping UI / IDE / CLI → `control-ui` or `control-cli` from `cursor-team-kit`.", "- Shipping UI / IDE / CLI → **control-ui** or **control-cli**."],
@@ -247,10 +248,12 @@ for (const [path, from, to, what] of COPIED) {
   edit(path, from, to, what ?? `names ${named.join(", ")} as ${named.length > 1 ? "bundled skills" : "a bundled skill"}`);
 }
 
-// 8. Playbooks name Cursor built-ins that Claude Code calls something else or lacks. The adapter's Tools table is
-//    upstream's one map from Cursor to Claude Code, and every skill points there, so the rows go there.
+// 8. Skills and playbooks name Cursor built-ins that Claude Code calls something else or lacks. The adapter's
+//    Tools table is upstream's map from Cursor names to Claude Code, so the rows go there.
 const lastTool = "| `Grep`, `Glob` | `Bash` with `rg` when the session has no `Grep` or `Glob`. |";
 edit(ADAPTER, `${lastTool}\n`, `${lastTool}\n${OVERLAY.builtins}\n`, "Tools rows for /loop, create-skill, /visualize, and image generation");
+const adapterLine = "In Claude Code, read [the Claude Code adapter](../../docs/harness/claude-code.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to Claude Code.";
+edit("skills/ketchup/SKILL.md", "# Ketchup\n", `# Ketchup\n\n${adapterLine}\n`, "the adapter line, so /visualize and image generation reach their rows");
 
 // Every relative link in a file the overlay touched must resolve, and so must the anchor the routing paragraph uses.
 const LINK = /\]\(([^)\s]+)\)/g;
