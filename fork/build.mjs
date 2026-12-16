@@ -36,6 +36,7 @@ const OVERLAY = {
   routing: overlay("routing-paragraph.md"),
   worker: overlay("worker-bullet.md"),
   banner: overlay("readme-banner.md"),
+  builtins: overlay("adapter-builtins.md"),
 };
 
 // The build owns exactly what upstream ships. A new top-level entry upstream is a decision for a person.
@@ -245,6 +246,11 @@ for (const [path, from, to, what] of COPIED) {
   const named = vendored.filter((skill) => from.includes(skill) || to.includes(skill));
   edit(path, from, to, what ?? `names ${named.join(", ")} as ${named.length > 1 ? "bundled skills" : "a bundled skill"}`);
 }
+
+// 8. Playbooks name Cursor built-ins that Claude Code calls something else or lacks. The adapter's Tools table is
+//    upstream's one map from Cursor to Claude Code, and every skill points there, so the rows go there.
+const lastTool = "| `Grep`, `Glob` | `Bash` with `rg` when the session has no `Grep` or `Glob`. |";
+edit(ADAPTER, `${lastTool}\n`, `${lastTool}\n${OVERLAY.builtins}\n`, "Tools rows for /loop, create-skill, /visualize, and image generation");
 
 // Every relative link in a file the overlay touched must resolve, and so must the anchor the routing paragraph uses.
 const LINK = /\]\(([^)\s]+)\)/g;

@@ -42,6 +42,10 @@ If the file does not exist, pstack does not bundle the skill. Use a skill of tha
 | Open a todolist, or copy steps into the todolist tool | Use `TodoWrite` if the session offers it. Otherwise keep the list in your reply and update it at each phase. |
 | Run another pstack skill (`/name` or "the **name** skill") | `Read` `<pstack>/skills/<name>/SKILL.md` and follow it. The `Skill` tool refuses most pstack skills. When you tell the user to type it, write `/pstack:<name>`. |
 | `Grep`, `Glob` | `Bash` with `rg` when the session has no `Grep` or `Glob`. |
+| Cursor's `/loop` command | Claude Code's `/loop` runs a prompt on an interval, or paces itself when given no interval. Run it with the `Skill` tool when your skill list has `loop`. Otherwise tell the operator to type `/loop <interval> <prompt>`. |
+| Cursor's built-in `create-skill` skill | The `skill-creator` skill, when your skill list has it. Otherwise write the `SKILL.md` yourself, with `name` and `description` frontmatter, at the path the Paths table gives. |
+| `/visualize`, for a chart or diagram | Claude Code has no `/visualize`. Draw a diagram in Mermaid. Draw a chart as an SVG or HTML file from the numbers you have. Use a charting skill from your skill list when one fits. |
+| The image-generation tool | Claude Code has none. Draw the picture as a text sketch in a code block, or as an SVG file. Keep the skill's build-up, one picture per step, each adding one part. |
 
 ## Subagent fields
 

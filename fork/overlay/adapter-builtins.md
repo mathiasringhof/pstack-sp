@@ -1,0 +1,4 @@
+| Cursor's `/loop` command | Claude Code's `/loop` runs a prompt on an interval, or paces itself when given no interval. Run it with the `Skill` tool when your skill list has `loop`. Otherwise tell the operator to type `/loop <interval> <prompt>`. |
+| Cursor's built-in `create-skill` skill | The `skill-creator` skill, when your skill list has it. Otherwise write the `SKILL.md` yourself, with `name` and `description` frontmatter, at the path the Paths table gives. |
+| `/visualize`, for a chart or diagram | Claude Code has no `/visualize`. Draw a diagram in Mermaid. Draw a chart as an SVG or HTML file from the numbers you have. Use a charting skill from your skill list when one fits. |
+| The image-generation tool | Claude Code has none. Draw the picture as a text sketch in a code block, or as an SVG file. Keep the skill's build-up, one picture per step, each adding one part. |
