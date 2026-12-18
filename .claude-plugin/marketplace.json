@@ -8,7 +8,7 @@
     {
       "name": "pstack",
       "source": "./",
-      "description": "Unofficial fork of Lauren Tan's pstack for Claude Code. Upstream's skills, plus text that makes the agent read a skill's file when a step names it. No hook. You decide when it runs."
+      "description": "Unofficial fork of Lauren Tan's pstack for Claude Code. Upstream's skills, plus text that makes the agent read a skill's file when a step names it. No hook. Only setup-pstack and three skills copied from Cursor load without a slash command."
     }
   ]
 }

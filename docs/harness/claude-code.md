@@ -10,12 +10,12 @@ The operator ran pstack to get these skills run, not paraphrased. A skill you di
 
 - Not for a small task.
 - Not for a skill whose name you understand.
-- Not because the `Skill` tool refused. It always refuses. `Read` the file.
+- Not because the `Skill` tool refused. It refuses most pstack skills by design. `Read` the file.
 - Not because you read it before a compaction.
 
 Read each skill when its step comes, not before. The same rule holds inside every skill you read.
 
-pstack skills only load from a slash command. Your skill list hides all but the setup skill, and the `Skill` tool refuses the rest. So a skill reaches you only when you `Read` its file. Working from the name skips that read and drifts.
+pstack's own skills, except the setup skill, only load from a slash command. Your skill list hides them, and the `Skill` tool refuses them. So such a skill reaches you only when you `Read` its file. Working from the name skips that read and drifts. The three skills copied from Cursor's `cursor-team-kit`, deslop, control-cli, and control-ui, are in your skill list, as in Cursor. The `Skill` tool runs them, and so does a `Read` of the file.
 
 These thoughts mean stop. You are talking yourself out of a read.
 
@@ -24,7 +24,7 @@ These thoughts mean stop. You are talking yourself out of a read.
 | "I know what unslop, architect, or tdd means." | You know the word. The rules are in the file. |
 | "I know the steps for this kind of task." | The playbook file holds the steps. Open it and copy them. |
 | "The index entry already states the principle." | The entry names when the principle applies. The leaf holds the rule. |
-| "The `Skill` tool refused, so the skill is not installed." | It refuses by design. `Read` the file. |
+| "The `Skill` tool refused, so the skill is not installed." | It refuses most pstack skills by design. `Read` the file. |
 | "This task is too small for the skill." | The operator asked for pstack, and the step names the skill. A small task makes the read cheap, not optional. |
 | "I read it earlier." | Go on if you can quote it. After a compaction, or in a subagent, you cannot. Read it again. The same goes for the adapter. |
 | "I will apply it at the end." | Each trigger names its moment. Before commit means before commit. |

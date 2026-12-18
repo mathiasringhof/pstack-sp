@@ -84,8 +84,7 @@ for (const top of new Set([...files.keys()].map((path) => path.split("/")[0]))) 
 }
 
 // 0. pstack sends you to skills that ship in another plugin of the same repository, and Claude Code cannot
-//    install that plugin. The fork copies each from the pinned commit, so a sync moves them with pstack.
-//    A copied skill loads only from a slash command, like every pstack skill but the setup skill.
+//    install that plugin.
 const total = files.size;
 const upstreamRepo = join(upstreamDir, ...pin.path.split("/").map(() => ".."));
 const vendored = Object.keys(config.vendor);
@@ -105,20 +104,16 @@ for (const [skill, source] of Object.entries(config.vendor)) {
   const license = join(upstreamRepo, source.split("/")[0], "LICENSE");
   if (!existsSync(license)) fail(`${source.split("/")[0]}/LICENSE is not in the upstream checkout, so ${skill} cannot carry its notice`);
   else files.set(`skills/${skill}/LICENSE`, load(license));
-  const head = text(path).match(/^---\n[\s\S]*?\n---\n/)?.[0];
-  if (!head) fail(`${path} has no frontmatter to add disable-model-invocation to`);
-  else if (/^disable-model-invocation:/m.test(head)) note(path, `copied from \`${source}\``);
-  else edit(path, head, head.replace(/\n---\n$/, "\ndisable-model-invocation: true\n---\n"), `copied from \`${source}\`, set to load only from a slash command`);
+  note(path, `copied from \`${source}\``);
 }
 
-// Guards for the two properties the fork promises: no hook, and the operator decides when a skill runs.
 if ([...files.keys()].some((path) => path.startsWith("hooks/")) || /"hooks"\s*:/.test(text(MANIFESTS[1]))) {
   fail("upstream now ships a hook. pstack-sp promises none, so decide before you sync");
 }
 const skills = [...files.keys()].flatMap((path) => path.match(/^skills\/([^/]+)\/SKILL\.md$/)?.[1] ?? []).sort();
 const visible = skills.filter((skill) => !/^disable-model-invocation:\s*true\s*$/m.test(text(`skills/${skill}/SKILL.md`)));
 if (visible.join() !== [...config.visibleSkills].sort().join()) {
-  fail(`skills the model can invoke on its own are [${visible}], expected [${config.visibleSkills}]. The overlay says "all but the setup skill", so update the overlay or fork.json`);
+  fail(`skills the model can invoke on its own are [${visible}], expected [${config.visibleSkills}]. The overlay names the skills the model can invoke, so update the overlay or fork.json`);
 }
 for (const [path, phrase] of Object.entries(config.evidence)) {
   if (!files.has(path) || !text(path).includes(phrase)) fail(`${path} no longer says "${phrase}", which the overlay relies on`);
@@ -222,6 +217,18 @@ const COPIED = [
   ],
   ["skills/poteto-help/SKILL.md", "- `/deslop`, `control-cli`, and `control-ui` ship in the `cursor-team-kit` plugin.\n", ""],
   [
+    "skills/poteto-help/SKILL.md",
+    "Installing changes nothing until the user invokes a skill. Only `/setup-pstack` loads from the user's words.",
+    "Installing changes nothing until a skill runs. Only `/setup-pstack`, `/deslop`, `/control-cli`, and `/control-ui` load from the user's words.",
+    "names the skills the model can start on its own, under Get set up",
+  ],
+  [
+    "skills/poteto-help/SKILL.md",
+    "| A skill didn't load on its own | Only `/setup-pstack` loads from the user's words.",
+    "| A skill didn't load on its own | Only `/setup-pstack`, `/deslop`, `/control-cli`, and `/control-ui` load from the user's words.",
+    "names the skills the model can start on its own, under Fix a run that went wrong",
+  ],
+  [
     "README.md",
     "| [`/no-comments`]",
     [
@@ -311,7 +318,7 @@ files.set("fork/CHANGES.md", {
       ...Object.entries(config.vendor).map(
         ([skill, source]) => `- \`skills/${skill}\` is copied from \`${source}\` at the same commit. pstack sends you to it, but it ships in a plugin Claude Code cannot install.`,
       ),
-      `- ${skills.length} skills. ${skills.length - visible.length} still load only from a slash command. The model can invoke on its own: ${visible.join(", ")}, as upstream.`,
+      `- ${skills.length} skills. ${skills.length - visible.length} still load only from a slash command. The model can invoke on its own: ${visible.join(", ")}, as in Cursor.`,
       "- No hook, in upstream or here.",
       ...Object.entries(config.mapsOnly).map(([skill, why]) => `- \`${skill}\` names skills but gets no routing paragraph. ${why}`),
       "",

@@ -8,12 +8,12 @@ pstack is Lauren Tan's work. This fork is unofficial.
 
 1. **It is upstream's tree.** The plugin is the tree that `/plugin install pstack@cursor-plugins` installs, at the commit in [`fork/upstream.json`](./fork/upstream.json). About one file in twenty differs. The fork adds `skills/deslop`, `skills/control-cli`, and `skills/control-ui`, copied from the same commit. [`fork/CHANGES.md`](./fork/CHANGES.md) lists each difference, with the current counts.
 2. **No hook.** Nothing runs at session start, and nothing routes a task into pstack for you.
-3. **You decide when pstack runs.** Every skill except `setup-pstack` still loads only when you type it, as upstream. The fork changes no upstream frontmatter. The three copied skills get the `disable-model-invocation: true` that every pstack skill has.
+3. **You start pstack's workflow.** `poteto-mode` and every other upstream pstack skill except `setup-pstack` still load only when you type them, as upstream. The fork changes no upstream frontmatter. The three copied skills keep Cursor's frontmatter, which has no `disable-model-invocation`, so the model can start them on its own, as it can in Cursor.
 4. **Every difference is checked.** The fork is a build: upstream plus the text in [`fork/overlay`](./fork/overlay). `fork/sync.sh --check` fails when the repository is anything else. CI runs it on every push.
 
 ## The problem
 
-pstack marks its skills `disable-model-invocation: true`. That is what keeps you in control. In Claude Code it also means the agent sees no description for those skills, and the `Skill` tool refuses them.
+pstack marks every skill but `setup-pstack` `disable-model-invocation: true`. That is what keeps you in control. In Claude Code it also means the agent sees no description for those skills, and the `Skill` tool refuses them.
 
 So when `/pstack:poteto-mode` reaches a step such as "across a function boundary → **architect**", running the skill is a plain `Read` of `skills/architect/SKILL.md`. Nothing prompts that read. Upstream covers it with one row of a table in the [adapter](./docs/harness/claude-code.md), behind a link the agent is asked to follow once per session. An agent that skips the read does the step from the skill's name. The unslop skill is a list of numbered rules. Its name carries none of them.
 
@@ -25,10 +25,10 @@ Superpowers gets skills called with more than its hook. The hook only puts the r
 | --- | --- | --- |
 | A session-start hook injects the bootstrap skill | No | Your own `/pstack:poteto-mode` is the bootstrap moment. Claude Code keeps that skill's text in context and re-attaches it after a compaction, so the rules sit there. |
 | A rule that leaves no choice | Yes | In bold, first: "you MUST read that skill's `SKILL.md` in full before you act on the step. You do not have a choice." Then four named non-exceptions. It is keyed to the step, so the agent reads a skill when its step comes and not every skill up front. |
-| The reason for the rule | Yes | Skills only load from a slash command, the list hides them, the `Skill` tool refuses them, so the read is the only way in. |
+| The reason for the rule | Yes | pstack's own skills, except the setup skill, only load from a slash command, the list hides them, the `Skill` tool refuses them, so the read is the only way in. |
 | A table of excuses and what is true | Yes | Nine rows, in `poteto-mode` and in the adapter. |
 | Commitment: announce the skill, one todo per item | Yes | The agent writes `Running <name>` and the path before it acts. One todo item per skill the playbook sends it to. The reply names each skill it ran, and any step it did without its skill. The last two extend rules `poteto-mode` already has for playbook steps and for principles. |
-| "Use when" descriptions that never summarize the skill | No | The agent never sees a pstack description, so there is nothing to tune. The same hazard exists in the principles index, and one row of the table covers it. |
+| "Use when" descriptions that never summarize the skill | No | The agent never sees the description of a skill that loads only from a slash command, so there is nothing to tune. The same hazard exists in the principles index, and one row of the table covers it. |
 | "If there is a 1% chance a skill applies, invoke it" | Adapted | Superpowers needs it because its agent must judge which listed skill is relevant. Here you and the step have already chosen the skill. One judgment remains, whether a trigger fired, so the lever goes there: "If you are unsure whether a trigger fired, it fired." It adds no skill and sends the agent looking for none. |
 | Loud markup and capitals | Partly | One bold rule with one `MUST`, in `poteto-mode`, the adapter, the routing paragraph, and `worker.md`. No tags, and no line of capitals. Revision 1, commit `c4d4bf1`, had none of this. It got most of the same gain over upstream, and the runs so far do not show which wording does better, see [Which part of the fork does the work](./benchmarks/README.md#which-part-of-the-fork-does-the-work). |
 
@@ -43,7 +43,7 @@ Upstream's Claude Code tree sends the agent to three skills that pstack does not
 
 All three ship in Cursor's `cursor-team-kit` plugin. That plugin has no Claude Code manifest, so Claude Code cannot install it.
 
-The fork copies each skill from `cursor-team-kit/skills` at the commit in [`fork/upstream.json`](./fork/upstream.json), so a sync moves them with pstack. `vendor` in [`fork/fork.json`](./fork/fork.json) lists what is copied and from where. The build adds `disable-model-invocation: true` to each copy and leaves the rest of its text as Cursor wrote it. It rewrites upstream's references, such as "`/deslop` from the `cursor-team-kit` plugin" and "`control-ui` or `control-cli` from `cursor-team-kit`", to the bold names "**deslop**", "**control-ui**", and "**control-cli**", so the rule in "Running a skill" applies. The README and `poteto-help` list the three skills with the others and no longer call them missing. The build stops if upstream pstack starts shipping a skill of the same name, or if a source disappears.
+The fork copies each skill from `cursor-team-kit/skills` at the commit in [`fork/upstream.json`](./fork/upstream.json), so a sync moves them with pstack. `vendor` in [`fork/fork.json`](./fork/fork.json) lists what is copied and from where. The build copies each as Cursor wrote it. Cursor's copies have no `disable-model-invocation`, so the model can start them on its own, in Claude Code as in Cursor. Revision 6 added the flag, and an agent that met the `Skill` tool's refusal skipped **deslop** instead of reading the file. Revision 7 removed it. It rewrites upstream's references, such as "`/deslop` from the `cursor-team-kit` plugin" and "`control-ui` or `control-cli` from `cursor-team-kit`", to the bold names "**deslop**", "**control-ui**", and "**control-cli**", so the rule in "Running a skill" applies. The README and `poteto-help` list the three skills with the others and no longer call them missing. The build stops if upstream pstack starts shipping a skill of the same name, or if a source disappears.
 
 ## Where the text goes
 

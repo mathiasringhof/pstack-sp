@@ -10,7 +10,7 @@ If you are unsure whether a trigger fired, it fired. Read the skill. Read each s
 
 Before you act on the step, write `Running <name>` and the path you read.
 
-pstack skills only load from a slash command. Your skill list hides all but the setup skill, and the `Skill` tool refuses the rest. So a skill reaches you only when you `Read` its file. Working from the name skips that read and drifts. The unslop skill is a list of numbered rules that other skills cite by number. The architect skill asks for two shapes and says how to choose between them. Neither name tells you that.
+pstack's own skills, except the setup skill, only load from a slash command. Your skill list hides them, and the `Skill` tool refuses them. So such a skill reaches you only when you `Read` its file. Working from the name skips that read and drifts. The three skills copied from Cursor's `cursor-team-kit`, deslop, control-cli, and control-ui, are in your skill list, as in Cursor. The `Skill` tool runs them, and so does a `Read` of the file. The unslop skill is a list of numbered rules that other skills cite by number. The architect skill asks for two shapes and says how to choose between them. Neither name tells you that.
 
 These thoughts mean stop. You are talking yourself out of a read.
 

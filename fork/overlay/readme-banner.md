@@ -2,7 +2,7 @@
 
 ## Why this fork
 
-pstack's skills send the agent to other skills: "apply **unslop** to the reply", "run **why**". pstack is written for Cursor. In Claude Code, pstack hides its skills from the agent, so the agent has to open the skill's file itself. Often it doesn't. It does the step from the skill's name and moves on. `unslop` is a list of numbered rules, and its name carries none of them.
+pstack's skills send the agent to other skills: "apply **unslop** to the reply", "run **why**". pstack is written for Cursor. In Claude Code, pstack hides most of its skills from the agent, so the agent has to open the skill's file itself. Often it doesn't. It does the step from the skill's name and moves on. `unslop` is a list of numbered rules, and its name carries none of them.
 
 We measured it. On the same prompts, the share of the playbook and skill files the steps called for that the agent actually loaded:
 
@@ -19,7 +19,7 @@ Opus 5.5 at medium effort, December 2026. The other two are the most-starred pst
 Only text, mostly at the places where a step names a skill. The method comes from [superpowers](https://github.com/obra/superpowers) by Jesse Vincent, which gets an agent to use its skills:
 
 - **A rule that leaves no choice.** When a step names a skill, the agent must read that skill's file in full before it acts, with no exception for a small task or a familiar name.
-- **The reason.** The rule says why reading the file is the only way to run a pstack skill in Claude Code.
+- **The reason.** The rule says why reading the file is the only way to run most pstack skills in Claude Code.
 - **A table of excuses.** The thoughts that come before a skipped read, such as "I know what unslop says", each with what is true.
 - **Commitment.** The agent writes `Running <name>` before the step, keeps one todo item per skill, and its reply names any step it did without its skill.
 - **Subagents too.** A subagent reads the skill its task names, and lists the files it read.

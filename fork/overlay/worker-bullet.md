@@ -1,2 +1,2 @@
-- When your kickoff names a pstack skill, you MUST read `<path>/../<name>/SKILL.md` in full before you act on that step, with `<path>` the folder that holds this file. No exceptions for a small task or a name you understand. Your skill list hides these skills and the `Skill` tool refuses them, so `Read` is the only way in.
+- When your kickoff names a pstack skill, you MUST read `<path>/../<name>/SKILL.md` in full before you act on that step, with `<path>` the folder that holds this file. No exceptions for a small task or a name you understand. Your skill list hides most of these skills and the `Skill` tool refuses them, so `Read` the file.
 - In your report, list each skill file you read. Never claim a skill you did not read.

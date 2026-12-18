@@ -1,8 +1,11 @@
 {
   "repo": "mathiasringhof/pstack-sp",
   "marketplace": "pstack-sp",
-  "revision": 6,
+  "revision": 7,
   "visibleSkills": [
+    "control-cli",
+    "control-ui",
+    "deslop",
     "setup-pstack"
   ],
   "evidence": {
