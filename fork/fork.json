@@ -1,13 +1,17 @@
 {
   "repo": "mathiasringhof/pstack-sp",
   "marketplace": "pstack-sp",
-  "revision": 7,
+  "revision": 8,
   "visibleSkills": [
     "control-cli",
     "control-ui",
     "deslop",
     "setup-pstack"
   ],
+  "codex": {
+    "hideSkills": true,
+    "reviewedAdapter": "289a9127a3597d7b3fbbe10c40aea4aea3f15cd5361a75be43806a07b96f634f"
+  },
   "evidence": {
     "skills/unslop/SKILL.md": "Rule numbers are stable ids that other skills cite.",
     "skills/architect/SKILL.md": "sketch two different shapes",

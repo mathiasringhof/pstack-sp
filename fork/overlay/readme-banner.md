@@ -1,4 +1,4 @@
-> **This is pstack-sp, an unofficial fork of [pstack](https://github.com/cursor/plugins/tree/main/pstack) for Claude Code.** pstack is Lauren Tan's work. Her README starts at [pstack, by Lauren Tan](#pstack-by-lauren-tan), below this section.
+> **This is pstack-sp, an unofficial fork of [pstack](https://github.com/cursor/plugins/tree/main/pstack) for Claude Code and Codex.** pstack is Lauren Tan's work. Her README starts at [pstack, by Lauren Tan](#pstack-by-lauren-tan), below this section.
 
 ## Why this fork
 
@@ -39,6 +39,19 @@ Only text, mostly at the places where a step names a skill. The method comes fro
 ```
 
 The plugin is still named `pstack`, so every `/pstack:` command in Lauren's README works as written. If you have upstream pstack installed, uninstall it first.
+
+### Codex
+
+```sh
+codex plugin marketplace add {repo}
+codex plugin add pstack@{marketplace}
+```
+
+Then type `$pstack:poteto-mode` and your task. Codex installs its own copy of the skills, [codex/](./codex/README.md), and Claude Code does not load it. That copy differs from the one for Claude Code in three ways:
+
+- **It has a Codex adapter.** pstack's skills use Cursor's names for tools, models, and folders. The adapter maps each one to Codex.
+- **It leaves out the rule and the table of excuses.** In our runs on Codex, upstream pstack already loaded the skills its steps name. [The benchmark](./benchmarks/README.md#codex) has the numbers.
+- **You start the skills.** Codex ignores the setting that keeps pstack's skills from starting on their own, so this copy adds the one that Codex reads.
 
 ---
 
