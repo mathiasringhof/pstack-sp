@@ -52,7 +52,7 @@ codex plugin add pstack@pstack-sp
 Then type `$pstack:poteto-mode` and your task. Codex installs its own copy of the skills, [codex/](./codex/README.md), and Claude Code does not load it. That copy differs from the one for Claude Code in three ways:
 
 - **It has a Codex adapter.** pstack's skills use Cursor's names for tools, models, and folders. The adapter maps each one to Codex.
-- **It leaves out the rule and the table of excuses.** In our runs on Codex, upstream pstack already loaded the skills its steps name. [The benchmark](./benchmarks/README.md#codex) has the numbers.
+- **It leaves out the rule and the table of excuses.** In our runs on Codex, the skills loaded without them, even when Codex did not list the skill. [The benchmark](./benchmarks/README.md#codex) has the numbers.
 - **You start the skills.** Codex ignores the setting that keeps pstack's skills from starting on their own, so this copy adds the one that Codex reads.
 
 ---

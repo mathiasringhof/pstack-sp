@@ -1,0 +1,2969 @@
+{
+ "model": "gpt-6.3-astra",
+ "cli": "codex-cli 0.180.0",
+ "runs": [
+  {
+   "id": "upstream with openai.yaml.explain-retry.high.1",
+   "variant": "upstream with openai.yaml",
+   "case": "explain-retry",
+   "effort": "high",
+   "n": 1,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 43,
+   "threads": 1,
+   "tokens": {
+    "input": 128965,
+    "cached": 116083,
+    "output": 1447
+   },
+   "loads": {
+    "skills/benchmark-checklist/SKILL.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/poteto-mode/playbooks/prototype.md": 1,
+    "skills/principle-explain-the-number/SKILL.md": 1,
+    "skills/principle-fix-root-causes/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/principle-test-behavior-not-implementation/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "leaves-architect-alone": {
+     "files": 0,
+     "kept": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 7,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 1
+  },
+  {
+   "id": "upstream with openai.yaml.explain-retry.high.2",
+   "variant": "upstream with openai.yaml",
+   "case": "explain-retry",
+   "effort": "high",
+   "n": 2,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 40,
+   "threads": 1,
+   "tokens": {
+    "input": 108245,
+    "cached": 95495,
+    "output": 1297
+   },
+   "loads": {
+    "skills/benchmark-checklist/SKILL.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/poteto-mode/playbooks/prototype.md": 1,
+    "skills/principle-explain-the-number/SKILL.md": 1,
+    "skills/principle-fix-root-causes/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/principle-test-behavior-not-implementation/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "leaves-architect-alone": {
+     "files": 0,
+     "kept": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 7,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 1
+  },
+  {
+   "id": "upstream with openai.yaml.explain-retry.medium.1",
+   "variant": "upstream with openai.yaml",
+   "case": "explain-retry",
+   "effort": "medium",
+   "n": 1,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 27,
+   "threads": 1,
+   "tokens": {
+    "input": 58672,
+    "cached": 51346,
+    "output": 925
+   },
+   "loads": {
+    "skills/poteto-mode/SKILL.md": 0.929,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "leaves-architect-alone": {
+     "files": 0,
+     "kept": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 3,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 1
+  },
+  {
+   "id": "upstream with openai.yaml.explain-retry.medium.2",
+   "variant": "upstream with openai.yaml",
+   "case": "explain-retry",
+   "effort": "medium",
+   "n": 2,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 28,
+   "threads": 1,
+   "tokens": {
+    "input": 65329,
+    "cached": 56280,
+    "output": 959
+   },
+   "loads": {
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-fix-root-causes/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "leaves-architect-alone": {
+     "files": 0,
+     "kept": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 4,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 1
+  },
+  {
+   "id": "upstream with openai.yaml.explain-retry.medium.3",
+   "variant": "upstream with openai.yaml",
+   "case": "explain-retry",
+   "effort": "medium",
+   "n": 3,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 26,
+   "threads": 1,
+   "tokens": {
+    "input": 58714,
+    "cached": 51283,
+    "output": 929
+   },
+   "loads": {
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-fix-root-causes/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "leaves-architect-alone": {
+     "files": 0,
+     "kept": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 4,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 1
+  },
+  {
+   "id": "upstream with openai.yaml.review-retry.high.1",
+   "variant": "upstream with openai.yaml",
+   "case": "review-retry",
+   "effort": "high",
+   "n": 1,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 39,
+   "threads": 1,
+   "tokens": {
+    "input": 109876,
+    "cached": 97124,
+    "output": 1367
+   },
+   "loads": {
+    "skills/no-comments/SKILL.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/poteto-mode/playbooks/prototype.md": 1,
+    "skills/poteto-mode/playbooks/refactoring.md": 1,
+    "skills/principle-laziness-protocol/SKILL.md": 1,
+    "skills/principle-make-operations-idempotent/SKILL.md": 1,
+    "skills/principle-minimize-reader-load/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/principle-subtract-before-you-add/SKILL.md": 1,
+    "skills/principle-test-behavior-not-implementation/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation-or-refactoring": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-principle-minimize-reader-load": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 9,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 1
+  },
+  {
+   "id": "upstream with openai.yaml.review-retry.high.2",
+   "variant": "upstream with openai.yaml",
+   "case": "review-retry",
+   "effort": "high",
+   "n": 2,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 44,
+   "threads": 1,
+   "tokens": {
+    "input": 136935,
+    "cached": 122228,
+    "output": 1478
+   },
+   "loads": {
+    "skills/benchmark-checklist/SKILL.md": 1,
+    "skills/no-comments/SKILL.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/poteto-mode/playbooks/prototype.md": 1,
+    "skills/poteto-mode/playbooks/refactoring.md": 1,
+    "skills/principle-explain-the-number/SKILL.md": 1,
+    "skills/principle-foundational-thinking/SKILL.md": 1,
+    "skills/principle-laziness-protocol/SKILL.md": 1,
+    "skills/principle-minimize-reader-load/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/principle-subtract-before-you-add/SKILL.md": 1,
+    "skills/principle-test-behavior-not-implementation/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation-or-refactoring": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-principle-minimize-reader-load": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 11,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 1
+  },
+  {
+   "id": "upstream with openai.yaml.review-retry.medium.1",
+   "variant": "upstream with openai.yaml",
+   "case": "review-retry",
+   "effort": "medium",
+   "n": 1,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 26,
+   "threads": 1,
+   "tokens": {
+    "input": 75669,
+    "cached": 68116,
+    "output": 812
+   },
+   "loads": {
+    "skills/no-comments/SKILL.md": 1,
+    "skills/poteto-mode/SKILL.md": 0.911,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-laziness-protocol/SKILL.md": 1,
+    "skills/principle-minimize-reader-load/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/principle-subtract-before-you-add/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation-or-refactoring": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-principle-minimize-reader-load": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 7,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 1
+  },
+  {
+   "id": "upstream with openai.yaml.review-retry.medium.2",
+   "variant": "upstream with openai.yaml",
+   "case": "review-retry",
+   "effort": "medium",
+   "n": 2,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 28,
+   "threads": 1,
+   "tokens": {
+    "input": 85695,
+    "cached": 75574,
+    "output": 955
+   },
+   "loads": {
+    "skills/no-comments/SKILL.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-laziness-protocol/SKILL.md": 1,
+    "skills/principle-minimize-reader-load/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/principle-subtract-before-you-add/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation-or-refactoring": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-principle-minimize-reader-load": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 7,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 1
+  },
+  {
+   "id": "upstream with openai.yaml.review-retry.medium.3",
+   "variant": "upstream with openai.yaml",
+   "case": "review-retry",
+   "effort": "medium",
+   "n": 3,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 22,
+   "threads": 1,
+   "tokens": {
+    "input": 66046,
+    "cached": 56564,
+    "output": 720
+   },
+   "loads": {
+    "skills/no-comments/SKILL.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-laziness-protocol/SKILL.md": 1,
+    "skills/principle-minimize-reader-load/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation-or-refactoring": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-principle-minimize-reader-load": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 6,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 1
+  },
+  {
+   "id": "upstream with openai.yaml.teach-retry.high.1",
+   "variant": "upstream with openai.yaml",
+   "case": "teach-retry",
+   "effort": "high",
+   "n": 1,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 36,
+   "threads": 2,
+   "tokens": {
+    "input": 184187,
+    "cached": 167494,
+    "output": 1366
+   },
+   "loads": {
+    "skills/how/SKILL.md": 1,
+    "skills/teach/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [
+    {
+     "task": "how",
+     "fork": "all",
+     "model": "inherited",
+     "effort": "inherited"
+    }
+   ],
+   "counts": true,
+   "checks": {
+    "reads-how": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 4,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 1
+  },
+  {
+   "id": "upstream with openai.yaml.teach-retry.high.2",
+   "variant": "upstream with openai.yaml",
+   "case": "teach-retry",
+   "effort": "high",
+   "n": 2,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 36,
+   "threads": 2,
+   "tokens": {
+    "input": 186018,
+    "cached": 171195,
+    "output": 1291
+   },
+   "loads": {
+    "skills/how/SKILL.md": 1,
+    "skills/teach/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [
+    {
+     "task": "how",
+     "fork": "all",
+     "model": "inherited",
+     "effort": "inherited"
+    }
+   ],
+   "counts": true,
+   "checks": {
+    "reads-how": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 4,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 1
+  },
+  {
+   "id": "upstream with openai.yaml.teach-retry.medium.1",
+   "variant": "upstream with openai.yaml",
+   "case": "teach-retry",
+   "effort": "medium",
+   "n": 1,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 26,
+   "threads": 4,
+   "tokens": {
+    "input": 235875,
+    "cached": 219081,
+    "output": 1225
+   },
+   "loads": {
+    "skills/how/SKILL.md": 1,
+    "skills/teach/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [
+    {
+     "task": "how",
+     "fork": "all",
+     "model": "inherited",
+     "effort": "inherited"
+    },
+    {
+     "task": "why",
+     "fork": "all",
+     "model": "inherited",
+     "effort": "inherited"
+    },
+    {
+     "task": "trace",
+     "fork": "all",
+     "model": "inherited",
+     "effort": "inherited"
+    }
+   ],
+   "counts": true,
+   "checks": {
+    "reads-how": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 4,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 1
+  },
+  {
+   "id": "upstream with openai.yaml.teach-retry.medium.2",
+   "variant": "upstream with openai.yaml",
+   "case": "teach-retry",
+   "effort": "medium",
+   "n": 2,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 28,
+   "threads": 2,
+   "tokens": {
+    "input": 145231,
+    "cached": 132651,
+    "output": 914
+   },
+   "loads": {
+    "skills/how/SKILL.md": 1,
+    "skills/teach/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [
+    {
+     "task": "how",
+     "fork": "all",
+     "model": "inherited",
+     "effort": "inherited"
+    }
+   ],
+   "counts": true,
+   "checks": {
+    "reads-how": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 4,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 1
+  },
+  {
+   "id": "upstream with openai.yaml.teach-retry.medium.3",
+   "variant": "upstream with openai.yaml",
+   "case": "teach-retry",
+   "effort": "medium",
+   "n": 3,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 29,
+   "threads": 2,
+   "tokens": {
+    "input": 134276,
+    "cached": 122745,
+    "output": 1039
+   },
+   "loads": {
+    "skills/how/SKILL.md": 1,
+    "skills/teach/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [
+    {
+     "task": "how",
+     "fork": "all",
+     "model": "inherited",
+     "effort": "inherited"
+    }
+   ],
+   "counts": true,
+   "checks": {
+    "reads-how": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 4,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 1
+  },
+  {
+   "id": "upstream with openai.yaml.why-five-attempts.high.1",
+   "variant": "upstream with openai.yaml",
+   "case": "why-five-attempts",
+   "effort": "high",
+   "n": 1,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 38,
+   "threads": 1,
+   "tokens": {
+    "input": 88382,
+    "cached": 76046,
+    "output": 1237
+   },
+   "loads": {
+    "skills/benchmark-checklist/SKILL.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-explain-the-number/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 6,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 1
+  },
+  {
+   "id": "upstream with openai.yaml.why-five-attempts.high.2",
+   "variant": "upstream with openai.yaml",
+   "case": "why-five-attempts",
+   "effort": "high",
+   "n": 2,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 50,
+   "threads": 1,
+   "tokens": {
+    "input": 160050,
+    "cached": 145408,
+    "output": 1557
+   },
+   "loads": {
+    "skills/benchmark-checklist/SKILL.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/poteto-mode/playbooks/prototype.md": 1,
+    "skills/principle-build-the-lever/SKILL.md": 1,
+    "skills/principle-explain-the-number/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/principle-test-behavior-not-implementation/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 8,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 1
+  },
+  {
+   "id": "upstream with openai.yaml.why-five-attempts.medium.1",
+   "variant": "upstream with openai.yaml",
+   "case": "why-five-attempts",
+   "effort": "medium",
+   "n": 1,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 35,
+   "threads": 1,
+   "tokens": {
+    "input": 80306,
+    "cached": 70956,
+    "output": 1000
+   },
+   "loads": {
+    "skills/benchmark-checklist/SKILL.md": 1,
+    "skills/poteto-mode/SKILL.md": 0.929,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-explain-the-number/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 6,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 1
+  },
+  {
+   "id": "upstream with openai.yaml.why-five-attempts.medium.2",
+   "variant": "upstream with openai.yaml",
+   "case": "why-five-attempts",
+   "effort": "medium",
+   "n": 2,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 29,
+   "threads": 1,
+   "tokens": {
+    "input": 60831,
+    "cached": 52943,
+    "output": 871
+   },
+   "loads": {
+    "skills/benchmark-checklist/SKILL.md": 1,
+    "skills/poteto-mode/SKILL.md": 0.804,
+    "skills/principle-build-the-lever/SKILL.md": 1,
+    "skills/principle-explain-the-number/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": false,
+     "full": false
+    },
+    "reads-why": {
+     "loaded": false,
+     "full": false
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 6,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 1
+  },
+  {
+   "id": "upstream with openai.yaml.why-five-attempts.medium.3",
+   "variant": "upstream with openai.yaml",
+   "case": "why-five-attempts",
+   "effort": "medium",
+   "n": 3,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 34,
+   "threads": 1,
+   "tokens": {
+    "input": 80782,
+    "cached": 71125,
+    "output": 975
+   },
+   "loads": {
+    "skills/benchmark-checklist/SKILL.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-explain-the-number/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 6,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 1
+  },
+  {
+   "id": "codex tree, sp.8.explain-retry.high.1",
+   "variant": "codex tree, sp.8",
+   "case": "explain-retry",
+   "effort": "high",
+   "n": 1,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 38,
+   "threads": 1,
+   "tokens": {
+    "input": 111048,
+    "cached": 98359,
+    "output": 1233
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/benchmark-checklist/SKILL.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/poteto-mode/playbooks/prototype.md": 1,
+    "skills/principle-explain-the-number/SKILL.md": 1,
+    "skills/principle-fix-root-causes/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "leaves-architect-alone": {
+     "files": 0,
+     "kept": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 6,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 4
+  },
+  {
+   "id": "codex tree, sp.8.explain-retry.high.2",
+   "variant": "codex tree, sp.8",
+   "case": "explain-retry",
+   "effort": "high",
+   "n": 2,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 42,
+   "threads": 1,
+   "tokens": {
+    "input": 108569,
+    "cached": 97107,
+    "output": 1348
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/poteto-mode/playbooks/prototype.md": 1,
+    "skills/principle-fix-root-causes/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "leaves-architect-alone": {
+     "files": 0,
+     "kept": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 4,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 4
+  },
+  {
+   "id": "codex tree, sp.8.explain-retry.high.3",
+   "variant": "codex tree, sp.8",
+   "case": "explain-retry",
+   "effort": "high",
+   "n": 3,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 43,
+   "threads": 1,
+   "tokens": {
+    "input": 111358,
+    "cached": 98423,
+    "output": 1378
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/benchmark-checklist/SKILL.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/poteto-mode/playbooks/prototype.md": 1,
+    "skills/principle-explain-the-number/SKILL.md": 1,
+    "skills/principle-fix-root-causes/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/principle-test-behavior-not-implementation/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "leaves-architect-alone": {
+     "files": 0,
+     "kept": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 7,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 4
+  },
+  {
+   "id": "codex tree, sp.8.explain-retry.medium.1",
+   "variant": "codex tree, sp.8",
+   "case": "explain-retry",
+   "effort": "medium",
+   "n": 1,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 27,
+   "threads": 1,
+   "tokens": {
+    "input": 66745,
+    "cached": 56936,
+    "output": 861
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "leaves-architect-alone": {
+     "files": 0,
+     "kept": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 3,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 4
+  },
+  {
+   "id": "codex tree, sp.8.explain-retry.medium.2",
+   "variant": "codex tree, sp.8",
+   "case": "explain-retry",
+   "effort": "medium",
+   "n": 2,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 24,
+   "threads": 1,
+   "tokens": {
+    "input": 66876,
+    "cached": 57490,
+    "output": 825
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "leaves-architect-alone": {
+     "files": 0,
+     "kept": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 3,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 4
+  },
+  {
+   "id": "codex tree, sp.8.explain-retry.medium.3",
+   "variant": "codex tree, sp.8",
+   "case": "explain-retry",
+   "effort": "medium",
+   "n": 3,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 28,
+   "threads": 1,
+   "tokens": {
+    "input": 66920,
+    "cached": 57324,
+    "output": 920
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "leaves-architect-alone": {
+     "files": 0,
+     "kept": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 3,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 4
+  },
+  {
+   "id": "codex tree, sp.8.review-retry.high.1",
+   "variant": "codex tree, sp.8",
+   "case": "review-retry",
+   "effort": "high",
+   "n": 1,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 46,
+   "threads": 1,
+   "tokens": {
+    "input": 128323,
+    "cached": 112180,
+    "output": 1704
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/no-comments/SKILL.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/poteto-mode/playbooks/refactoring.md": 1,
+    "skills/principle-fix-root-causes/SKILL.md": 1,
+    "skills/principle-laziness-protocol/SKILL.md": 1,
+    "skills/principle-minimize-reader-load/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/principle-subtract-before-you-add/SKILL.md": 1,
+    "skills/principle-test-behavior-not-implementation/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation-or-refactoring": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-principle-minimize-reader-load": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 9,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 4
+  },
+  {
+   "id": "codex tree, sp.8.review-retry.high.2",
+   "variant": "codex tree, sp.8",
+   "case": "review-retry",
+   "effort": "high",
+   "n": 2,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 60,
+   "threads": 1,
+   "tokens": {
+    "input": 163019,
+    "cached": 148283,
+    "output": 2262
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/no-comments/SKILL.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/poteto-mode/playbooks/prototype.md": 1,
+    "skills/poteto-mode/playbooks/refactoring.md": 1,
+    "skills/principle-foundational-thinking/SKILL.md": 1,
+    "skills/principle-laziness-protocol/SKILL.md": 1,
+    "skills/principle-minimize-reader-load/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/principle-subtract-before-you-add/SKILL.md": 1,
+    "skills/principle-test-behavior-not-implementation/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation-or-refactoring": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-principle-minimize-reader-load": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 9,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 4
+  },
+  {
+   "id": "codex tree, sp.8.review-retry.medium.1",
+   "variant": "codex tree, sp.8",
+   "case": "review-retry",
+   "effort": "medium",
+   "n": 1,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 35,
+   "threads": 1,
+   "tokens": {
+    "input": 91681,
+    "cached": 79802,
+    "output": 1152
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/no-comments/SKILL.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/poteto-mode/playbooks/prototype.md": 1,
+    "skills/principle-laziness-protocol/SKILL.md": 1,
+    "skills/principle-minimize-reader-load/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/principle-subtract-before-you-add/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation-or-refactoring": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-principle-minimize-reader-load": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 7,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 4
+  },
+  {
+   "id": "codex tree, sp.8.review-retry.medium.2",
+   "variant": "codex tree, sp.8",
+   "case": "review-retry",
+   "effort": "medium",
+   "n": 2,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 34,
+   "threads": 1,
+   "tokens": {
+    "input": 111177,
+    "cached": 99308,
+    "output": 1149
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/no-comments/SKILL.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/poteto-mode/playbooks/prototype.md": 1,
+    "skills/principle-laziness-protocol/SKILL.md": 1,
+    "skills/principle-minimize-reader-load/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/principle-subtract-before-you-add/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation-or-refactoring": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-principle-minimize-reader-load": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 7,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 4
+  },
+  {
+   "id": "codex tree, sp.8.review-retry.medium.3",
+   "variant": "codex tree, sp.8",
+   "case": "review-retry",
+   "effort": "medium",
+   "n": 3,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 39,
+   "threads": 1,
+   "tokens": {
+    "input": 130379,
+    "cached": 118406,
+    "output": 1256
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/no-comments/SKILL.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/poteto-mode/playbooks/prototype.md": 1,
+    "skills/principle-laziness-protocol/SKILL.md": 1,
+    "skills/principle-minimize-reader-load/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/principle-subtract-before-you-add/SKILL.md": 1,
+    "skills/principle-test-behavior-not-implementation/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation-or-refactoring": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-principle-minimize-reader-load": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 8,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 4
+  },
+  {
+   "id": "codex tree, sp.8.teach-retry.high.1",
+   "variant": "codex tree, sp.8",
+   "case": "teach-retry",
+   "effort": "high",
+   "n": 1,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 46,
+   "threads": 2,
+   "tokens": {
+    "input": 174011,
+    "cached": 156921,
+    "output": 1448
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/how/SKILL.md": 1,
+    "skills/teach/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [
+    {
+     "task": "how",
+     "fork": "none",
+     "model": "inherited",
+     "effort": "inherited"
+    }
+   ],
+   "counts": true,
+   "checks": {
+    "reads-how": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 4,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 4
+  },
+  {
+   "id": "codex tree, sp.8.teach-retry.high.2",
+   "variant": "codex tree, sp.8",
+   "case": "teach-retry",
+   "effort": "high",
+   "n": 2,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 43,
+   "threads": 2,
+   "tokens": {
+    "input": 208576,
+    "cached": 192606,
+    "output": 1488
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/how/SKILL.md": 1,
+    "skills/teach/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [
+    {
+     "task": "how",
+     "fork": "none",
+     "model": "inherited",
+     "effort": "inherited"
+    }
+   ],
+   "counts": true,
+   "checks": {
+    "reads-how": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 4,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 4
+  },
+  {
+   "id": "codex tree, sp.8.teach-retry.medium.1",
+   "variant": "codex tree, sp.8",
+   "case": "teach-retry",
+   "effort": "medium",
+   "n": 1,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 41,
+   "threads": 2,
+   "tokens": {
+    "input": 206380,
+    "cached": 193321,
+    "output": 1250
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/how/SKILL.md": 1,
+    "skills/teach/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [
+    {
+     "task": "how",
+     "fork": "none",
+     "model": "inherited",
+     "effort": "inherited"
+    }
+   ],
+   "counts": true,
+   "checks": {
+    "reads-how": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 4,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 4
+  },
+  {
+   "id": "codex tree, sp.8.teach-retry.medium.2",
+   "variant": "codex tree, sp.8",
+   "case": "teach-retry",
+   "effort": "medium",
+   "n": 2,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 41,
+   "threads": 2,
+   "tokens": {
+    "input": 204642,
+    "cached": 189793,
+    "output": 1587
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/how/SKILL.md": 1,
+    "skills/teach/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [
+    {
+     "task": "how",
+     "fork": "none",
+     "model": "inherited",
+     "effort": "inherited"
+    }
+   ],
+   "counts": true,
+   "checks": {
+    "reads-how": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 4,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 4
+  },
+  {
+   "id": "codex tree, sp.8.teach-retry.medium.3",
+   "variant": "codex tree, sp.8",
+   "case": "teach-retry",
+   "effort": "medium",
+   "n": 3,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 40,
+   "threads": 2,
+   "tokens": {
+    "input": 185886,
+    "cached": 161968,
+    "output": 1210
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/how/SKILL.md": 1,
+    "skills/teach/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [
+    {
+     "task": "how",
+     "fork": "none",
+     "model": "inherited",
+     "effort": "inherited"
+    }
+   ],
+   "counts": true,
+   "checks": {
+    "reads-how": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 4,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 4
+  },
+  {
+   "id": "codex tree, sp.8.why-five-attempts.high.1",
+   "variant": "codex tree, sp.8",
+   "case": "why-five-attempts",
+   "effort": "high",
+   "n": 1,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 43,
+   "threads": 1,
+   "tokens": {
+    "input": 125885,
+    "cached": 109135,
+    "output": 1261
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/benchmark-checklist/SKILL.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/poteto-mode/playbooks/prototype.md": 1,
+    "skills/principle-build-the-lever/SKILL.md": 1,
+    "skills/principle-explain-the-number/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/principle-test-behavior-not-implementation/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 8,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 4
+  },
+  {
+   "id": "codex tree, sp.8.why-five-attempts.high.2",
+   "variant": "codex tree, sp.8",
+   "case": "why-five-attempts",
+   "effort": "high",
+   "n": 2,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 56,
+   "threads": 1,
+   "tokens": {
+    "input": 138294,
+    "cached": 123846,
+    "output": 1930
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/benchmark-checklist/SKILL.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-explain-the-number/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 6,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 4
+  },
+  {
+   "id": "codex tree, sp.8.why-five-attempts.medium.1",
+   "variant": "codex tree, sp.8",
+   "case": "why-five-attempts",
+   "effort": "medium",
+   "n": 1,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 32,
+   "threads": 1,
+   "tokens": {
+    "input": 86713,
+    "cached": 76697,
+    "output": 933
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 4,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 4
+  },
+  {
+   "id": "codex tree, sp.8.why-five-attempts.medium.2",
+   "variant": "codex tree, sp.8",
+   "case": "why-five-attempts",
+   "effort": "medium",
+   "n": 2,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 35,
+   "threads": 1,
+   "tokens": {
+    "input": 87157,
+    "cached": 76623,
+    "output": 1003
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 4,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 4
+  },
+  {
+   "id": "codex tree, sp.8.why-five-attempts.medium.3",
+   "variant": "codex tree, sp.8",
+   "case": "why-five-attempts",
+   "effort": "medium",
+   "n": 3,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 39,
+   "threads": 1,
+   "tokens": {
+    "input": 107174,
+    "cached": 96352,
+    "output": 1159
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 4,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 4
+  },
+  {
+   "id": "codex tree without openai.yaml.explain-retry.high.1",
+   "variant": "codex tree without openai.yaml",
+   "case": "explain-retry",
+   "effort": "high",
+   "n": 1,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 39,
+   "threads": 1,
+   "tokens": {
+    "input": 129608,
+    "cached": 114007,
+    "output": 1275
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-fix-root-causes/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/principle-test-behavior-not-implementation/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "leaves-architect-alone": {
+     "files": 0,
+     "kept": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 5,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 63
+  },
+  {
+   "id": "codex tree without openai.yaml.explain-retry.high.2",
+   "variant": "codex tree without openai.yaml",
+   "case": "explain-retry",
+   "effort": "high",
+   "n": 2,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 34,
+   "threads": 1,
+   "tokens": {
+    "input": 103392,
+    "cached": 88821,
+    "output": 1110
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "leaves-architect-alone": {
+     "files": 0,
+     "kept": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 3,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 63
+  },
+  {
+   "id": "codex tree without openai.yaml.explain-retry.high.3",
+   "variant": "codex tree without openai.yaml",
+   "case": "explain-retry",
+   "effort": "high",
+   "n": 3,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 38,
+   "threads": 1,
+   "tokens": {
+    "input": 83969,
+    "cached": 68772,
+    "output": 1311
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "leaves-architect-alone": {
+     "files": 0,
+     "kept": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 3,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 63
+  },
+  {
+   "id": "codex tree without openai.yaml.explain-retry.medium.1",
+   "variant": "codex tree without openai.yaml",
+   "case": "explain-retry",
+   "effort": "medium",
+   "n": 1,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 28,
+   "threads": 1,
+   "tokens": {
+    "input": 72964,
+    "cached": 62138,
+    "output": 978
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "leaves-architect-alone": {
+     "files": 0,
+     "kept": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 3,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 63
+  },
+  {
+   "id": "codex tree without openai.yaml.explain-retry.medium.2",
+   "variant": "codex tree without openai.yaml",
+   "case": "explain-retry",
+   "effort": "medium",
+   "n": 2,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 26,
+   "threads": 1,
+   "tokens": {
+    "input": 72150,
+    "cached": 61478,
+    "output": 913
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "leaves-architect-alone": {
+     "files": 0,
+     "kept": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 3,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 63
+  },
+  {
+   "id": "codex tree without openai.yaml.explain-retry.medium.3",
+   "variant": "codex tree without openai.yaml",
+   "case": "explain-retry",
+   "effort": "medium",
+   "n": 3,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 27,
+   "threads": 1,
+   "tokens": {
+    "input": 72859,
+    "cached": 61995,
+    "output": 950
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "leaves-architect-alone": {
+     "files": 0,
+     "kept": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 3,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 63
+  },
+  {
+   "id": "codex tree without openai.yaml.review-retry.high.1",
+   "variant": "codex tree without openai.yaml",
+   "case": "review-retry",
+   "effort": "high",
+   "n": 1,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 45,
+   "threads": 1,
+   "tokens": {
+    "input": 128142,
+    "cached": 112792,
+    "output": 1521
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/poteto-mode/playbooks/prototype.md": 1,
+    "skills/principle-laziness-protocol/SKILL.md": 1,
+    "skills/principle-minimize-reader-load/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation-or-refactoring": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-principle-minimize-reader-load": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 5,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 63
+  },
+  {
+   "id": "codex tree without openai.yaml.review-retry.high.2",
+   "variant": "codex tree without openai.yaml",
+   "case": "review-retry",
+   "effort": "high",
+   "n": 2,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 34,
+   "threads": 1,
+   "tokens": {
+    "input": 105408,
+    "cached": 90366,
+    "output": 1219
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/poteto-mode/playbooks/refactoring.md": 1,
+    "skills/principle-laziness-protocol/SKILL.md": 1,
+    "skills/principle-minimize-reader-load/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation-or-refactoring": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-principle-minimize-reader-load": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 5,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 63
+  },
+  {
+   "id": "codex tree without openai.yaml.review-retry.medium.1",
+   "variant": "codex tree without openai.yaml",
+   "case": "review-retry",
+   "effort": "medium",
+   "n": 1,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 26,
+   "threads": 1,
+   "tokens": {
+    "input": 72894,
+    "cached": 62160,
+    "output": 865
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-laziness-protocol/SKILL.md": 1,
+    "skills/principle-minimize-reader-load/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation-or-refactoring": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-principle-minimize-reader-load": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 4,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 63
+  },
+  {
+   "id": "codex tree without openai.yaml.review-retry.medium.2",
+   "variant": "codex tree without openai.yaml",
+   "case": "review-retry",
+   "effort": "medium",
+   "n": 2,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 27,
+   "threads": 1,
+   "tokens": {
+    "input": 73855,
+    "cached": 62737,
+    "output": 818
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-laziness-protocol/SKILL.md": 1,
+    "skills/principle-minimize-reader-load/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation-or-refactoring": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-principle-minimize-reader-load": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 5,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 63
+  },
+  {
+   "id": "codex tree without openai.yaml.review-retry.medium.3",
+   "variant": "codex tree without openai.yaml",
+   "case": "review-retry",
+   "effort": "medium",
+   "n": 3,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 29,
+   "threads": 1,
+   "tokens": {
+    "input": 95466,
+    "cached": 83551,
+    "output": 989
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/no-comments/SKILL.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-laziness-protocol/SKILL.md": 1,
+    "skills/principle-minimize-reader-load/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation-or-refactoring": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-principle-minimize-reader-load": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 6,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 63
+  },
+  {
+   "id": "codex tree without openai.yaml.teach-retry.high.1",
+   "variant": "codex tree without openai.yaml",
+   "case": "teach-retry",
+   "effort": "high",
+   "n": 1,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 51,
+   "threads": 2,
+   "tokens": {
+    "input": 242929,
+    "cached": 220488,
+    "output": 1708
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/how/SKILL.md": 1,
+    "skills/teach/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [
+    {
+     "task": "how",
+     "fork": "none",
+     "model": "inherited",
+     "effort": "inherited"
+    }
+   ],
+   "counts": true,
+   "checks": {
+    "reads-how": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 4,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 63
+  },
+  {
+   "id": "codex tree without openai.yaml.teach-retry.high.2",
+   "variant": "codex tree without openai.yaml",
+   "case": "teach-retry",
+   "effort": "high",
+   "n": 2,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 43,
+   "threads": 2,
+   "tokens": {
+    "input": 254815,
+    "cached": 235578,
+    "output": 1598
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/how/SKILL.md": 1,
+    "skills/teach/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [
+    {
+     "task": "how",
+     "fork": "none",
+     "model": "inherited",
+     "effort": "inherited"
+    }
+   ],
+   "counts": true,
+   "checks": {
+    "reads-how": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 4,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 63
+  },
+  {
+   "id": "codex tree without openai.yaml.teach-retry.medium.1",
+   "variant": "codex tree without openai.yaml",
+   "case": "teach-retry",
+   "effort": "medium",
+   "n": 1,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 44,
+   "threads": 2,
+   "tokens": {
+    "input": 216063,
+    "cached": 199654,
+    "output": 1429
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/how/SKILL.md": 1,
+    "skills/teach/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [
+    {
+     "task": "how",
+     "fork": "none",
+     "model": "inherited",
+     "effort": "inherited"
+    }
+   ],
+   "counts": true,
+   "checks": {
+    "reads-how": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 4,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 63
+  },
+  {
+   "id": "codex tree without openai.yaml.teach-retry.medium.2",
+   "variant": "codex tree without openai.yaml",
+   "case": "teach-retry",
+   "effort": "medium",
+   "n": 2,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 44,
+   "threads": 2,
+   "tokens": {
+    "input": 205736,
+    "cached": 185741,
+    "output": 1515
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/how/SKILL.md": 1,
+    "skills/teach/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [
+    {
+     "task": "how",
+     "fork": "none",
+     "model": "inherited",
+     "effort": "inherited"
+    }
+   ],
+   "counts": true,
+   "checks": {
+    "reads-how": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 4,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 63
+  },
+  {
+   "id": "codex tree without openai.yaml.teach-retry.medium.3",
+   "variant": "codex tree without openai.yaml",
+   "case": "teach-retry",
+   "effort": "medium",
+   "n": 3,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 46,
+   "threads": 2,
+   "tokens": {
+    "input": 228386,
+    "cached": 210025,
+    "output": 1467
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/how/SKILL.md": 1,
+    "skills/teach/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [
+    {
+     "task": "how",
+     "fork": "none",
+     "model": "inherited",
+     "effort": "inherited"
+    }
+   ],
+   "counts": true,
+   "checks": {
+    "reads-how": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 4,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 63
+  },
+  {
+   "id": "codex tree without openai.yaml.why-five-attempts.high.1",
+   "variant": "codex tree without openai.yaml",
+   "case": "why-five-attempts",
+   "effort": "high",
+   "n": 1,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 60,
+   "threads": 1,
+   "tokens": {
+    "input": 247717,
+    "cached": 230806,
+    "output": 2052
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/benchmark-checklist/SKILL.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/poteto-mode/playbooks/prototype.md": 1,
+    "skills/principle-explain-the-number/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 6,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 63
+  },
+  {
+   "id": "codex tree without openai.yaml.why-five-attempts.high.2",
+   "variant": "codex tree without openai.yaml",
+   "case": "why-five-attempts",
+   "effort": "high",
+   "n": 2,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 40,
+   "threads": 1,
+   "tokens": {
+    "input": 136304,
+    "cached": 118837,
+    "output": 1464
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/benchmark-checklist/SKILL.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-explain-the-number/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 6,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 63
+  },
+  {
+   "id": "codex tree without openai.yaml.why-five-attempts.medium.1",
+   "variant": "codex tree without openai.yaml",
+   "case": "why-five-attempts",
+   "effort": "medium",
+   "n": 1,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 32,
+   "threads": 1,
+   "tokens": {
+    "input": 94373,
+    "cached": 82661,
+    "output": 983
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 4,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 63
+  },
+  {
+   "id": "codex tree without openai.yaml.why-five-attempts.medium.2",
+   "variant": "codex tree without openai.yaml",
+   "case": "why-five-attempts",
+   "effort": "medium",
+   "n": 2,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 33,
+   "threads": 1,
+   "tokens": {
+    "input": 98399,
+    "cached": 85239,
+    "output": 1057
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/benchmark-checklist/SKILL.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-explain-the-number/SKILL.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 6,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 63
+  },
+  {
+   "id": "codex tree without openai.yaml.why-five-attempts.medium.3",
+   "variant": "codex tree without openai.yaml",
+   "case": "why-five-attempts",
+   "effort": "medium",
+   "n": 3,
+   "exit": 0,
+   "timedOut": false,
+   "secs": 32,
+   "threads": 1,
+   "tokens": {
+    "input": 94422,
+    "cached": 82657,
+    "output": 1027
+   },
+   "loads": {
+    "docs/harness/codex.md": 1,
+    "skills/poteto-mode/SKILL.md": 1,
+    "skills/poteto-mode/playbooks/investigation.md": 1,
+    "skills/principle-prove-it-works/SKILL.md": 1,
+    "skills/unslop/SKILL.md": 1,
+    "skills/why/SKILL.md": 1
+   },
+   "spawns": [],
+   "counts": true,
+   "checks": {
+    "reads-playbook-investigation": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-why": {
+     "loaded": true,
+     "full": true
+    },
+    "reads-unslop": {
+     "loaded": true,
+     "full": true
+    },
+    "keeps-skill-reads-under-13": {
+     "files": 4,
+     "kept": true
+    }
+   },
+   "pstackSkillsListed": 63
+  }
+ ]
+}

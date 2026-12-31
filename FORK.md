@@ -119,7 +119,7 @@ Codex installs a second tree, [`codex/`](./codex). `fork/build.mjs` builds both 
 **What the Codex tree changes.**
 
 - [`docs/harness/codex.md`](./codex/docs/harness/codex.md) takes the place of the Claude Code adapter, and each skill that pointed to the old one points to it. It maps Cursor's subagent fields, models, model rule, folders, and transcripts to Codex.
-- It has no "Running a skill" section, no routing paragraph, and no table of excuses. Upstream pstack already loads the skills its steps name on Codex.
+- It has no "Running a skill" section, no routing paragraph, and no table of excuses. On Codex, the skills load without them, also when Codex does not list the skill. [The benchmark](./benchmarks/README.md#skills-that-codex-does-not-list) has the numbers.
 - Every skill that has `disable-model-invocation: true` gets `agents/openai.yaml` with `allow_implicit_invocation: false`. Codex ignores the first setting and obeys the second. The skill then loads when you type it or when a step names it. `codex.hideSkills` in [`fork/fork.json`](./fork/fork.json) turns this off.
 - It bundles `deslop`, `control-cli`, and `control-ui`, as the Claude Code tree does.
 
