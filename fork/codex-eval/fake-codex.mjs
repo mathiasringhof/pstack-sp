@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const { cost, costs = {}, unposted = 0, usedPercent = 100, balance, ms = 50 } = JSON.parse(readFileSync(join(here, "config.json"), "utf8"));
-const CREDITS_PER_TOKEN = 48 / 1_000_000;
+const CREDITS_PER_TOKEN = 120 / 1_000_000;
 const args = process.argv.slice(2);
 const log = (entry) => appendFileSync(join(here, "log"), `${JSON.stringify(entry)}\n`);
 const posted = () => {

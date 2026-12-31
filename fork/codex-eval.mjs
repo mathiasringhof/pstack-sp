@@ -31,8 +31,8 @@ import { parseArgs } from "node:util";
 const FORK = dirname(fileURLToPath(import.meta.url));
 const MODEL = "gpt-6.3-astra";
 const TIME_LIMIT = 1500_000;
-// 673 credits for 13.9M tokens, most of them cached, is 48 per million. The balance is the whole account's.
-const CREDITS_PER_TOKEN = 60 / 1_000_000;
+// Three sets of runs cost 48 to 152 per million, read from the whole account's balance. A high rate stops a run early.
+const CREDITS_PER_TOKEN = 150 / 1_000_000;
 const ADAPTERS = ["docs/harness/claude-code.md", "docs/harness/codex.md"];
 
 const EXTRA_CASES = {
