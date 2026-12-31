@@ -131,7 +131,7 @@ Every miss is `technical-writing`. The bug-fix steps reach it at the commit, and
 **What the runs decided.**
 
 - The skills load on Codex without the rule and the table of excuses, so the Codex tree leaves both out. This holds when Codex does not list the skills, see [the next section](#skills-that-codex-does-not-list).
-- `interrogate` asks for reviewers on different models. In the one session with the Codex tree, it used three: gpt-6.3-astra, gpt-6.2-astra, and gpt-6.2-sol. So did one of the two sessions with sp.7. The other sp.7 session and both upstream sessions named no model, so every reviewer ran on the parent's. Three of these five sessions were cut short after the reviewers had started. This is too few to say how often it happens.
+- `interrogate` asks for reviewers on different models. The Codex adapter names them, because upstream's sessions often ran every reviewer on the parent's model. [The next section](#skills-that-codex-does-not-list) has the count.
 
 **What these numbers cannot show.**
 
@@ -144,17 +144,18 @@ Every miss is `technical-writing`. The bug-fix steps reach it at the commit, and
 
 ### Skills that Codex does not list
 
-Upstream's 20/20 does not show that a step can load a hidden skill. Codex ignores `disable-model-invocation`, so it listed 60 of upstream's skills to the model. In Cursor, the model does not see most of them. A second set of runs, on the same day, compared three versions on the questions about code.
+Upstream's 20/20 does not show that a step can load a hidden skill. Codex ignores `disable-model-invocation`, so it listed 60 of upstream's skills to the model. In Cursor, the model does not see most of them. A second set of 240 sessions, on the same day, compared versions that differ in what Codex lists. All 240 finished and count.
 
-| Version | pstack skills that Codex listed | Loads, medium | Loads, high | Sessions |
-| --- | --- | --- | --- | --- |
-| The Codex tree | 4 | 33/33 | 24/24 | 21 |
-| The Codex tree without `agents/openai.yaml` | 63 | 33/33 | 24/24 | 21 |
-| Upstream with `agents/openai.yaml` added, no Codex adapter | 1 | 31/33 | 22/22 | 20 |
+| Version | pstack skills that Codex listed | Questions about code, 40 sessions each | The bug fix, 10 sessions each |
+| --- | --- | --- | --- |
+| The Codex tree | 4 | 110/110 | 50/50 |
+| The Codex tree without `agents/openai.yaml` | 63 | 110/110 | 50/50 |
+| Upstream with `agents/openai.yaml` added, no Codex adapter | 1 | 108/110 | 50/50 |
 
-- **Hiding the skills cost no loads.** The agent opens each file from the path that pstack's text gives.
-- **The Codex adapter may help.** Without it, one session of 20 skipped the playbook and `why`, and answered from the principles it had read. One session is too few to call it a difference.
-- **The plan was 120 sessions.** The run stopped after 62, at its limit of 1,200 credits. All 62 finished.
-- **These are questions only.** The bug fix ran once with the skills hidden, see the first table. No run tested whether a hidden skill starts on its own without `$pstack:`.
+Half of the sessions ran at medium effort and half at high. The bug-fix column leaves out `technical-writing`, which belongs to the commit that the sandbox blocks. One session of 30 loaded it.
+
+- **Hiding the skills cost no loads.** The agent opens each file from the path that pstack's text gives. Both misses are in one session without the Codex adapter, which skipped the playbook and `why`.
+- **Hiding stops skills that start on their own.** Without `$pstack:` in the prompt, 19 of 40 sessions loaded pstack skills when Codex listed all of them, most often `why`. With the Codex tree, no session of 40 loaded the instructions of a hidden skill. One opened `control-cli`, which the model may start. One printed the first six lines of every skill file, which `runs.json` counts as loads.
+- **The Codex adapter gets three models for `interrogate`.** With the Codex tree, 5 of 5 sessions ran the three reviewers on three different models. With upstream, 2 of 5 did. In the other three, no reviewer was given a model, so all ran on the parent's.
 
 [`results/2026-12-31-codex-hidden/runs.json`](./results/2026-12-31-codex-hidden/runs.json) has one entry for each session, with the number of pstack skills that Codex listed.
