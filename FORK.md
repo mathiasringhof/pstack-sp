@@ -60,7 +60,7 @@ The source of each piece is a file in [`fork/overlay`](./fork/overlay). Edit it 
 
 ## What is measured, and what is not
 
-The [benchmarks](./benchmarks/README.md) compare upstream, this fork, and the two most-starred pstack ports for Claude Code, [backnotprop/pstack](https://github.com/backnotprop/pstack) and [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude). On the read-only cases, on Opus 5.5 at medium effort, the agent loaded 96% of the skills the steps called for with this fork, 49% with upstream, 29% with pstack-claude, and 24% with backnotprop, scored on the checks every variant can pass. It cost about 40% more per session than upstream, because the agent reads the files. Each result in [`benchmarks/results`](./benchmarks/results) has the report, the data per run, and what the agent said in every run that skipped a skill.
+The [benchmarks](./benchmarks/README.md) compare upstream, this fork, and the two most-starred pstack ports for Claude Code, [backnotprop/pstack](https://github.com/backnotprop/pstack) and [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude). On the read-only cases, on Opus 5.5 at medium effort, the agent loaded 96% of the skills the steps called for with this fork, 49% with upstream, 29% with pstack-claude, and 24% with backnotprop, scored on the checks every variant can pass. It cost about 40% more per session than upstream, because the agent reads the files. Each Claude Code result in [`benchmarks/results`](./benchmarks/results) has the report, the data per run, and what the agent said in every run that skipped a skill. Each Codex result has only the data per session, see [Codex](#codex).
 
 The maintainer of this fork has watched upstream `poteto-mode` skip skills in real sessions. That is the reason the fork exists. It is an observation, not a number.
 
@@ -105,7 +105,7 @@ What the harness does not show yet:
 - **Long sessions.** A run is one prompt. Skips after a compaction, or late in a long task, are out of reach.
 - **Subagents, with confidence.** The write case lets the agent delegate, and the report counts kickoffs that name `worker.md` and a skill file. In the pilot, subagent tool calls did reach the transcript. How reliably is not known.
 - **The write case, with confidence.** It needs Claude Code's shell sandbox: built in on macOS, `bubblewrap` and `socat` on Linux. It has run three times per variant on macOS, which is a direction, not a measurement.
-- **More than one setup.** Every session so far ran on one machine, on Opus 5.5 at medium effort.
+- **More than one setup.** Every Claude Code session so far ran on one machine, on Opus 5.5 at medium effort.
 - **Reads the shell hides.** With `Bash`, the agent often reads a skill with `cat`. The report counts a file when a command's output holds two of its long lines. A command that prints only a file's later lines is missed.
 
 ## Codex
@@ -139,7 +139,7 @@ fork/sync.sh main       # move the pin to upstream's newest commit and rebuild
 git diff                # upstream's changes, with the overlay re-applied
 ```
 
-Each overlay step attaches to one piece of upstream text. If upstream moves or rewords that text, the step fails by name and the pin stays where it was. The build also stops when upstream ships a hook, makes a skill invocable by the model, adds a top-level folder, or rewrites a sentence the overlay cites. Each of those is a decision for you.
+Each overlay step attaches to one piece of upstream text. If upstream moves or rewords that text, the step fails by name and the pin stays where it was. The build also stops when upstream ships a hook, makes a skill invocable by the model, adds a top-level folder, rewrites a sentence the overlay cites, or changes its Claude Code adapter. Each of those is a decision for you. After an adapter change, carry what applies over to [`fork/overlay/codex/adapter.md`](./fork/overlay/codex/adapter.md), then set `codex.reviewedAdapter` in [`fork/fork.json`](./fork/fork.json) to the hash that the build prints.
 
 ## Install
 

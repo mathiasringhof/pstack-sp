@@ -84,20 +84,20 @@ The full report, what the agent said in every run that skipped a skill, and one 
 
 | Variant | Source | How it loads skills in Claude Code |
 | --- | --- | --- |
-| upstream | [cursor/plugins](https://github.com/cursor/plugins/tree/main/harness/pstack/claude-code) `harness/pstack/claude-code`, pstack 0.15.50, at the commit in [`fork/upstream.json`](../fork/upstream.json) | Skills hidden from the model. One row of the adapter says to `Read` a skill's file. |
+| upstream | [cursor/plugins](https://github.com/cursor/plugins/tree/main/harness/pstack/claude-code) `harness/pstack/claude-code`, pstack 0.15.50, at commit [`398a438`](https://github.com/cursor/plugins/tree/398a4386fc824cb5e5aa538b156fccc93c73857a/harness/pstack/claude-code) | Skills hidden from the model. One row of the adapter says to `Read` a skill's file. |
 | this fork | this repository, pstack 0.15.50-sp.3 | Upstream, plus superpowers' method for getting a skill run: a rule with no choice at each step that names a skill, the reason for it, a table of excuses and what is true, and announcing each skill before acting. See [FORK.md](../FORK.md). |
 | backnotprop/pstack | [backnotprop/pstack](https://github.com/backnotprop/pstack), 5,671 stars on 2 December 2026, the most-starred pstack port that installs into Claude Code | Upstream's Cursor tree, rewritten for any harness. Skills hidden from the model. |
 | michael-denyer/pstack-claude | [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude) `plugins/pstack`, 5,113 stars, the most-starred port built as a Claude Code plugin | Skills translated to Claude Code names and visible to the model, plus a SessionStart hook that tells it to invoke them with the `Skill` tool. |
 
 Both forks are pinned by commit in [`fork/suite/forks.json`](../fork/suite/forks.json).
 
-The runs used 0.15.50-sp.3. sp.3 also had a section on Codex review seats in the adapter, which sp.4 removed. That section is about `interrogate` and `arena` setup, which no case uses. The text that sends the agent to skills is the same in sp.3 and sp.4.
+The runs used 0.15.50-sp.3. sp.3 also had a section on Codex review seats in the adapter, which sp.4 removed. That section is about `interrogate` and `arena` setup, which no case uses. The text that sends the agent to skills is the same from sp.3 to sp.6. sp.7 reworded its reason and two of its lines about the `Skill` tool, because that tool can run the three skills copied from Cursor. The rule is the same. No result here measures the new wording in Claude Code.
 
 ## How it runs
 
 [`fork/eval.sh`](../fork/eval.sh) runs each case with `claude plugin eval` against each variant, in a fresh sandbox with a small sample project, [`fork/suite/project`](../fork/suite/project). The prompts are organic, such as "how does retry work here? are we sure the backoff is right?", and nothing the agent can read says what is measured. Each variant sits in a folder with a plain name. In the first batch, each variant had its README as shipped, and the fork's README then said in one sentence that the fork makes the agent read skill files. The version 1 batch had upstream's README. No session in either batch read a README. The fork's README now shows the results, so later runs give each build from this repository the README of the upstream commit it was built on. [`fork/report.mjs`](../fork/report.mjs) scores every check again from the session transcript, so a skill loaded through the `Skill` tool or read with `cat` counts, and a failed `Read` or `Skill` call does not. `claude plugin eval` alone counts only `Read`, and would have scored 36 of these loads as skips, 28 of them in the four main variants.
 
-To reproduce:
+To run the same cases again, use the commands below. They build upstream and this fork at the commit that [`fork/upstream.json`](../fork/upstream.json) pins now, which is newer than the one these runs used.
 
 ```bash
 fork/eval.sh --forks --runs 5 --model opus --effort medium -j 4
