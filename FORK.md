@@ -1,6 +1,6 @@
 # pstack-sp
 
-pstack-sp is [pstack](https://github.com/cursor/plugins/tree/main/pstack) for Claude Code with one change. When a step names a skill, the agent reads that skill's file before it acts. It also ships three skills that pstack sends you to but does not bundle, see [Skills pstack names but does not ship](#skills-pstack-names-but-does-not-ship). The method comes from [superpowers](https://github.com/obra/superpowers). The hook does not.
+pstack-sp is [pstack](https://github.com/cursor/plugins/tree/main/pstack) for Claude Code with one change. When a step names a skill, the agent reads that skill's file before it acts. It also ships three skills that pstack sends you to but does not bundle, see [Skills pstack names but does not ship](#skills-pstack-names-but-does-not-ship). The method comes from [superpowers](https://github.com/obra/superpowers). The hook does not. Codex gets its own copy without that change, see [Codex](#codex).
 
 pstack is Lauren Tan's work. This fork is unofficial.
 
@@ -108,6 +108,30 @@ What the harness does not show yet:
 - **More than one setup.** Every session so far ran on one machine, on Opus 5.5 at medium effort.
 - **Reads the shell hides.** With `Bash`, the agent often reads a skill with `cat`. The report counts a file when a command's output holds two of its long lines. A command that prints only a file's later lines is missed.
 
+## Codex
+
+Codex installs a second tree, [`codex/`](./codex). `fork/build.mjs` builds both trees from the same upstream commit in one run, and `fork/sync.sh --check` checks both. [`fork/CHANGES-codex.md`](./fork/CHANGES-codex.md) lists how the Codex tree differs from upstream.
+
+**Why two trees.** The text that helps in Claude Code is false in Codex. Codex has no `Skill` tool to refuse a skill, and it has no `Read` tool. One neutral text for both would change every Claude Code skill file that has the overlay, so the Claude Code benchmark would no longer describe what ships. With two trees, a Codex change leaves the Claude Code skills as they are.
+
+**How each harness finds its tree.** Codex reads [`.agents/plugins/marketplace.json`](./.agents/plugins/marketplace.json) before `.claude-plugin/marketplace.json`, and that file points at `codex/`. Claude Code reads only its own manifest, which points at the root.
+
+**What the Codex tree changes.**
+
+- [`docs/harness/codex.md`](./codex/docs/harness/codex.md) takes the place of the Claude Code adapter, and each skill that pointed to the old one points to it. It maps Cursor's subagent fields, models, model rule, folders, and transcripts to Codex.
+- It has no "Running a skill" section, no routing paragraph, and no table of excuses. On Codex, the skills load without them, also when Codex does not list the skill. [The benchmark](./benchmarks/README.md#skills-that-codex-does-not-list) has the numbers.
+- Every skill that has `disable-model-invocation: true` gets `agents/openai.yaml` with `allow_implicit_invocation: false`. Codex ignores the first setting and obeys the second. The skill then loads when you type it or when a step names it. `codex.hideSkills` in [`fork/fork.json`](./fork/fork.json) turns this off.
+- It bundles `deslop`, `control-cli`, and `control-ui`, as the Claude Code tree does.
+
+The build fails when a sentence written for Claude Code is left in the Codex tree. The overlay text for Codex is in [`fork/overlay/codex`](./fork/overlay/codex).
+
+[`fork/codex-eval.mjs`](./fork/codex-eval.mjs) runs the cases of the test harness in Codex. Every session spends usage on your Codex account, and credits when the plan's usage is used up, so it needs `--max-credits`.
+
+```bash
+node fork/codex-eval.mjs --variant upstream=<upstream checkout>/harness/pstack/claude-code --variant sp=codex \
+  --cases explain-retry,fix-refund --runs 3 --effort medium -j 4 --max-credits 100 --out <dir>
+```
+
 ## Keeping up with upstream
 
 ```bash
@@ -122,6 +146,13 @@ Each overlay step attaches to one piece of upstream text. If upstream moves or r
 ```text
 /plugin marketplace add mathiasringhof/pstack-sp
 /plugin install pstack@pstack-sp
+```
+
+In Codex:
+
+```sh
+codex plugin marketplace add mathiasringhof/pstack-sp
+codex plugin add pstack@pstack-sp
 ```
 
 The plugin keeps the name `pstack`, so every command upstream documents works as written: `/pstack:poteto-mode`, `/pstack:setup-pstack`. Uninstall `pstack@cursor-plugins` first, because both use that name.

@@ -112,3 +112,50 @@ node fork/publish.mjs ~/.cache/pstack-sp/runs/<merged>/out <name>
 `--overlay <commit>` builds today's upstream pin with the fork's text from that commit, so the comparison changes only the text. In the reports, version 1 is the column `overlay of c4d4bf1`. Each result's `meta.json` lists the runs it was merged from, and under `unverified` what the merge could not check from the runs' records. These runs predate two records that later runs keep: `out/command.txt`, the exact options and tool grants, and `out/digests.tsv`, a fingerprint of each plugin copy. So their tool grants are the ones in the commands above, and their plugin copies are the ones kept beside them, neither checked against a record.
 
 Every session is a real Claude Code session on your account. The read tier above cost about $24, and the bug fix about $5.
+
+## Codex
+
+The numbers above are for Claude Code. On Codex the problem is smaller, so the Codex tree carries different text. See [Codex in FORK.md](../FORK.md#codex).
+
+gpt-6.3-astra at medium and high effort, Codex CLI 0.180.0, 31 December 2026. The cases and checks are the same, with `$pstack:` in place of `/pstack:`.
+
+| Skill loads the steps call for | upstream | this fork's Claude Code tree, sp.7 | this fork's Codex tree, sp.8 |
+| --- | --- | --- | --- |
+| Questions about code | 20/20, 8 sessions | 19/19, 7 sessions | 19/19, 7 sessions |
+| The bug fix, medium effort | 20/24, 4 sessions | 5/6, 1 session | 5/6, 1 session |
+| Sessions that opened the Claude Code adapter | 0 of 14 | 9 of 11 | 0 of 11 |
+| Sessions that opened the Codex adapter | n/a | n/a | 11 of 11 |
+
+Every miss is `technical-writing`. The bug-fix steps reach it at the commit, and the Codex sandbox keeps `.git` read-only, so no session made a commit.
+
+**What the runs decided.**
+
+- The skills load on Codex without the rule and the table of excuses, so the Codex tree leaves both out. This holds when Codex does not list the skills, see [the next section](#skills-that-codex-does-not-list).
+- `interrogate` asks for reviewers on different models. The Codex adapter names them, because upstream's sessions often ran every reviewer on the parent's model. [The next section](#skills-that-codex-does-not-list) has the count.
+
+**What these numbers cannot show.**
+
+- The samples are small. They rule out a gap as large as the one in Claude Code. They cannot show a gap of a few points.
+- The runs were cut short. The plan was 80 question sessions for the first two columns and 16 for the third. Both batches stopped on a credit limit. The table leaves out sessions that had not finished, which are all of the bug-fix sessions at high effort. `runs.json` has them with `"counts": false`.
+- The first two columns come from an earlier harness, whose transcripts `fork/codex-eval.mjs` scored again. They include one pilot session each. One upstream bug-fix session could also write to its home folder.
+- `setup-pstack` ran once. The sandbox refused the write to `~/.codex`, and the agent said so and printed the file. A session that can ask for approval was not tested.
+
+[`results/2026-12-31-codex-astra/runs.json`](./results/2026-12-31-codex-astra/runs.json) has one entry for each session, with every pstack file it loaded.
+
+### Skills that Codex does not list
+
+Upstream's 20/20 does not show that a step can load a hidden skill. Codex ignores `disable-model-invocation`, so it listed 60 of upstream's skills to the model. In Cursor, the model does not see most of them. A second set of 240 sessions, on the same day, compared versions that differ in what Codex lists. All 240 finished and count.
+
+| Version | pstack skills that Codex listed | Questions about code, 40 sessions each | The bug fix, 10 sessions each |
+| --- | --- | --- | --- |
+| The Codex tree | 4 | 110/110 | 50/50 |
+| The Codex tree without `agents/openai.yaml` | 63 | 110/110 | 50/50 |
+| Upstream with `agents/openai.yaml` added, no Codex adapter | 1 | 108/110 | 50/50 |
+
+Half of the sessions ran at medium effort and half at high. The bug-fix column leaves out `technical-writing`, which belongs to the commit that the sandbox blocks. One session of 30 loaded it.
+
+- **Hiding the skills cost no loads.** The agent opens each file from the path that pstack's text gives. Both misses are in one session without the Codex adapter, which skipped the playbook and `why`.
+- **Hiding stops skills that start on their own.** Without `$pstack:` in the prompt, 19 of 40 sessions loaded pstack skills when Codex listed all of them, most often `why`. With the Codex tree, no session of 40 loaded the instructions of a hidden skill. One opened `control-cli`, which the model may start. One printed the first six lines of every skill file, which `runs.json` counts as loads.
+- **The Codex adapter gets three models for `interrogate`.** With the Codex tree, 5 of 5 sessions ran the three reviewers on three different models. With upstream, 2 of 5 did. In the other three, no reviewer was given a model, so all ran on the parent's.
+
+[`results/2026-12-31-codex-hidden/runs.json`](./results/2026-12-31-codex-hidden/runs.json) has one entry for each session, with the number of pstack skills that Codex listed.

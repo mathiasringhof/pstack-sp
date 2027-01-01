@@ -28,7 +28,7 @@ const walk = (folder) =>
   });
 const files = walk(dir);
 // The files today's build reads by name, and every file those include as {{name}}, followed transitively.
-const used = new Set([...readFileSync(builder, "utf8").matchAll(/overlay\("([a-z-]+\.md)"\)/g)].map(([, name]) => name));
+const used = new Set([...readFileSync(builder, "utf8").matchAll(/overlay\("([a-z/-]+\.[a-z]+)"\)/g)].map(([, name]) => name));
 const queue = [...used];
 while (queue.length) {
   const name = queue.pop();

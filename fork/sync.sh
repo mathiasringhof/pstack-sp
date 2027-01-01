@@ -36,9 +36,9 @@ node -e '
 ' "$pin" "$(git -C "$cache" rev-parse HEAD)" "$(git -C "$cache" log -1 --format=%cI)"
 if node "$here/build.mjs" --upstream "$tree"; then
   rm -f "$pin.previous"
-  echo "pinned to $(field commit). Review fork/CHANGES.md and \`git diff\`, then commit."
+  echo "pinned to $(field commit). Review fork/CHANGES.md, fork/CHANGES-codex.md, and \`git diff\`, then commit."
 else
   mv "$pin.previous" "$pin"
-  echo "the overlay no longer fits upstream at $ref. The pin was not moved. Fix the step named above in fork/build.mjs or fork/overlay, then run this again." >&2
+  echo "the overlay no longer fits upstream at $ref. The pin was not moved. Fix what is named above in fork/build.mjs, fork/overlay, or fork/fork.json, then run this again." >&2
   exit 1
 fi
